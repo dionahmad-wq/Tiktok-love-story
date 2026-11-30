@@ -1,7 +1,7 @@
 # 🎥 „2:14 UHR“ – Teil 1: Video-Prompts (9:16)
 
 Für Kling, Runway, Sora und Veo. Character-Lock und Negative Prompt stehen in [`../serie/charaktere.md`](../serie/charaktere.md).
-Insgesamt **14 Clips**.
+Insgesamt **13 Clips**.
 
 ---
 
