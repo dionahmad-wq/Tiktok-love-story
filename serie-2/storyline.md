@@ -4,7 +4,8 @@
 - **Länge: maximal 1:10 Minuten**, inklusive Endkarte.
 - **Call to Action am Ende:** z. B. „Folge für Teil 2 ✅“, als Text auf der Endkarte und am besten auch gesprochen.
 - Keine Instrumente: Beat nur als Beatbox, Atmo aus Stadt und Wind, Geräusche statt Drone oder Bass.
-- Spannung nur mit Geräuschen aufbauen: tickende Uhr (wird lauter), anschwellender Wind vor Enthüllungen, Donner nach harten Sätzen, Atmen bei Schock, Tür/Schritte/Hund für Atmosphäre (`serie-2/audio/`).
+- **Ab Teil 3: keine Spannungsgeräusche** (kein Wind, Donner, Uhr …). Spannung entsteht nur über das Bild: Bei spannenden Momenten wackelt die Kamera (`sfx=False, tension_wobble=True` in der Folge).
+- **Ab Teil 3 spricht Mo mit der Stimme „Lucius“** (tiefer, männlicher): `voice_override={"Mo": voices["Mo_ab_teil3"]}`. Teil 1 und 2 bleiben mit der alten Stimme.
 - Zeitsprünge zwischen Szenen einblenden („AM NÄCHSTEN TAG“ …).
 
 ## Figuren

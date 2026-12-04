@@ -295,6 +295,19 @@ def end_card_cta(ende, cta, lt, t):
     return frame
 
 
+def wobble(frame, t, strength):
+    """Nervöse Handkamera für Spannung: leichtes Drehen + Verschieben, etwas reingezoomt (keine schwarzen Ecken)."""
+    a = math.radians(strength * (0.9 * math.sin(t * 5.3) + 0.5 * math.sin(t * 11.7 + 1)))
+    dx = strength * (14 * math.sin(t * 6.1) + 6 * math.sin(t * 17.3))
+    dy = strength * (10 * math.cos(t * 5.7) + 5 * math.sin(t * 13.9 + 2))
+    sc = 1 + 0.035 * strength
+    ca, sa = math.cos(a) / sc, math.sin(a) / sc
+    cx, cy = W / 2, H / 2
+    # inverse Abbildung Ausgabe → Eingabe (Drehung um die Bildmitte, Zoom, Versatz)
+    coeffs = (ca, -sa, cx - ca * cx + sa * cy + dx, sa, ca, cy - sa * cx - ca * cy + dy)
+    return frame.transform(frame.size, Image.AFFINE, coeffs, resample=Image.BILINEAR)
+
+
 def light_sweep(frame, k):
     """Autoscheinwerfer streichen über die Szene."""
     layer = Image.new("RGBA", frame.size, (0, 0, 0, 0))
@@ -502,18 +515,14 @@ def teil01_16bars():
 
 
 def teil02_16bars():
-    """„16 BARS“ Teil 2 – Freitag. Max. 1:10 inkl. Endkarte mit Call to Action."""
+    """„16 BARS“ Teil 2 – Freitag. Max. 1:10 inkl. Endkarte mit Call to Action. (So gepostet – nicht mehr ändern.)"""
     B, ST, BR = "block", "studio", "backroom"
     return dict(
         tts="elevenlabs", voices=ROOT / "serie-2" / "stimmen.json", cache=ROOT / "serie-2" / "audio" / "teil-02",
         out="16bars-teil-02_cartoon.mp4",
         beatbox=ROOT / "serie-2" / "audio" / "beatbox_90bpm.mp3",
         ambience=ROOT / "serie-2" / "audio" / "stadt_nacht.mp3", indoor=("studio", "backroom", "stairs"),
-        # Spannung nur mit Geräuschen (keine Instrumente): tickende Uhr, Wind-Anstieg, Donner, Atmen, Tür, Hund, Schritte
-        sfx_files={k: ROOT / "serie-2" / "audio" / f"{v}.mp3" for k, v in dict(
-            heart="windboe", hit="autotuer", rise="wind_anstieg", thunder="donner", breath="atmen", door="tuer_knarrt",
-            dog="hund_fern", steps="schritte").items()},
-        loops={"clock": ROOT / "serie-2" / "audio" / "uhr_tickt.mp3"},
+        sfx_files={"heart": ROOT / "serie-2" / "audio" / "windboe.mp3", "hit": ROOT / "serie-2" / "audio" / "autotuer.mp3"},
         pre=0.15, post=0.25, tempo={"Vito": 1.12},
         hook="Ich hab gesehen, wie mein Boss mich verkauft. Heute ist Freitag.",
         hook_shots=2,
@@ -521,45 +530,39 @@ def teil02_16bars():
         cta=dict(text="Folge, damit du's nicht verpasst", line=("Mo", "Folg uns, wenn du wissen willst, wie's ausgeht.", "whispers")),
         shots=[
             # SZENE 1 – Studio, Jonas liest den Vertrag
-            dict(bg=ST, desk=True, beat=0.5, loops={"clock": (0.15, 0.3)}, tag="nervous, reading", line=("Jonas", "Bruder… hier steht: Vorschuss geht direkt an Dritte.", None),
+            dict(bg=ST, desk=True, beat=0.5, tag="nervous, reading", line=("Jonas", "Bruder… hier steht: Vorschuss geht direkt an Dritte.", None),
                  pre=0.5, actors=[A("Mo", 330, 900, 150, mood="cold", gaze=(1, 0.3)), A("Jonas", 740, 920, 145, mood="nervous", gaze=(0, 1))]),
-            dict(bg=ST, beat=0.4, loops={"clock": (0.3, 0.38)}, tag="cold", line=("Mo", "An wen?", "quiet"), actors=[CLOSE("Mo", mood="cold", gaze=(1, 0))]),
-            dict(bg=ST, beat=0.3, loops={"clock": (0.38, 0.6)}, sfx=[(-1.6, "rise", 0.5)], tag="quiet, worried", line=("Jonas", "Steht nicht drin. Und alle deine Songs gehören denen. Für immer.", "quiet"),
+            dict(bg=ST, beat=0.4, tag="cold", line=("Mo", "An wen?", "quiet"), actors=[CLOSE("Mo", mood="cold", gaze=(1, 0))]),
+            dict(bg=ST, beat=0.3, tag="quiet, worried", line=("Jonas", "Steht nicht drin. Und alle deine Songs gehören denen. Für immer.", "quiet"),
                  push=0.1, actors=[CLOSE("Jonas", mood="sad", gaze=(-1, 0))]),
-            dict(bg=ST, dur=1.2, push=0.14, drone=1.4, loops={"clock": (0.75, 0.0)}, sfx=[(0.0, "thunder", 0.8), (0.1, "breath", 0.5)],
-                 actors=[CLOSE("Mo", mood="angry", gaze=(0, 0))]),
+            dict(bg=ST, dur=1.0, push=0.14, drone=1.4, actors=[CLOSE("Mo", mood="angry", gaze=(0, 0))]),
             # SZENE 2 – Hinterzimmer, Mo stellt Hakan
-            dict(bg=BR, tea=True, sfx=[(0.0, "door", 0.7)], tag="angry, hurt", line=("Mo", "Ich hab euch gesehen. Dich und Vito. Im Parkhaus.", None), pre=0.4,
+            dict(bg=BR, tea=True, tag="angry, hurt", line=("Mo", "Ich hab euch gesehen. Dich und Vito. Im Parkhaus.", None), pre=0.4,
                  actors=[A("Mo", 290, 880, 150, mood="angry", point=True, gaze=(1, 0.3)), A("Hakan", 760, 960, 160, mood="cold", gaze=(-1, 0))]),
-            dict(bg=BR, loops={"clock": (0.0, 0.25)}, tag="calm, deep", line=("Hakan", "…Dann weißt du ja Bescheid.", "quiet"), pre=0.7, push=0.08,
+            dict(bg=BR, tag="calm, deep", line=("Hakan", "…Dann weißt du ja Bescheid.", "quiet"), pre=0.7, push=0.08,
                  actors=[CLOSE("Hakan", mood="cold", gaze=(-1, 0))]),
-            dict(bg=BR, shake=True, loops={"clock": 0.25}, sfx=[(-1.0, "rise", 0.45)], tag="shouting, hurt", line=("Mo", "Du verkaufst mich?!", "shout"),
+            dict(bg=BR, shake=True, tag="shouting, hurt", line=("Mo", "Du verkaufst mich?!", "shout"),
                  actors=[CLOSE("Mo", mood="angry", tear=True, gaze=(1, 0))]),
-            dict(bg=BR, tag="cold, quiet", line=("Hakan", "Ich hab dich großgezogen. Jetzt bist du mal dran.", "quiet"), pre=0.6, post=0.9,
-                 sfx=[(-0.8, "thunder", 0.9)],
+            dict(bg=BR, tag="cold, quiet", line=("Hakan", "Ich hab dich großgezogen. Jetzt bist du mal dran.", "quiet"), pre=0.6, post=0.6,
                  push=0.12, drone=1.5, actors=[CLOSE("Hakan", mood="cold", gaze=(1, 0))]),
             # SZENE 3 – Hof, Tarek will los
-            dict(bg=B, tag="furious", line=("Tarek", "Ich fahr jetzt zu diesem Vito. Allein.", "shout"), pre=0.4,
-                 sfx=[(0.0, "dog", 0.35), (0.0, "steps", 0.5)],
+            dict(bg=B, tag="furious", line=("Tarek", "Ich fahr jetzt zu diesem Vito. Allein.", "shout"), pre=0.3,
                  actors=[A("Tarek", 330, 880, 155, mood="angry", gaze=(1, 0)), A("Mo", 740, 940, 150, mood="sad", gaze=(-1, 0))]),
             dict(bg=B, tag="firm", line=("Mo", "Bleib hier. Ich regel das.", None), actors=[CLOSE("Mo", mood="cold", gaze=(-1, 0))]),
-            dict(bg=B, tag="hesitant, nervous", line=("Tarek", "…Mo. Du weißt nicht alles.", "quiet"), pre=0.6, post=0.7, push=0.12, drone=1.4,
-                 sfx=[(0.0, "rise", 0.4), (-0.5, "heart", 0.5)],
+            dict(bg=B, tag="hesitant, nervous", line=("Tarek", "…Mo. Du weißt nicht alles.", "quiet"), pre=0.6, post=0.5, push=0.12, drone=1.4,
                  actors=[CLOSE("Tarek", mood="nervous", gaze=(0, 1))]),
             # SZENE 4 – Studio Elf, 23:40
             dict(bg=ST, dur=1.4, time=("FREITAG\n23:40 UHR", "Studio Elf"), sfx=[(0.0, "whoosh")]),
-            dict(bg=ST, desk=True, loops={"clock": 0.3}, tag="smirking", line=("Vito", "Na? Stift dabei?", None),
+            dict(bg=ST, desk=True, tag="smirking", line=("Vito", "Na? Stift dabei?", None),
                  actors=[A("Vito", 300, 860, 150, mood="smirk", gaze=(1, 0)), A("Mo", 730, 930, 150, mood="angry", gaze=(-1, 0))]),
-            dict(bg=ST, loops={"clock": (0.3, 0.4)}, tag="threatening, low", line=("Mo", "Ich unterschreib gar nix. Nicht für Hakans Schulden.", None),
+            dict(bg=ST, tag="threatening, low", line=("Mo", "Ich unterschreib gar nix. Nicht für Hakans Schulden.", None),
                  actors=[CLOSE("Mo", mood="angry", gaze=(-1, 0))]),
-            dict(bg=ST, loops={"clock": (0.4, 0.5)}, tag="laughs softly, cold", line=("Vito", "Hakan? Der ist nur der Bote.", None), pre=0.4,
+            dict(bg=ST, tag="laughs softly, cold", line=("Vito", "Hakan? Der ist nur der Bote.", None), pre=0.4,
                  actors=[CLOSE("Vito", mood="smirk", gaze=(1, 0))]),
             dict(bg=ST, tag="whispers, threatening", line=("Vito", "Frag mal deinen Cousin, wessen Schulden das sind.", "whisper"),
-                 pre=0.4, push=0.14, drone=1.6, loops={"clock": (0.5, 0.8)}, sfx=[(0.0, "rise", 0.55)],
-                 actors=[CLOSE("Vito", mood="cold", gaze=(1, 0))]),
-            dict(bg=ST, dur=1.5, push=0.18, drone=1.7, sfx=[(0.0, "thunder", 1.0), (0.05, "breath", 0.6)],
-                 actors=[CLOSE("Mo", mood="shock", gaze=(0, 0))]),
-            dict(bg=B, dur=1.6, push=0.12, drone=1.7, sfx=[(0.0, "heart", 0.5)], actors=[CLOSE("Tarek", mood="sad", gaze=(1, 1))]),
+                 pre=0.4, push=0.14, drone=1.6, actors=[CLOSE("Vito", mood="cold", gaze=(1, 0))]),
+            dict(bg=ST, dur=1.3, push=0.18, drone=1.7, sfx=[(0.0, "heart")], actors=[CLOSE("Mo", mood="shock", gaze=(0, 0))]),
+            dict(bg=B, dur=1.4, push=0.12, drone=1.7, actors=[CLOSE("Tarek", mood="sad", gaze=(1, 1))]),
         ],
     )
 
@@ -571,6 +574,8 @@ def lerp(a, b, k):
 def build(teil):
     ep = {"teil-01": teil01, "16bars-teil-01": teil01_16bars, "16bars-teil-02": teil02_16bars}[teil]()
     voices = json.loads(Path(ep["voices"]).read_text()) if ep.get("tts") == "elevenlabs" else None
+    if voices and ep.get("voice_override"):  # z. B. Mo ab Teil 3 mit neuer Stimme
+        voices.update(ep["voice_override"])
     work = ROOT / "output" / teil / "cartoon"
     work.mkdir(parents=True, exist_ok=True)
 
@@ -619,7 +624,9 @@ def build(teil):
     for s in shots:
         a = int(t0 * SR)
         n = int(s["dur"] * SR)
-        if amb is not None:
+        if ep.get("sfx") is False:
+            pass
+        elif amb is not None:
             indoor = s.get("bg") in ep.get("indoor", ())
             mix[a:a + n] += 0.22 * s.get("drone", 1.0) * amb[indoor][a:a + n]
         else:
@@ -629,10 +636,10 @@ def build(teil):
         if "audio" in s:
             st = int((t0 + s["start"]) * SR)
             mix[st:st + len(s["audio"])] += s["audio"]
-        for k_, vol in s.get("loops", {}).items():
+        for k_, vol in ({} if ep.get("sfx") is False else s.get("loops", {})).items():
             v0, v1 = vol if isinstance(vol, tuple) else (vol, vol)
             mix[a:a + n] += loops[k_][a:a + n] * np.linspace(v0, v1, len(loops[k_][a:a + n]))
-        for item in s.get("sfx", []):
+        for item in ([] if ep.get("sfx") is False else s.get("sfx", [])):
             at, kind = item[0], item[1]
             gain = item[2] if len(item) > 2 else 0.6
             if at < 0:  # negative Zeit = ab Ende der Einstellung
@@ -642,8 +649,9 @@ def build(teil):
             st = int((t0 + at) * SR)
             mix[st:st + len(snd)] += snd[:len(mix) - st]
         t0 += s["dur"]
-    hit = 1.15 * files["hit"] if "hit" in files else sfx_hit()
-    mix[int(t0 * SR):int(t0 * SR) + len(hit)] += hit[:len(mix) - int(t0 * SR)]
+    if ep.get("sfx") is not False:
+        hit = 1.15 * files["hit"] if "hit" in files else sfx_hit()
+        mix[int(t0 * SR):int(t0 * SR) + len(hit)] += hit[:len(mix) - int(t0 * SR)]
     if cta and "audio" in cta:
         st = int((t0 + 0.6) * SR)
         mix[st:st + len(cta["audio"])] += cta["audio"][:len(mix) - st]
@@ -713,6 +721,11 @@ def build(teil):
                     light_sweep(frame, k)
                 if s.get("flicker"):
                     flicker(frame, t)
+                ws = s.get("wobble", 0)
+                if ep.get("tension_wobble") and not ws and s.get("drone", 1.0) >= 1.4:  # Spannung = Bild wackelt
+                    ws = min(1.0, (s["drone"] - 1.2) * 1.6)
+                if ws:
+                    frame = wobble(frame, t, ws)
                 if s.get("shake"):
                     frame = frame.transform(frame.size, Image.AFFINE, (1, 0, int(8 * math.sin(t * 23)), 0, 1, int(6 * math.cos(t * 19))))
             if text and lt >= s.get("start", 0) - 0.05:
