@@ -4,6 +4,7 @@
 - **Länge: maximal 1:10 Minuten**, inklusive Endkarte.
 - **Call to Action am Ende:** z. B. „Folge für Teil 2 ✅“, als Text auf der Endkarte und am besten auch gesprochen.
 - Keine Instrumente: Beat nur als Beatbox, Atmo aus Stadt und Wind, Geräusche statt Drone oder Bass.
+- Spannung nur mit Geräuschen aufbauen: tickende Uhr (wird lauter), anschwellender Wind vor Enthüllungen, Donner nach harten Sätzen, Atmen bei Schock, Tür/Schritte/Hund für Atmosphäre (`serie-2/audio/`).
 - Zeitsprünge zwischen Szenen einblenden („AM NÄCHSTEN TAG“ …).
 
 ## Figuren
