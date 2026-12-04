@@ -11,49 +11,28 @@
 
 **Bekannte Figuren:** Mo · Jonas (hat Vitos Angebot angenommen) · Tarek (will seinen Fehler wiedergutmachen) · Hakan (ist zurückgetreten, arbeitet jetzt in einer Autowaschanlage) · Vito
 
-## Großer Bogen
-Jonas hat Vitos Angebot angenommen. Vito will aber gar nicht Jonas' Beats, sondern die **Rechte an Mos Song „Letzte Strophe“**, denn Jonas hat die Projektdateien. Gleichzeitig zieht **Ilyas** in den Block, ein Fremder, der Mo immer wieder aus der Patsche hilft. Am Ende kommt heraus, wer er wirklich ist.
+## Großer Bogen: „7 TAGE“ (überarbeitet)
+Tareks Schulden sind noch offen, weil Mo nicht unterschrieben hat. **Rashid stellt Mo ein Ultimatum: „Sieben Tage. Fünfzigtausend. Oder dein Cousin ist weg.“**
+- **Countdown:** Jede Folge ist ein Tag, eingeblendet als „NOCH 7 TAGE“, „NOCH 6 TAGE“ … bis „TAG 0“.
+- **Rätsel:** Gleich in Folge 1 wird klar: **Einer aus der Crew arbeitet für Rashid.** Die Zuschauer raten in den Kommentaren mit.
+- **Verdächtige:** **Ilyas**, der Neue: taucht genau jetzt auf und hat Rashids Nummer. **Jonas**: hat plötzlich Bargeld. **Emre**: rappt für Vito.
+- **Auflösung (Folge 8):** Jonas nahm Vitos Geld heimlich, um Mos Schulden zu bezahlen. Ilyas ist Mos Halbbruder, vom Vater geschickt, um ihn zu beschützen. **Der echte Verräter ist Emre**, Tareks kleiner Bruder, der Mos Platz will.
+- **In jeder Folge:** Cold Open mit dem stärksten Moment · in der Mitte friert die Szene ein, eine Figur spricht in die Kamera („Warte mal, warte mal… wenn du wissen willst, wie's weitergeht, folg uns.“) mit „+ FOLGEN“ · Endkarte mit „NOCH X TAGE…“, „+ FOLGEN“ und Kommentar-Frage.
 
-## Die 8 Folgen
-**Folge 1 – Der Neue**
-Ein Fremder mit Sporttasche zieht in Block 16: Ilyas. Tarek misstraut ihm. Jonas trifft heimlich Vito: 30.000 für „die Dateien“. Jonas zögert, denn der Laden seines Vaters steht vor dem Aus.
-→ *Cliffhanger:* Jonas sagt „Deal.“, und genau in diesem Moment ruft Mo an. Jonas drückt ihn weg.
-
-**Folge 2 – Doppelleben**
-Jonas ist tagsüber mit Mo im Studio und nachts weg. Tarek bemerkt neue Sneaker und viel Bargeld: „Woher hast du das?“ Ilyas beobachtet Jonas beim Einsteigen in Vitos Auto.
-→ *Cliffhanger:* Mos Song ist von allen Plattformen verschwunden: „Urheberrechtsbeschwerde: Nachtwerk Records.“
-
-**Folge 3 – Wem gehört der Song?**
-In der Beschwerde steht als Produzent: Jonas. Mo besucht Hakan in der Waschanlage. Hakan: „Wer den Beat hat, hat den Song.“ Ilyas taucht auf und sagt Mo zum ersten Mal etwas: „Dein Freund war gestern bei Vito.“
-→ *Cliffhanger:* Mo bricht ins Studio ein. Es ist leer, alles ist weg.
-
-**Folge 4 – Der neue Rapper**
-Vito präsentiert seinen neuen Artist: Emre, Tareks kleinen Bruder, auf Jonas' Beats. Der Block ist gespalten. Tarek stellt Emre zur Rede: „Du rappst für die Leute, die mich fast kaputt gemacht haben?!“
-→ *Cliffhanger:* Emres neuer Track ist ein Diss gegen Mo. Emre: „Die Zeilen hat Jonas geschrieben.“
-
-**Folge 5 – Beef**
-Tarek will es mit Fäusten klären. Mo hält ihn auf: „Wir regeln das mit Worten.“ Ein Battle wird angesetzt, Mo gegen Emre im Hof. Ilyas warnt Mo: „Hinter Vito steht einer, gegen den du nicht gewinnst.“
-→ *Cliffhanger:* Ein schwarzer Wagen hält an Hakans Waschanlage. Rashid steigt aus: „Hakan. Lange nicht gesehen.“
-
-**Folge 6 – Die Rechnung**
-Rashid zu Hakan: Tareks Schulden sind nicht bezahlt, weil Mo nicht unterschrieben hat. Jetzt nimmt er sich die Rechte über Jonas. Jonas merkt: Vito wollte nie ihn, nur den Song. Ilyas erkennt Rashid und verschwindet sofort.
-→ *Cliffhanger:* Um 2:14 Uhr ruft Jonas Mo an: „Bruder… ich hab richtig Scheiße gebaut.“
-
-**Folge 7 – Battle**
-Im Hof stehen sich Mo und Emre gegenüber, mit Beatbox im Hintergrund. Mo disst Emre nicht, er rappt darüber, wie Vito Jungs aus dem Block benutzt. Emre lässt das Mikro sinken. Jonas taucht auf, mit einem USB-Stick in der Hand: die Projektdateien.
-→ *Cliffhanger:* Rashids Wagen fährt in den Hof. Rashid: „Den Stick. Jetzt.“ Ilyas stellt sich vor Mo.
-
-**Folge 8 – Ehre (Staffelfinale)**
-Jonas gibt Rashid den Stick, aber der ist leer. Die echten Dateien haben Mo und Jonas längst selbst veröffentlicht, mit den Credits „Mo & Jonas · Block 16“. Rashid hat nichts mehr in der Hand: „Ihr seid es nicht wert.“ Vito steht allein da. Die Crew findet wieder zusammen: Mo, Jonas, Tarek, Emre, Hakan. Mo zu Jonas: „Du hast mich verkauft. Und dann zurückgekauft.“
-→ *Staffel-Cliffhanger:* Ilyas packt seine Tasche. Mo fragt: „Wer bist du eigentlich?“ Ilyas: „Dein Bruder. Gleicher Vater.“ Er gibt Mo ein altes Foto. „Er will dich sehen.“
-
----
-*Nach deinem OK:* Stimmen für Ilyas, Rashid und Emre mit Hörproben, dann Folge für Folge Drehbuch und Video.
+## Die 8 Folgen (Countdown)
+1. **Noch 7 Tage:** Ultimatum. Tarek ist verschwunden, nur sein Handy liegt da. Ilyas weiß, wo Tarek ist. Hakan: „Einer von euch hat geredet.“ → *Auf Ilyas' Handy: ein Foto von Mo, geschickt von „Rashid“. Ilyas: „Gib mir das Handy, Mo.“ Mo: „Komm und hol's dir.“*
+2. **Noch 6 Tage:** Showdown Mo gegen Ilyas. Ilyas sagt nur: „Ich bin nicht dein Feind.“ und verschwindet. Jonas bietet Mo plötzlich 10.000 an: „Frag nicht, woher.“ → *Mo folgt Jonas und sieht ihn in Vitos Auto steigen.*
+3. **Noch 5 Tage:** Mo stellt Jonas zur Rede, der schweigt. Emre will helfen: „Ich hab einen Plan.“ → *Mos Song ist von allen Plattformen gelöscht: Nachtwerk Records hat ihn sich geholt.*
+4. **Noch 4 Tage:** Emre wird Vitos neuer Artist. Tarek rastet aus: „Mein eigener Bruder!“ Emre: „Irgendwer muss das Geld ja ranschaffen.“ → *Rashid weiß von einem Treffen, von dem nur vier Leute wussten.*
+5. **Noch 3 Tage:** Mo legt eine Falle und erzählt jedem Verdächtigen einen anderen Treffpunkt. → *Rashids Leute stehen an dem Ort, den Mo nur Jonas genannt hat.*
+6. **Noch 2 Tage:** Die Crew stößt Jonas raus. Jonas am Boden: „Ich wollte dich retten.“ Ilyas: „Er sagt die Wahrheit. Dein Verräter ist noch hier.“ → *Um 2:14 Uhr ruft eine unbekannte Nummer Mo an: „Du hast den Falschen rausgeworfen.“*
+7. **Noch 1 Tag:** Mo rappt im Hof über Verrat, zur Beatbox. Jonas bringt das Geld: 50.000, von Vito, für die Rechte. → *Emres Handy leuchtet auf: „Rashid: Morgen 20 Uhr. Bring ihn mit.“*
+8. **Tag 0 (Finale):** Emre ist der Verräter. Er dachte, ohne Mo wäre er die Nummer 1. Mo zahlt nicht, sondern dreht den Spieß um. Rashid zieht ab, Emre steht allein da. → *Staffel-Cliffhanger: Ilyas: „Ich bin dein Bruder. Gleicher Vater. Er will dich sehen.“*
 
 ---
 ## Gebaut
 | Folge | Titel | Video | Länge |
 |---|---|---|---|
-| 1 | Der Neue | `folgen/16bars-s2-folge-01_cartoon.mp4` | 62 Sek. |
+| 1 | Noch 7 Tage | `folgen/16bars-s2-folge-01_cartoon.mp4` | 62 Sek. |
 
-**Folge 1 – Ablauf:** Cold Open: Jonas flüstert „…Deal.“, das Handy zeigt „Mo ruft an … 23:52“, Jonas drückt weg → „6 STUNDEN VORHER“ → Ilyas kommt mit Sporttasche in den Block („Nein. Hab's schon gefunden.“ / „Du bist Mo, oder? Der mit dem Song.“ – „Jemand, der zuhört.“) → Jonas muss angeblich zum Laden seines Vaters, Mo: „Sag Bescheid, wenn du was brauchst, Bruder.“ → „23:40 UHR · Parkdeck“: Vito bietet 30.000 für die Projektdateien, droht („Dann bist du der Nächste, der was verliert.“) → Ilyas beobachtet aus dem Dunkeln → Jonas: „…Deal.“, drückt Mo weg → Ilyas: „Hab ich's mir gedacht.“
+**Folge 1 – Ablauf (neu, „Noch 7 Tage“):** Cold Open: Rashid: „Sieben Tage. Fünfzigtausend. Oder dein Cousin ist weg.“ → NOCH 7 TAGE → Treppenhaus: „Tarek?!“, nur sein Handy liegt da → Hof: Ilyas: „Suchst du deinen Cousin? Er ist bei Hakan. Er lebt. Beeil dich.“ → **Mitte: Mo in die Kamera: „Warte mal, warte mal… folg uns. Jetzt.“ + FOLGEN** → Hinterzimmer: Tarek: „Die wussten alles.“ Hakan: „Einer von euch hat geredet.“ → Ilyas' Handy: Foto von Mo, von „Rashid“ → „Gib mir das Handy, Mo.“ – „Komm und hol's dir.“ → Endkarte „NOCH 6 TAGE…“ + Kommentar-Frage.

@@ -273,6 +273,17 @@ def time_card(frame, lt, dur, bg, title, sub=None):
         d.text(((W - w) / 2, y + 50), sub, font=f2, fill=tuple(int(190 * a) for _ in range(3)), stroke_width=4, stroke_fill=(0, 0, 0))
 
 
+def follow_button(frame, lt, y=820, scale=1.0):
+    d = ImageDraw.Draw(frame)
+    pulse = (1 + 0.07 * math.sin(lt * 7)) * scale
+    bw, bh = 420 * pulse, 120 * pulse
+    d.rounded_rectangle([W / 2 - bw / 2, y - bh / 2, W / 2 + bw / 2, y + bh / 2], int(bh / 2), fill=(254, 44, 85),
+                        outline=(255, 255, 255), width=6)
+    f = ImageFont.truetype(C.FONT_B, int(62 * pulse))
+    w = d.textlength("+ FOLGEN", font=f)
+    d.text((W / 2 - w / 2, y - 38 * pulse), "+ FOLGEN", font=f, fill=(255, 255, 255))
+
+
 def end_card_cta(ende, cta, lt, t):
     """Endkarte mit Call to Action: „Teil X folgt…“, Folgen-Button, sprechende Figur unten."""
     frame = Image.new("RGB", (W, H), (8, 8, 12))
@@ -643,57 +654,57 @@ def staffel2_basis(folge, **kw):
 
 
 def s2_folge01():
-    """Staffel 2, Folge 1 – Der Neue."""
-    B, P = "block", "rooftop"
+    """Staffel 2 „7 TAGE“, Folge 1 – Noch 7 Tage."""
+    B, SW, BR = "block", "stairs", "backroom"
     return staffel2_basis(
         1,
-        hook="Mein bester Freund drückt meinen Anruf weg. Für 30.000.",
-        cta=dict(text="Folge, damit du Folge 2 nicht verpasst", line=("Mo", "Folg uns. Sonst verpasst du, wer mich verrät.", "low, serious")),
+        hook="Sieben Tage. Fünfzigtausend. Oder mein Cousin ist weg.",
+        hook_shots=2,
+        ende="NOCH 6 TAGE…",
+        cta=dict(text="Folge 2 kommt – folge, damit du sie nicht verpasst", line=("Mo", "Wer ist der Verräter? Schreib's in die Kommentare. Und folg uns.", "low, serious")),
         shots=[
-            # COLD OPEN (Flash-Forward): der Verrat zuerst
-            dict(bg=P, car=(540, 1330, 1.0), tag="whispers, nervous", line=("Jonas", "…Deal.", "whisper"), pre=0.3, post=0.3, drone=1.7,
-                 actors=[CLOSE("Jonas", mood="nervous", gaze=(1, 0))]),
-            dict(bg=None, dur=1.5, phone_closeup=("Mo", "ruft an …", "23:52")),
-            dict(bg=P, dur=1.1, push=0.16, drone=1.6, actors=[CLOSE("Jonas", mood="sad", phone=True, gaze=(0, 1))]),
-            dict(bg=B, dur=1.4, time=("6 STUNDEN\nVORHER", "Hof, Block 16")),
-            # SZENE 1 – Der Neue kommt in den Block
-            dict(bg=B, tag="suspicious", line=("Tarek", "Wer ist das denn?", None), pre=0.6,
-                 actors=[A("Tarek", 230, 960, 135, mood="cold", gaze=(1, 0)), A("Mo", 470, 990, 135, gaze=(1, 0)),
-                         A("Ilyas", 1300, 900, 150, x_to=820, mood="cold", duffel=True, gaze=(-1, 0))]),
-            dict(bg=B, shake=True, tag="aggressive, loud", line=("Tarek", "Ey! Du! Suchst du was?", "shout"),
-                 actors=[CLOSE("Tarek", mood="angry", point=True, gaze=(1, 0))]),
-            dict(bg=B, tag="calm, low", line=("Ilyas", "Nein. Hab's schon gefunden.", "quiet"), pre=0.7, post=0.5, push=0.1, drone=1.4,
+            # COLD OPEN – Rashid stellt das Ultimatum
+            dict(bg=B, sweep=True, tag="cold, calm", line=("Rashid", "Sieben Tage. Fünfzigtausend.", "quiet"), pre=0.5, drone=1.5,
+                 actors=[CLOSE("Rashid", mood="cold", gaze=(1, 0))]),
+            dict(bg=B, tag="threatening, quiet", line=("Rashid", "Oder dein Cousin ist weg.", "quiet"), pre=0.3, push=0.14, drone=1.8,
+                 actors=[CLOSE("Rashid", mood="cold", gaze=(0, 0))]),
+            dict(bg=B, dur=0.9, push=0.18, drone=1.8, actors=[CLOSE("Mo", mood="shock", gaze=(-1, 0))]),
+            dict(bg=B, dur=1.6, time=("NOCH 7 TAGE", "bis Rashid zurückkommt")),
+            # SZENE 1 – Treppenhaus: Tarek ist weg
+            dict(bg="stairs", flicker=True, shake=True, tag="panicked, shouting", line=("Mo", "Tarek?! Tarek!", "shout"), pre=0.3,
+                 actors=[CLOSE("Mo", mood="shock", gaze=(1, -0.5))]),
+            dict(bg=None, dur=1.5, phone_closeup=("Mo", "3 verpasste Anrufe", "21:14")),
+            dict(bg="stairs", flicker=True, tag="scared, quiet", line=("Mo", "Sein Handy… er geht nie ohne sein Handy.", "quiet"), drone=1.5,
+                 actors=[CLOSE("Mo", mood="sad", gaze=(0, 1))]),
+            # SZENE 2 – Hof: der Fremde
+            dict(bg=B, tag="calm, low", line=("Ilyas", "Suchst du deinen Cousin?", "quiet"), pre=0.5,
+                 actors=[A("Mo", 300, 900, 150, mood="shock", gaze=(1, 0)), A("Ilyas", 780, 880, 155, mood="cold", duffel=True, gaze=(-1, 0))]),
+            dict(bg=B, shake=True, tag="aggressive", line=("Mo", "Wer bist du?!", "shout"), actors=[CLOSE("Mo", mood="angry", gaze=(1, 0))]),
+            dict(bg=B, tag="calm, serious", line=("Ilyas", "Er ist bei Hakan. Er lebt. Beeil dich.", "quiet"), pre=0.4, drone=1.5,
                  actors=[CLOSE("Ilyas", mood="cold", gaze=(-1, 0))]),
-            dict(bg=B, tag="quiet, knowing", line=("Ilyas", "Du bist Mo, oder? Der mit dem Song.", "quiet"), pre=0.4,
-                 actors=[A("Mo", 330, 900, 150, mood="cold", gaze=(1, 0)), A("Ilyas", 760, 880, 155, mood="cold", duffel=True, gaze=(-1, 0))]),
-            dict(bg=B, tag="cautious", line=("Mo", "Wer will das wissen?", None), actors=[CLOSE("Mo", mood="cold", gaze=(1, 0))]),
-            dict(bg=B, tag="calm, mysterious", line=("Ilyas", "Jemand, der zuhört.", "quiet"), pre=0.4, post=0.5, push=0.12, drone=1.4,
-                 actors=[CLOSE("Ilyas", mood="smirk", gaze=(-1, 0))]),
-            dict(bg=B, tag="nervous, hurried", line=("Jonas", "Ich muss los. Mein Vater… der Laden.", None),
-                 actors=[A("Mo", 330, 900, 150, gaze=(1, 0)), A("Jonas", 750, 930, 145, mood="nervous", gaze=(-1, 1))]),
-            dict(bg=B, tag="warm", line=("Mo", "Sag Bescheid, wenn du was brauchst, Bruder.", None),
-                 actors=[CLOSE("Mo", mood="smirk", gaze=(1, 0))]),
-            dict(bg=B, dur=1.1, push=0.12, drone=1.4, actors=[CLOSE("Jonas", mood="sad", gaze=(-1, 1))]),
-            # SZENE 2 – Parkdeck, Vito wartet
-            dict(bg=P, dur=1.4, time=("23:40 UHR", "Parkdeck")),
-            dict(bg=P, car=(540, 1330, 1.0), tag="smooth", line=("Vito", "Dreißigtausend. Für die Projektdateien von Letzte Strophe.", None),
-                 pre=0.4, actors=[A("Vito", 330, 880, 150, mood="smirk", gaze=(1, 0)), A("Jonas", 760, 900, 145, mood="nervous", gaze=(-1, 0))]),
-            dict(bg=P, tag="nervous", line=("Jonas", "Das ist Mos Song.", "quiet"), actors=[CLOSE("Jonas", mood="nervous", gaze=(-1, 0))]),
-            dict(bg=P, tag="cold, smiling", line=("Vito", "Und dein Beat. Wie läuft eigentlich der Laden von deinem Vater?", None),
-                 push=0.1, drone=1.4, actors=[CLOSE("Vito", mood="smirk", gaze=(1, 0))]),
-            dict(bg=P, tag="quiet, defeated", line=("Jonas", "…Wie lange hab ich Zeit?", "quiet"), pre=0.6,
-                 actors=[CLOSE("Jonas", mood="sad", gaze=(0, 1))]),
-            dict(bg=P, tag="smirking", line=("Vito", "Bis ich den Motor anmache.", None), actors=[CLOSE("Vito", mood="cold", gaze=(1, 0))]),
-            dict(bg=P, tag="scared", line=("Jonas", "Und wenn Mo das rausfindet?", "quiet"), actors=[CLOSE("Jonas", mood="nervous", gaze=(-1, 0))]),
-            dict(bg=P, tag="cold, threatening", line=("Vito", "Dann bist du der Nächste, der was verliert.", "quiet"), push=0.12, drone=1.5,
-                 actors=[CLOSE("Vito", mood="cold", gaze=(1, 0))]),
-            dict(bg=P, dur=1.5, push=0.12, drone=1.6, actors=[A("Ilyas", 900, 860, 110, mood="cold", gaze=(-1, 0))]),
-            dict(bg=P, tag="whispers, nervous", line=("Jonas", "…Deal.", "whisper"), pre=0.5, post=0.3, drone=1.7,
-                 actors=[CLOSE("Jonas", mood="nervous", gaze=(1, 0))]),
-            dict(bg=None, dur=1.4, phone_closeup=("Mo", "ruft an …", "23:52")),
-            dict(bg=P, dur=1.0, drone=1.6, actors=[CLOSE("Jonas", mood="sad", phone=True, gaze=(0, 1))]),
-            dict(bg=P, tag="quiet, cold", line=("Ilyas", "Hab ich's mir gedacht.", "quiet"), pre=0.6, post=0.7, push=0.16, drone=1.8,
-                 actors=[CLOSE("Ilyas", mood="cold", gaze=(-1, 0))]),
+            # MITTEN IM VIDEO: Mo spricht in die Kamera – Call to Action
+            dict(bg=B, mid_cta=True, tag="urgent, breaking the fourth wall, low",
+                 line=("Mo", "Warte mal, warte mal… Wenn du wissen willst, wie's weitergeht – folg uns. Jetzt.", None), pre=0.3, post=0.4,
+                 actors=[CLOSE("Mo", mood="smirk", gaze=(0, 0))]),
+            # SZENE 3 – Hinterzimmer
+            dict(bg=BR, tea=True, tag="scared, shaky", line=("Tarek", "Die standen vor meiner Tür, Mo. Die wussten alles.", None), pre=0.3,
+                 actors=[A("Tarek", 300, 900, 150, mood="sad", tear=True, gaze=(1, 0)), A("Hakan", 770, 940, 160, mood="cold", gaze=(-1, 0))]),
+            dict(bg=BR, tag="serious, deep", line=("Hakan", "Rashid wusste, wo er wohnt. Wann er allein ist.", "quiet"),
+                 actors=[CLOSE("Hakan", mood="cold", gaze=(-1, 0))]),
+            dict(bg=BR, tag="cold, quiet", line=("Hakan", "Einer von euch hat geredet.", "quiet"), pre=0.6, post=0.5, push=0.14, drone=1.7,
+                 actors=[CLOSE("Hakan", mood="cold", gaze=(0, 0))]),
+            dict(bg=BR, tag="cold, low", line=("Mo", "Und genau heute zieht ein Fremder in den Block…", "quiet"), drone=1.5,
+                 actors=[CLOSE("Mo", mood="angry", gaze=(1, 0))]),
+            # SZENE 4 – Hof: das Foto
+            dict(bg=B, dur=1.4, push=0.05, actors=[A("Ilyas", 760, 880, 150, mood="cold", phone_ear=True, gaze=(1, 0)),
+                                                   A("Mo", -100, 960, 160, x_to=260, mood="cold", gaze=(1, 0))]),
+            dict(bg=None, dur=1.8, phone_closeup=("Rashid", "Foto empfangen", "23:07")),
+            dict(bg=B, tag="shocked, whisper", line=("Mo", "Das… bin ich.", "whisper"), pre=0.3, drone=1.8, push=0.16,
+                 actors=[CLOSE("Mo", mood="shock", phone=True, gaze=(0, 0))]),
+            dict(bg=B, tag="cold, quiet, dangerous", line=("Ilyas", "Gib mir das Handy, Mo.", "quiet"), pre=0.6, post=0.3, push=0.16, drone=1.9,
+                 actors=[CLOSE("Ilyas", mood="cold", gaze=(0, 0))]),
+            dict(bg=B, shake=True, tag="cold, defiant, low", line=("Mo", "Komm und hol's dir.", None), pre=0.5, post=0.9, push=0.18, drone=1.9,
+                 actors=[CLOSE("Mo", mood="angry", phone=True, gaze=(0, 0))]),
         ],
     )
 
@@ -809,6 +820,9 @@ def build(teil):
         bg = None
         if s.get("bg"):
             bg = bgs.setdefault(s["bg"], C.background(s["bg"]))
+            if s.get("mid_cta"):  # Szene „eingefroren“: Hintergrund grau, Figur spricht in die Kamera
+                from PIL import ImageOps
+                bg = Image.blend(ImageOps.grayscale(bg).convert("RGB"), Image.new("RGB", (W, H)), 0.35)
         speaker, text, fx = s.get("line", (None, "", None))
         for f in range(frames):
             lt, t = f / FPS, t0 + f / FPS
@@ -861,6 +875,8 @@ def build(teil):
                     frame = wobble(frame, t, ws)
                 if s.get("shake"):
                     frame = frame.transform(frame.size, Image.AFFINE, (1, 0, int(8 * math.sin(t * 23)), 0, 1, int(6 * math.cos(t * 19))))
+            if s.get("mid_cta") and lt >= 0.3:
+                follow_button(frame, lt, y=430)
             if text and lt >= s.get("start", 0) - 0.05:
                 C.caption(frame, s.get("label", speaker), text)
             if si < ep.get("hook_shots", 0):
