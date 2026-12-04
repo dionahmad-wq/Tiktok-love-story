@@ -6,8 +6,11 @@
   4. Sounddesign: Spannungs-Drone, Handy-Vibration, Nachrichten-Ping, Herzschlag, Bass-Hit
   5. Mischen und Export als 9:16-MP4
 
-  python3 produktion/folge_cartoon.py teil-01
+  python3 produktion/folge_cartoon.py teil-01          # „2:14 Uhr“ Teil 1 (Piper-Stimmen)
+  python3 produktion/folge_cartoon.py 16bars-teil-01   # „16 BARS“ Teil 1 (ElevenLabs-Stimmen, Cache in serie-2/audio/)
 """
+import hashlib
+import json
 import math
 import re
 import subprocess
@@ -84,6 +87,26 @@ def make_line(work, idx, speaker, text, fx):
     return load_wav(out)
 
 
+def make_line_elevenlabs(work, cache, idx, speaker, text, fx, tag, voices):
+    """Zeile über ElevenLabs (eleven_v3 mit Emotions-Tag). Jede Zeile wird nur einmal erzeugt:
+    der Dateiname hängt an Stimme, Tag und Text, Änderungen am Drehbuch erzeugen nur die geänderten Zeilen neu."""
+    import stimmen
+    spoken = f"[{tag}] {text}" if tag else text
+    key = hashlib.sha1(f"{voices[speaker]}|{spoken}".encode()).hexdigest()[:10]
+    mp3 = cache / f"{speaker}_{key}.mp3"
+    if not mp3.exists():
+        cache.mkdir(parents=True, exist_ok=True)
+        mp3.write_bytes(stimmen.tts(voices[speaker], spoken, speaker, "eleven_v3"))
+        print(f"   ElevenLabs → {mp3.name}", flush=True)
+    out = work / f"line{idx:02d}.wav"
+    # Stille vorn/hinten weg, lange Pausen in der Zeile auf 0.35 s kürzen
+    filt = ("silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,"
+            f"areverse,silenceremove=stop_periods=-1:stop_duration=0.6:stop_threshold=-45dB:stop_silence=0.35{FX[fx]}")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3), "-af", filt, "-ac", "1", "-ar", str(SR), str(out)],
+                   check=True)
+    return load_wav(out)
+
+
 def load_wav(path):
     with wave.open(str(path)) as w:
         a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
@@ -131,6 +154,44 @@ def sfx_hit():
     return 0.8 * np.sin(2 * np.pi * 40 * t * (1 - 0.15 * t)) * np.exp(-2.2 * t) + 0.15 * np.random.default_rng(1).normal(size=len(t)) * np.exp(-25 * t)
 
 
+def beat_track(dur, bpm=90):
+    """Dunkler Boom-Bap-Beat: Kick, Snare, Hi-Hats, Sub-Bass in Moll."""
+    rng = np.random.default_rng(7)
+    t = np.arange(int(SR * dur)) / SR
+    out = np.zeros_like(t)
+    step = 60 / bpm / 2  # Achtel
+    bass_notes = [55.0, 55.0, 65.4, 49.0]
+    for i, at in enumerate(np.arange(0, dur, step)):
+        pos = i % 16
+        u = t - at
+        m = (u >= 0) & (u < 0.6)
+        if pos in (0, 5, 8, 11):  # Kick
+            out[m] += 0.9 * np.sin(2 * np.pi * (48 + 90 * np.exp(-30 * u[m])) * u[m]) * np.exp(-9 * u[m])
+        if pos in (4, 12):  # Snare
+            n = rng.normal(size=m.sum())
+            out[m] += (0.35 * n + 0.25 * np.sin(2 * np.pi * 190 * u[m])) * np.exp(-16 * u[m])
+        m2 = (u >= 0) & (u < 0.05)  # Hi-Hat
+        out[m2] += 0.08 * rng.normal(size=m2.sum()) * np.exp(-90 * u[m2])
+        if pos % 4 == 0:  # Sub-Bass
+            f = bass_notes[(i // 8) % 4]
+            m3 = (u >= 0) & (u < step * 4)
+            out[m3] += 0.25 * np.sin(2 * np.pi * f * u[m3]) * np.exp(-1.5 * u[m3])
+    return 0.3 * out
+
+
+def sfx_car(dur=2.0):
+    t = np.arange(int(SR * dur)) / SR
+    env = np.sin(np.pi * t / dur) ** 2
+    noise = np.convolve(np.random.default_rng(3).normal(size=len(t)), np.ones(200) / 200, mode="same")
+    return env * (0.5 * noise * 6 + 0.12 * np.sin(2 * np.pi * 38 * t))
+
+
+def sfx_whoosh(dur=0.6):
+    t = np.arange(int(SR * dur)) / SR
+    noise = np.random.default_rng(5).normal(size=len(t))
+    return 0.25 * np.convolve(noise, np.ones(30) / 30, mode="same") * np.sin(np.pi * t / dur) ** 2
+
+
 def drone(dur, intensity):
     t = np.arange(int(SR * dur)) / SR
     return intensity * (0.06 * np.sin(2 * np.pi * 55 * t) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.17 * t))
@@ -154,6 +215,38 @@ def phone_closeup(frame, lt, notify):
         d.text((x0 + 80, y0 + 350), notify[0], font=ImageFont.truetype(C.FONT_B, 48), fill=(20, 20, 24))
         d.text((x0 + 80, y0 + 420), notify[1], font=ImageFont.truetype(C.FONT_B, 34), fill=(90, 90, 100))
         d.ellipse([x0 + 420, y0 + 360, x0 + 480, y0 + 420], fill=(230, 40, 60))
+
+
+def card_closeup(frame, lt, bg):
+    """Großaufnahme Visitenkarte vor unscharfem Hintergrund."""
+    from PIL import ImageFilter
+    frame.paste(bg.filter(ImageFilter.GaussianBlur(18)))
+    d = ImageDraw.Draw(frame)
+    k = min(1.0, lt / 0.35)
+    y0 = int(1900 - k * 1180)
+    x0 = 150
+    d.ellipse([x0 + 520, y0 + 330, x0 + 760, y0 + 560], fill=(214, 168, 130), outline=C.OUTLINE, width=8)  # Daumen
+    d.rounded_rectangle([x0, y0, x0 + 780, y0 + 460], 26, fill=(14, 14, 18), outline=(200, 170, 90), width=8)
+    d.text((x0 + 60, y0 + 70), "VITO", font=ImageFont.truetype(C.FONT_B, 120), fill=(230, 200, 120))
+    d.line([(x0 + 60, y0 + 230), (x0 + 720, y0 + 230)], fill=(200, 170, 90), width=5)
+    d.text((x0 + 60, y0 + 260), "NACHTWERK RECORDS", font=ImageFont.truetype(C.FONT_B, 54), fill=(240, 240, 240))
+    d.text((x0 + 60, y0 + 345), "Studio Elf", font=ImageFont.truetype(C.FONT_B, 44), fill=(160, 160, 170))
+    d.ellipse([x0 + 560, y0 + 380, x0 + 760, y0 + 560], fill=(214, 168, 130), outline=C.OUTLINE, width=8)
+
+
+def light_sweep(frame, k):
+    """Autoscheinwerfer streichen über die Szene."""
+    layer = Image.new("RGBA", frame.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    x = -500 + k * 2200
+    d.polygon([(x - 120, 0), (x + 220, 0), (x + 520, H), (x - 420, H)], fill=(255, 245, 210, 70))
+    frame.paste(Image.alpha_composite(frame.convert("RGBA"), layer).convert("RGB"))
+
+
+def flicker(frame, t):
+    """Neonröhre im Treppenhaus flackert."""
+    if (t * 7.3) % 5 < 0.35:
+        frame.paste(Image.blend(frame, Image.new("RGB", frame.size, (0, 0, 0)), 0.45))
 
 
 def smoke(frame, t, cx, cy, r):
@@ -252,12 +345,98 @@ def teil01():
     )
 
 
+def teil01_16bars():
+    """„16 BARS“ Teil 1 – Das Angebot."""
+    B, ST, BR, SW, P = "block", "studio", "backroom", "stairs", "rooftop"
+    return dict(
+        tts="elevenlabs", voices=ROOT / "serie-2" / "stimmen.json", cache=ROOT / "serie-2" / "audio" / "teil-01",
+        out="16bars-teil-01_cartoon.mp4",
+        hook="Ein Fremder bietet mir 50.000 für eine Unterschrift. Meine Crew sagt nein. Mein Boss sagt ja.",
+        hook_shots=2,
+        ende="Teil 2 folgt…",
+        shots=[
+            # SZENE 1 – Hof, Mo rappt
+            dict(bg=B, beat=1.0, pre=1.4, push=0.05, label="MO ♪", tag="rapping, rhythmic",
+                 line=("Mo", "Grauer Beton, doch mein Kopf ist in Farbe – kein Cent auf dem Konto, nur Hunger und Narben.", None),
+                 actors=[A("Tarek", 230, 1020, 130, mood="smirk", gaze=(1, 0)), A("Mo", 540, 940, 150, rap=True, mood="cold"),
+                         A("Jonas", 860, 1030, 125, phone=True, gaze=(-1, 0))]),
+            dict(bg=B, beat=1.0, push=0.12, label="MO ♪", tag="rapping, intense",
+                 line=("Mo", "Sie reden von Ehre, doch keiner hält Wort – ich nehm' meine Jungs mit, sonst geh' ich nicht fort.", None),
+                 actors=[CLOSE("Mo", rap=True, mood="angry", gaze=(0, 0))]),
+            dict(bg=B, beat=0.6, tag="laughs, excited", line=("Tarek", "Bruder, das ist Feuer! Lad das hoch, jetzt!", "shout"),
+                 actors=[CLOSE("Tarek", mood="laugh", point=True)]),
+            dict(bg=B, beat=0.4, tag="grinning", line=("Jonas", "Schon drin. Zwölftausend Views. In einer Stunde.", None),
+                 actors=[CLOSE("Jonas", mood="smirk", phone=True, gaze=(-1, 0))]),
+            # SZENE 2 – Vito taucht auf
+            dict(bg=B, dur=1.8, sweep=True, sfx=[(0.0, "car")], push=0.03, drone=1.3,
+                 actors=[A("Tarek", 230, 1020, 130, mood="cold", gaze=(-1, 0)), A("Mo", 540, 950, 150, mood="shock", gaze=(-1, 0)),
+                         A("Jonas", 860, 1030, 125, mood="nervous", gaze=(-1, 0))]),
+            dict(bg=B, tag="smooth, friendly", line=("Vito", "Mo, richtig? Ich hab dein Video gesehen.", None), pre=0.6,
+                 actors=[A("Vito", -150, 880, 150, x_to=260, mood="smirk", gaze=(1, 0.3)),
+                         A("Mo", 690, 990, 140, gaze=(-1, -0.4)), A("Jonas", 950, 1040, 115, gaze=(-1, 0), mood="nervous")]),
+            dict(bg=B, shake=True, tag="aggressive", line=("Tarek", "Und wer bist du? Wir kennen dich nicht.", "shout"),
+                 actors=[CLOSE("Tarek", mood="angry", point=True, gaze=(-1, 0))]),
+            dict(bg=B, tag="amused, calm", line=("Vito", "Noch nicht.", "quiet"), pre=0.6, post=0.3,
+                 actors=[CLOSE("Vito", mood="smirk", gaze=(1, 0))]),
+            dict(bg=B, dur=1.9, card_closeup=True, sfx=[(0.0, "whoosh")]),
+            dict(bg=B, tag="smooth", line=("Vito", "Morgen. Studio Elf. Fünfzigtausend auf den Tisch.", None),
+                 actors=[CLOSE("Vito", mood="smirk", card=True, gaze=(1, 0))]),
+            dict(bg=B, dur=1.8, push=0.16, drone=1.5, sfx=[(0.0, "heart")], actors=[CLOSE("Mo", mood="shock", gaze=(0, 0))]),
+            dict(bg=B, tag="whispers, shocked", line=("Jonas", "…Fünfzig?", "whisper"), post=0.6, push=0.1,
+                 actors=[CLOSE("Jonas", mood="shock", gaze=(-1, 0))]),
+            # SZENE 3 – Hakans Hinterzimmer
+            dict(bg=BR, tea=True, tag="angry", line=("Tarek", "Hakan, sag ihm, dass der Typ ein Fake ist.", None), pre=0.5,
+                 actors=[A("Tarek", 280, 880, 150, mood="angry", point=True, gaze=(1, 0.3)),
+                         A("Hakan", 760, 960, 160, mood="cold", gaze=(-1, 0))]),
+            dict(bg=BR, tag="calm, deep", line=("Hakan", "Geh hin. Hör dir an, was er will.", "quiet"), pre=0.8, push=0.08,
+                 actors=[CLOSE("Hakan", mood="neutral", gaze=(-1, 0))]),
+            dict(bg=BR, shake=True, tag="shouting", line=("Tarek", "Seit wann schicken wir unsere Jungs zu Fremden?!", "shout"),
+                 actors=[CLOSE("Tarek", mood="angry", point=True, gaze=(1, 0))]),
+            dict(bg=BR, tag="cold, quiet", line=("Hakan", "Seit ich es sage.", "quiet"), pre=1.1, post=0.8, push=0.12, drone=1.4,
+                 actors=[CLOSE("Hakan", mood="cold", gaze=(1, 0))]),
+            dict(bg=BR, dur=1.3, push=0.1, actors=[CLOSE("Mo", mood="sad", gaze=(1, 0))]),
+            dict(bg=BR, dur=1.4, push=0.1, drone=1.3, actors=[CLOSE("Hakan", mood="sad", gaze=(1, 1))]),
+            # SZENE 4 – Studio Elf
+            dict(bg=ST, desk=True, tag="smooth", line=("Vito", "Fünfzigtausend. Studio, Video, alles.", None), pre=0.5,
+                 actors=[A("Vito", 280, 860, 150, mood="smirk", gaze=(1, 0)), A("Mo", 690, 930, 145, gaze=(-1, 0)),
+                         A("Jonas", 940, 980, 115, gaze=(-1, 0))]),
+            dict(bg=ST, tag="suspicious", line=("Mo", "Und wo ist der Haken?", None), actors=[CLOSE("Mo", mood="cold", gaze=(-1, 0))]),
+            dict(bg=ST, tag="smirking", line=("Vito", "Kein Haken. Nur du. Ohne die Jungs aus dem Block.", None),
+                 actors=[CLOSE("Vito", mood="smirk", gaze=(1, 0))]),
+            dict(bg=ST, dur=1.3, push=0.1, actors=[CLOSE("Jonas", mood="sad", gaze=(1, 0))]),
+            dict(bg=ST, tag="firm", line=("Mo", "Ich geh nirgendwo hin ohne meine Jungs.", None), pre=0.4,
+                 actors=[CLOSE("Mo", mood="angry", gaze=(-1, 0))]),
+            dict(bg=ST, tag="cold, threatening", line=("Vito", "Freitag. Unterschreib … oder jemand anders bezahlt dafür.", "quiet"),
+                 pre=0.8, post=0.8, push=0.14, drone=1.5, actors=[CLOSE("Vito", mood="cold", gaze=(1, 0))]),
+            # SZENE 5 – Treppenhaus
+            dict(bg=SW, flicker=True, tag="whispers", line=("Tarek", "Hör zu. Hakan hat Schulden. Bei Leuten, die man nicht warten lässt.", "whisper"),
+                 pre=0.5, drone=1.3,
+                 actors=[A("Tarek", 360, 870, 155, mood="nervous", gaze=(1, 0)), A("Mo", 730, 950, 145, gaze=(-1, 0))]),
+            dict(bg=SW, flicker=True, tag="confused", line=("Mo", "Was hat das mit mir zu tun?", None),
+                 actors=[CLOSE("Mo", mood="nervous", gaze=(-1, 0))]),
+            dict(bg=SW, flicker=True, tag="serious, low", line=("Tarek", "Frag dich mal, warum er so schnell ja gesagt hat.", "quiet"),
+                 post=0.7, push=0.14, drone=1.4, actors=[CLOSE("Tarek", mood="cold", gaze=(1, 0))]),
+            # SZENE 6 – Parkdeck: Handschlag
+            dict(bg=P, dur=2.2, car=(700, 1060, 0.5), drone=1.4, sfx=[(0.0, "heart")],
+                 actors=[A("Vito", 590, 905, 60, mood="smirk", gaze=(1, 0)), A("Hakan", 810, 905, 62, gaze=(-1, 0)),
+                         A("Mo", -120, 1060, 200, x_to=230, mood="shock", gaze=(1, -0.3))]),
+            dict(bg=P, car=(540, 1330, 1.0), tag="satisfied", line=("Vito", "Freitag unterschreibt er.", "quiet"), pre=0.6, drone=1.4,
+                 actors=[A("Vito", 330, 880, 150, mood="smirk", hand=1, gaze=(1, 0)),
+                         A("Hakan", 760, 880, 155, mood="cold", hand=-1, gaze=(-1, 0))]),
+            dict(bg=P, tag="low, tired", line=("Hakan", "…Dann sind wir quitt.", "quiet"), pre=1.0, post=0.6, push=0.12, drone=1.6,
+                 actors=[CLOSE("Hakan", mood="sad", gaze=(0, 1))]),
+            dict(bg=P, dur=2.2, push=0.2, drone=1.8, sfx=[(0.0, "heart")], actors=[CLOSE("Mo", mood="shock", tear=True, gaze=(0, 0))]),
+        ],
+    )
+
+
 def lerp(a, b, k):
     return a + (b - a) * k
 
 
 def build(teil):
-    ep = {"teil-01": teil01}[teil]()
+    ep = {"teil-01": teil01, "16bars-teil-01": teil01_16bars}[teil]()
+    voices = json.loads(Path(ep["voices"]).read_text()) if ep.get("tts") == "elevenlabs" else None
     work = ROOT / "output" / teil / "cartoon"
     work.mkdir(parents=True, exist_ok=True)
 
@@ -267,7 +446,10 @@ def build(teil):
         if "line" in s:
             spk, text, fx = s["line"]
             print(f"Stimme {i + 1:02d}: {spk}: {text}", flush=True)
-            s["audio"] = make_line(work, i, spk, text, fx)
+            if voices:
+                s["audio"] = make_line_elevenlabs(work, ep["cache"], i, spk, text, fx, s.get("tag"), voices)
+            else:
+                s["audio"] = make_line(work, i, spk, text, fx)
             s["env"] = envelope(s["audio"])
             s["start"] = s.get("pre", 0.25)
             s["dur"] = s["start"] + len(s["audio"]) / SR + s.get("post", 0.4)
@@ -275,16 +457,20 @@ def build(teil):
 
     # 2. Ton mischen
     mix = np.zeros(int(SR * (total + 0.5)), dtype=np.float32)
+    beat = beat_track(total) if any(s.get("beat") for s in shots) else None
     t0 = 0.0
     for s in shots:
         a = int(t0 * SR)
         n = int(s["dur"] * SR)
         mix[a:a + n] += drone(s["dur"], s.get("drone", 1.0))[:n]
+        if beat is not None and s.get("beat"):  # Beat läuft durchgehend, Lautstärke pro Einstellung
+            mix[a:a + n] += s["beat"] * beat[a:a + n]
         if "audio" in s:
             st = int((t0 + s["start"]) * SR)
             mix[st:st + len(s["audio"])] += s["audio"]
         for at, kind in s.get("sfx", []):
-            snd = {"buzz": sfx_buzz(1.0), "ping": sfx_ping(), "heart": sfx_heartbeat(s["dur"])}[kind]
+            snd = {"buzz": sfx_buzz(1.0), "ping": sfx_ping(), "heart": sfx_heartbeat(s["dur"]), "car": sfx_car(s["dur"]),
+                   "whoosh": sfx_whoosh()}[kind]
             st = int((t0 + at) * SR)
             mix[st:st + len(snd)] += snd[:len(mix) - st]
         t0 += s["dur"]
@@ -299,7 +485,7 @@ def build(teil):
         w.writeframes((mix * 32767).astype(np.int16).tobytes())
 
     # 3. Bilder rendern
-    out = ROOT / "folgen" / f"{teil}_cartoon.mp4"
+    out = ROOT / "folgen" / ep.get("out", f"{teil}_cartoon.mp4")
     out.parent.mkdir(exist_ok=True)
     proc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                              "-r", str(FPS), "-i", "-", "-i", str(wav), "-c:v", "libx264", "-crf", "21", "-preset", "medium",
@@ -319,12 +505,20 @@ def build(teil):
             if s.get("phone_closeup"):
                 frame = Image.new("RGB", (W, H))
                 phone_closeup(frame, lt, s["phone_closeup"])
+            elif s.get("card_closeup"):
+                frame = Image.new("RGB", (W, H))
+                card_closeup(frame, lt, bg)
             else:
                 frame = bg.copy()
                 zoom = 1 + s.get("push", 0.06) * k
                 d = ImageDraw.Draw(frame)
                 if s.get("table"):
                     C.shisha_table(d, W / 2 + 120, 1330)
+                if s.get("tea"):
+                    C.tea_table(d, W / 2 + 160, 1330)
+                if s.get("car"):
+                    cx_, cy_, cs_ = s["car"]
+                    C.car(d, W / 2 + (cx_ - W / 2) * zoom, H / 2 + (cy_ - H / 2) * zoom, cs_ * zoom)
                 for a in s["actors"]:
                     x, y, r = lerp(a["x"], a.get("x_to", a["x"]), k), lerp(a["y"], a.get("y_to", a["y"]), k), lerp(a["r"], a.get("r_to", a["r"]), k)
                     talk = 0.0
@@ -335,9 +529,16 @@ def build(teil):
                     X, Y = W / 2 + (x - W / 2) * zoom, H / 2 + (y - H / 2) * zoom
                     C.draw_char(frame, a["name"], X, Y, r * zoom, t, talk=talk, mood=a.get("mood", "neutral"),
                                 gaze=a.get("gaze", (0, 0)), blink=C.blinking(t, a["name"]), phone=a.get("phone", False),
-                                point=a.get("point", False), phone_ear=a.get("phone_ear", False), tear=a.get("tear", False))
+                                point=a.get("point", False), phone_ear=a.get("phone_ear", False), tear=a.get("tear", False),
+                                card=a.get("card", False), rap=a.get("rap", False), hand=a.get("hand", 0))
                     if s.get("smoke"):
                         smoke(frame, t, X, Y - r * zoom * 0.2, r * zoom)
+                if s.get("desk"):  # Mischpult vor den Figuren
+                    C.studio_desk(ImageDraw.Draw(frame), W / 2, 1290 + 60 * zoom)
+                if s.get("sweep"):
+                    light_sweep(frame, k)
+                if s.get("flicker"):
+                    flicker(frame, t)
                 if s.get("shake"):
                     frame = frame.transform(frame.size, Image.AFFINE, (1, 0, int(8 * math.sin(t * 23)), 0, 1, int(6 * math.cos(t * 19))))
             if text and lt >= s.get("start", 0) - 0.05:
