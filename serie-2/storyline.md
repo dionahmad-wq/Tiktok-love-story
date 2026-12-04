@@ -78,3 +78,33 @@ Die Wahrheit: Tarek hat das Geld verzockt. Hakan hat die Schulden auf sich genom
 - **HAKAN** [low, tired]: „…Dann sind wir quitt.“
 - *Großaufnahme Mo, Schock. Bass-Hit.*
 - **Endkarte:** „Teil 2 folgt…“
+
+---
+
+## Drehbuch Teil 2 – „Freitag“ (55 Sek. inkl. Call to Action)
+**Hook-Text oben:** „Ich hab gesehen, wie mein Boss mich verkauft. Heute ist Freitag.“
+
+### Szene 1 – Studio, Jonas liest den Vertrag
+- **JONAS** [nervous, reading]: „Bruder… hier steht: Vorschuss geht direkt an Dritte.“
+- **MO** [cold]: „An wen?“
+- **JONAS** [quiet, worried]: „Steht nicht drin. Und alle deine Songs gehören denen. Für immer.“
+
+### Szene 2 – Hakans Hinterzimmer
+- **MO** [angry, hurt]: „Ich hab euch gesehen. Dich und Vito. Im Parkhaus.“
+- **HAKAN** [calm, deep]: „…Dann weißt du ja Bescheid.“
+- **MO** [shouting, hurt]: „Du verkaufst mich?!“
+- **HAKAN** [cold, quiet]: „Ich hab dich großgezogen. Jetzt bist du mal dran.“
+
+### Szene 3 – Hof
+- **TAREK** [furious]: „Ich fahr jetzt zu diesem Vito. Allein.“
+- **MO** [firm]: „Bleib hier. Ich regel das.“
+- **TAREK** [hesitant, nervous]: „…Mo. Du weißt nicht alles.“
+
+### Szene 4 – Zeitsprung „FREITAG, 23:40 UHR“ · Studio Elf
+- **VITO** [smirking]: „Na? Stift dabei?“
+- **MO** [threatening, low]: „Ich unterschreib gar nix. Nicht für Hakans Schulden.“
+- **VITO** [laughs softly, cold]: „Hakan? Der ist nur der Bote.“
+- **VITO** [whispers, threatening]: „Frag mal deinen Cousin, wessen Schulden das sind.“
+- *Mo geschockt (Windböe) → Tarek senkt den Blick.*
+
+**Endkarte:** „Teil 3 folgt…“ · „Folge, damit du's nicht verpasst“ · pulsierender „+ FOLGEN“-Button · **MO** [whispers]: „Folg uns, wenn du wissen willst, wie's ausgeht.“

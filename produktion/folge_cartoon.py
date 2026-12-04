@@ -87,7 +87,7 @@ def make_line(work, idx, speaker, text, fx):
     return load_wav(out)
 
 
-def make_line_elevenlabs(work, cache, idx, speaker, text, fx, tag, voices):
+def make_line_elevenlabs(work, cache, idx, speaker, text, fx, tag, voices, tempo=1.0):
     """Zeile über ElevenLabs (eleven_v3 mit Emotions-Tag). Jede Zeile wird nur einmal erzeugt:
     der Dateiname hängt an Stimme, Tag und Text, Änderungen am Drehbuch erzeugen nur die geänderten Zeilen neu."""
     import stimmen
@@ -101,7 +101,8 @@ def make_line_elevenlabs(work, cache, idx, speaker, text, fx, tag, voices):
     out = work / f"line{idx:02d}.wav"
     # Stille vorn/hinten weg, lange Pausen in der Zeile auf 0.35 s kürzen
     filt = ("silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,"
-            f"areverse,silenceremove=stop_periods=-1:stop_duration=0.6:stop_threshold=-45dB:stop_silence=0.35{FX[fx]}")
+            f"areverse,silenceremove=stop_periods=-1:stop_duration=0.6:stop_threshold=-45dB:stop_silence=0.35{FX[fx]}"
+            + (f",atempo={tempo}" if tempo != 1.0 else ""))
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(mp3), "-af", filt, "-ac", "1", "-ar", str(SR), str(out)],
                    check=True)
     return load_wav(out)
@@ -270,6 +271,28 @@ def time_card(frame, lt, dur, bg, title, sub=None):
         f2 = ImageFont.truetype(C.FONT_B, 50)
         w = d.textlength(sub, font=f2)
         d.text(((W - w) / 2, y + 50), sub, font=f2, fill=tuple(int(190 * a) for _ in range(3)), stroke_width=4, stroke_fill=(0, 0, 0))
+
+
+def end_card_cta(ende, cta, lt, t):
+    """Endkarte mit Call to Action: „Teil X folgt…“, Folgen-Button, sprechende Figur unten."""
+    frame = Image.new("RGB", (W, H), (8, 8, 12))
+    top_text(frame, ende, y=420, size=86)
+    top_text(frame, cta["text"], y=600, size=52)
+    d = ImageDraw.Draw(frame)
+    pulse = 1 + 0.06 * math.sin(lt * 7)
+    bw, bh = 420 * pulse, 120 * pulse
+    d.rounded_rectangle([W / 2 - bw / 2, 820 - bh / 2, W / 2 + bw / 2, 820 + bh / 2], int(bh / 2), fill=(254, 44, 85))
+    f = ImageFont.truetype(C.FONT_B, int(62 * pulse))
+    w = d.textlength("+ FOLGEN", font=f)
+    d.text((W / 2 - w / 2, 820 - 38 * pulse), "+ FOLGEN", font=f, fill=(255, 255, 255))
+    if cta.get("line"):
+        spk = cta["line"][0]
+        idx = int((lt - 0.6) * FPS)
+        talk = float(cta["env"][idx]) if 0 <= idx < len(cta["env"]) else 0.0
+        C.draw_char(frame, spk, W / 2, 1170, 190, t, talk=talk, mood="smirk", gaze=(0, 0), blink=C.blinking(t, spk))
+        if lt >= 0.55:
+            C.caption(frame, spk, cta["line"][1])
+    return frame
 
 
 def light_sweep(frame, k):
@@ -478,12 +501,65 @@ def teil01_16bars():
     )
 
 
+def teil02_16bars():
+    """„16 BARS“ Teil 2 – Freitag. Max. 1:10 inkl. Endkarte mit Call to Action."""
+    B, ST, BR = "block", "studio", "backroom"
+    return dict(
+        tts="elevenlabs", voices=ROOT / "serie-2" / "stimmen.json", cache=ROOT / "serie-2" / "audio" / "teil-02",
+        out="16bars-teil-02_cartoon.mp4",
+        beatbox=ROOT / "serie-2" / "audio" / "beatbox_90bpm.mp3",
+        ambience=ROOT / "serie-2" / "audio" / "stadt_nacht.mp3", indoor=("studio", "backroom", "stairs"),
+        sfx_files={"heart": ROOT / "serie-2" / "audio" / "windboe.mp3", "hit": ROOT / "serie-2" / "audio" / "autotuer.mp3"},
+        pre=0.15, post=0.25, tempo={"Vito": 1.12},
+        hook="Ich hab gesehen, wie mein Boss mich verkauft. Heute ist Freitag.",
+        hook_shots=2,
+        ende="Teil 3 folgt…",
+        cta=dict(text="Folge, damit du's nicht verpasst", line=("Mo", "Folg uns, wenn du wissen willst, wie's ausgeht.", "whispers")),
+        shots=[
+            # SZENE 1 – Studio, Jonas liest den Vertrag
+            dict(bg=ST, desk=True, beat=0.5, tag="nervous, reading", line=("Jonas", "Bruder… hier steht: Vorschuss geht direkt an Dritte.", None),
+                 pre=0.5, actors=[A("Mo", 330, 900, 150, mood="cold", gaze=(1, 0.3)), A("Jonas", 740, 920, 145, mood="nervous", gaze=(0, 1))]),
+            dict(bg=ST, beat=0.4, tag="cold", line=("Mo", "An wen?", "quiet"), actors=[CLOSE("Mo", mood="cold", gaze=(1, 0))]),
+            dict(bg=ST, beat=0.3, tag="quiet, worried", line=("Jonas", "Steht nicht drin. Und alle deine Songs gehören denen. Für immer.", "quiet"),
+                 push=0.1, actors=[CLOSE("Jonas", mood="sad", gaze=(-1, 0))]),
+            dict(bg=ST, dur=1.0, push=0.14, drone=1.4, actors=[CLOSE("Mo", mood="angry", gaze=(0, 0))]),
+            # SZENE 2 – Hinterzimmer, Mo stellt Hakan
+            dict(bg=BR, tea=True, tag="angry, hurt", line=("Mo", "Ich hab euch gesehen. Dich und Vito. Im Parkhaus.", None), pre=0.4,
+                 actors=[A("Mo", 290, 880, 150, mood="angry", point=True, gaze=(1, 0.3)), A("Hakan", 760, 960, 160, mood="cold", gaze=(-1, 0))]),
+            dict(bg=BR, tag="calm, deep", line=("Hakan", "…Dann weißt du ja Bescheid.", "quiet"), pre=0.7, push=0.08,
+                 actors=[CLOSE("Hakan", mood="cold", gaze=(-1, 0))]),
+            dict(bg=BR, shake=True, tag="shouting, hurt", line=("Mo", "Du verkaufst mich?!", "shout"),
+                 actors=[CLOSE("Mo", mood="angry", tear=True, gaze=(1, 0))]),
+            dict(bg=BR, tag="cold, quiet", line=("Hakan", "Ich hab dich großgezogen. Jetzt bist du mal dran.", "quiet"), pre=0.6, post=0.6,
+                 push=0.12, drone=1.5, actors=[CLOSE("Hakan", mood="cold", gaze=(1, 0))]),
+            # SZENE 3 – Hof, Tarek will los
+            dict(bg=B, tag="furious", line=("Tarek", "Ich fahr jetzt zu diesem Vito. Allein.", "shout"), pre=0.3,
+                 actors=[A("Tarek", 330, 880, 155, mood="angry", gaze=(1, 0)), A("Mo", 740, 940, 150, mood="sad", gaze=(-1, 0))]),
+            dict(bg=B, tag="firm", line=("Mo", "Bleib hier. Ich regel das.", None), actors=[CLOSE("Mo", mood="cold", gaze=(-1, 0))]),
+            dict(bg=B, tag="hesitant, nervous", line=("Tarek", "…Mo. Du weißt nicht alles.", "quiet"), pre=0.6, post=0.5, push=0.12, drone=1.4,
+                 actors=[CLOSE("Tarek", mood="nervous", gaze=(0, 1))]),
+            # SZENE 4 – Studio Elf, 23:40
+            dict(bg=ST, dur=1.4, time=("FREITAG\n23:40 UHR", "Studio Elf"), sfx=[(0.0, "whoosh")]),
+            dict(bg=ST, desk=True, tag="smirking", line=("Vito", "Na? Stift dabei?", None),
+                 actors=[A("Vito", 300, 860, 150, mood="smirk", gaze=(1, 0)), A("Mo", 730, 930, 150, mood="angry", gaze=(-1, 0))]),
+            dict(bg=ST, tag="threatening, low", line=("Mo", "Ich unterschreib gar nix. Nicht für Hakans Schulden.", None),
+                 actors=[CLOSE("Mo", mood="angry", gaze=(-1, 0))]),
+            dict(bg=ST, tag="laughs softly, cold", line=("Vito", "Hakan? Der ist nur der Bote.", None), pre=0.4,
+                 actors=[CLOSE("Vito", mood="smirk", gaze=(1, 0))]),
+            dict(bg=ST, tag="whispers, threatening", line=("Vito", "Frag mal deinen Cousin, wessen Schulden das sind.", "whisper"),
+                 pre=0.4, push=0.14, drone=1.6, actors=[CLOSE("Vito", mood="cold", gaze=(1, 0))]),
+            dict(bg=ST, dur=1.3, push=0.18, drone=1.7, sfx=[(0.0, "heart")], actors=[CLOSE("Mo", mood="shock", gaze=(0, 0))]),
+            dict(bg=B, dur=1.4, push=0.12, drone=1.7, actors=[CLOSE("Tarek", mood="sad", gaze=(1, 1))]),
+        ],
+    )
+
+
 def lerp(a, b, k):
     return a + (b - a) * k
 
 
 def build(teil):
-    ep = {"teil-01": teil01, "16bars-teil-01": teil01_16bars}[teil]()
+    ep = {"teil-01": teil01, "16bars-teil-01": teil01_16bars, "16bars-teil-02": teil02_16bars}[teil]()
     voices = json.loads(Path(ep["voices"]).read_text()) if ep.get("tts") == "elevenlabs" else None
     work = ROOT / "output" / teil / "cartoon"
     work.mkdir(parents=True, exist_ok=True)
@@ -495,13 +571,22 @@ def build(teil):
             spk, text, fx = s["line"]
             print(f"Stimme {i + 1:02d}: {spk}: {text}", flush=True)
             if voices:
-                s["audio"] = make_line_elevenlabs(work, ep["cache"], i, spk, text, fx, s.get("tag"), voices)
+                s["audio"] = make_line_elevenlabs(work, ep["cache"], i, spk, text, fx, s.get("tag"), voices,
+                                                  ep.get("tempo", {}).get(spk, 1.0))
             else:
                 s["audio"] = make_line(work, i, spk, text, fx)
             s["env"] = envelope(s["audio"])
-            s["start"] = s.get("pre", 0.25)
-            s["dur"] = s["start"] + len(s["audio"]) / SR + s.get("post", 0.4)
-    total = sum(s["dur"] for s in shots) + 2.4  # + Endkarte
+            s["start"] = s.get("pre", ep.get("pre", 0.25))
+            s["dur"] = s["start"] + len(s["audio"]) / SR + s.get("post", ep.get("post", 0.4))
+    # Endkarte, optional mit Call to Action (gesprochen + Text + Folgen-Button)
+    cta = ep.get("cta")
+    end_dur = 2.4
+    if cta and cta.get("line"):
+        spk, text, tag = cta["line"]
+        cta["audio"] = make_line_elevenlabs(work, ep["cache"], 99, spk, text, None, tag, voices)
+        cta["env"] = envelope(cta["audio"])
+        end_dur = max(end_dur, 0.6 + len(cta["audio"]) / SR + 0.7)
+    total = sum(s["dur"] for s in shots) + end_dur
 
     # 2. Ton mischen
     mix = np.zeros(int(SR * (total + 0.5)), dtype=np.float32)
@@ -537,6 +622,9 @@ def build(teil):
         t0 += s["dur"]
     hit = 1.15 * files["hit"] if "hit" in files else sfx_hit()
     mix[int(t0 * SR):int(t0 * SR) + len(hit)] += hit[:len(mix) - int(t0 * SR)]
+    if cta and "audio" in cta:
+        st = int((t0 + 0.6) * SR)
+        mix[st:st + len(cta["audio"])] += cta["audio"][:len(mix) - st]
     mix = np.clip(mix / max(1.0, np.max(np.abs(mix)) / 0.95), -1, 1)
     wav = work / "ton.wav"
     with wave.open(str(wav), "wb") as w:
@@ -613,10 +701,15 @@ def build(teil):
         t0 += s["dur"]
         print(f"Szene-Bild {si + 1:02d}/{len(shots)} · {s['dur']:.1f}s", flush=True)
     # Endkarte
-    end = Image.new("RGB", (W, H))
-    top_text(end, ep["ende"], y=880, size=86)
-    for _ in range(int(2.4 * FPS)):
-        proc.stdin.write(end.tobytes())
+    if not cta:
+        end = Image.new("RGB", (W, H))
+        top_text(end, ep["ende"], y=880, size=86)
+        for _ in range(int(end_dur * FPS)):
+            proc.stdin.write(end.tobytes())
+    else:
+        for f in range(int(end_dur * FPS)):
+            lt = f / FPS
+            proc.stdin.write(end_card_cta(ep["ende"], cta, lt, t0 + lt).tobytes())
     proc.stdin.close()
     proc.wait()
     print(f"→ {out.relative_to(ROOT)} · {total:.0f} Sek.")
