@@ -7,12 +7,14 @@
 - **ElevenLabs:** Stability ≈ 45 %, Similarity ≈ 75 %, Style ≈ 40 %
 - **Character-Lock (EN):** `Selin, young woman, 19, long dark wavy hair, gold hoop earrings, defined lip liner, oversized black leather jacket over a cream hoodie, olive cargo pants`
 
+**Referenz-Porträts:** `serie/referenzen/` (Selin, Karim, Melis, Dragan). In jedem Bildgenerator als Gesichts-Referenz anhängen.
+
 ## 🖤 KARIM (21) – Selins Freund
-- **Look:** Fade-Cut, kurzer gepflegter Bart, schwarzer Trainingsanzug ohne Logo, dünne Silberkette, schwarze Bauchtasche quer – mit einem kleinen goldenen Nazar-Anhänger (Geschenk von Selin)
+- **Look:** Fade-Cut, kurzer gepflegter Bart, schwarzer Hoodie und schwarze Jogginghose ohne Logo, dünne Silberkette, schwarze Bauchtasche quer – mit einem kleinen goldenen Nazar-Anhänger (Geschenk von Selin)
 - **Vibe:** Talahon-Aura, außen hart und selbstsicher. Innen loyal, aber er trägt ein Geheimnis mit sich.
 - **Stimme:** Tiefe, leicht raue Männerstimme, sonst schnell und selbstbewusst. Unter Druck leise und abgehackt.
 - **ElevenLabs:** Stability ≈ 35 %, Similarity ≈ 75 %, Style ≈ 45 %
-- **Character-Lock (EN):** `Karim, young man, 21, skin fade haircut, short trimmed dark beard, plain black tracksuit without logos, thin silver chain, black crossbody belt bag with a small gold evil-eye charm`
+- **Character-Lock (EN):** `Karim, young man, 21, skin fade haircut, short trimmed dark beard, plain black hoodie and black jogging pants without logos, thin silver chain, black crossbody belt bag with a small gold evil-eye charm`
 
 ## 🎀 MELIS (19) – Selins beste Freundin
 - **Look:** Glatte braune Haare, Clean-Girl-Makeup, beiger Trenchcoat, Mini-Bag, French-Tip-Nägel
@@ -22,11 +24,11 @@
 - **Character-Lock (EN):** `Melis, young woman, 19, sleek straight brown hair, clean natural makeup, beige trench coat, small mini bag, french-tip nails`
 
 ## 🕶️ DRAGAN (22) – Karims bester Kumpel
-- **Look:** Buzzcut, schwarze Puffer-Weste über grauem Hoodie, silberner Ring am kleinen Finger
+- **Look:** Buzzcut, schwarze Puffer-Weste über grauem Hoodie, schlichter Silberring
 - **Vibe:** Ruhig, beobachtet alles, sagt wenig. Weiß mehr als alle anderen.
 - **Stimme:** Sehr tiefe, ruhige Bassstimme. Langsam, monoton, jedes Wort sitzt.
 - **ElevenLabs:** Stability ≈ 65 %, Similarity ≈ 80 %, Style ≈ 15 %
-- **Character-Lock (EN):** `Dragan, young man, 22, buzzcut, black puffer vest over a grey hoodie, silver pinky ring, calm heavy-lidded eyes`
+- **Character-Lock (EN):** `Dragan, young man, 22, buzzcut, black puffer vest over a grey hoodie, plain silver ring, calm heavy-lidded eyes`
 
 ## 🧔 CENGIZ (52) – Selins Vater (ab Teil 2)
 - **Look:** Grau melierte kurze Haare, Schnurrbart mit Dreitagebart, müde Augen mit Ringen, dunkle Wolljacke über Hemd, alte Armbanduhr

@@ -128,7 +128,7 @@ Insgesamt **12 Clips**. Alles spielt nachts in derselben Wohnung, also überall 
 - **Start-Bild-Prompt:** 9:16 vertical POV through a door peephole with fisheye distortion, a flickering stairwell, Karim with a split lip in front, Melis crying behind him
 - **Video-Prompt (EN):**
   ```
-  9:16 vertical POV through a door peephole, strong circular fisheye distortion and dark vignette. In a stairwell with flickering fluorescent light, Karim (skin fade, black tracksuit, silver chain) stands close to the door, breathing hard, a split bleeding lip, and pounds on the door with his fist. Behind him Melis (sleek brown hair, beige trench coat) hugs herself, crying, looking over her shoulder down the stairs. Karim looks straight into the peephole and speaks urgently. The stairwell light flickers out to black.
+  9:16 vertical POV through a door peephole, strong circular fisheye distortion and dark vignette. In a stairwell with flickering fluorescent light, Karim (skin fade, black hoodie, silver chain) stands close to the door, breathing hard, a split bleeding lip, and pounds on the door with his fist. Behind him Melis (sleek brown hair, beige trench coat) hugs herself, crying, looking over her shoulder down the stairs. Karim looks straight into the peephole and speaks urgently. The stairwell light flickers out to black.
   ```
 - **Voiceover (DE):** KARIM [außer Atem, gedämpft]: „Onkel Cengiz, mach auf! …Sie wissen, wo ihr wohnt.“ · SELIN (innere Stimme) [flüsternd]: „Wer ist… *sie*?“
 - ➜ Hard Cut auf Schwarz + „Teil 3 folgt…“

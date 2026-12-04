@@ -14,7 +14,7 @@ Photorealistic waist-up portrait of a 19-year-old German-Turkish woman, long dar
 
 ### Karim
 ```
-Photorealistic waist-up portrait of a 21-year-old German-Moroccan man, skin fade haircut, short neatly trimmed dark beard, dark brown eyes, plain black tracksuit without logos, thin silver chain, black crossbody belt bag across his chest with a small gold evil-eye charm on the zipper. Confident, slightly guarded expression, jaw relaxed, looking straight into the camera. Plain light grey studio background, soft natural daylight, shot on 85mm, natural skin texture, no retouching, no text, vertical 9:16
+Photorealistic waist-up portrait of a 21-year-old German-Moroccan man, skin fade haircut, short neatly trimmed dark beard, dark brown eyes, plain black hoodie and black jogging pants without logos, thin silver chain, black crossbody belt bag across his chest with a small gold evil-eye charm on the zipper. Confident, slightly guarded expression, jaw relaxed, looking straight into the camera. Plain light grey studio background, soft natural daylight, shot on 85mm, natural skin texture, no retouching, no text, vertical 9:16
 ```
 
 ### Melis
@@ -24,7 +24,7 @@ Photorealistic waist-up portrait of a 19-year-old German-Turkish woman, sleek st
 
 ### Dragan
 ```
-Photorealistic waist-up portrait of a 22-year-old German-Serbian man, buzzcut, light stubble, pale skin, calm heavy-lidded grey-green eyes, black puffer vest over a grey hoodie, silver ring on his pinky finger. Calm, unreadable, serious expression, looking slightly past the camera. Plain light grey studio background, soft natural daylight, shot on 85mm, natural skin texture, no retouching, no text, vertical 9:16
+Photorealistic waist-up portrait of a 22-year-old German-Serbian man, buzzcut, light stubble, pale skin, calm heavy-lidded grey-green eyes, black puffer vest over a grey hoodie, plain silver ring on his finger. Calm, unreadable, serious expression, looking slightly past the camera. Plain light grey studio background, soft natural daylight, shot on 85mm, natural skin texture, no retouching, no text, vertical 9:16
 ```
 
 ---
@@ -43,12 +43,12 @@ Vertical 9:16 photorealistic cinematic close-up of a 19-year-old woman with long
 
 ### 2A
 ```
-Vertical 9:16 photorealistic cinematic still on a shisha lounge terrace in warm orange late-sunset light. A 21-year-old man with a skin fade, short trimmed beard, plain black tracksuit, thin silver chain and a black crossbody belt bag with a small gold evil-eye charm leans down to kiss the forehead of a seated young woman with long dark wavy hair, gold hoops and a black leather jacket. While kissing her, his eyes glance sideways across the table toward another young woman in a beige trench coat. Shot on 35mm, shallow depth of field, natural skin texture, no logos, no text
+Vertical 9:16 photorealistic cinematic still on a shisha lounge terrace in warm orange late-sunset light. A 21-year-old man with a skin fade, short trimmed beard, plain black hoodie and black jogging pants, thin silver chain and a black crossbody belt bag with a small gold evil-eye charm leans down to kiss the forehead of a seated young woman with long dark wavy hair, gold hoops and a black leather jacket. While kissing her, his eyes glance sideways across the table toward another young woman in a beige trench coat. Shot on 35mm, shallow depth of field, natural skin texture, no logos, no text
 ```
 
 ### 2B
 ```
-Vertical 9:16 photorealistic cinematic still on a shisha lounge terrace at dusk, orange light with cool shadows. In the background, in sharp focus: a 22-year-old man with a buzzcut, black puffer vest over a grey hoodie and a silver pinky ring, standing still with a flat, unreadable expression, watching. In the blurred foreground: the shoulder and silver chain of a young man in a black tracksuit. Shot on 50mm, shallow depth of field, natural skin texture, no logos, no text
+Vertical 9:16 photorealistic cinematic still on a shisha lounge terrace at dusk, orange light with cool shadows. In the background, in sharp focus: a 22-year-old man with a buzzcut, black puffer vest over a grey hoodie and a plain silver ring, standing still with a flat, unreadable expression, watching. In the blurred foreground: the shoulder and silver chain of a young man in a black hoodie. Shot on 50mm, shallow depth of field, natural skin texture, no logos, no text
 ```
 
 ### 3
@@ -63,7 +63,7 @@ Vertical 9:16 photorealistic extreme close-up of a 19-year-old woman with long d
 
 ### 4B
 ```
-Vertical 9:16 photorealistic over-the-shoulder shot from behind a young woman with long dark wavy hair and a black leather jacket, holding a phone to her ear. Across a shisha lounge terrace in mid-focus, a 21-year-old man with a skin fade, black tracksuit and silver chain laughs loudly with his head thrown back, next to a man with a buzzcut and a black puffer vest. First neon lights glowing at dusk. Shot on 35mm, shallow depth of field, no logos, no text
+Vertical 9:16 photorealistic over-the-shoulder shot from behind a young woman with long dark wavy hair and a black leather jacket, holding a phone to her ear. Across a shisha lounge terrace in mid-focus, a 21-year-old man with a skin fade, black hoodie and silver chain laughs loudly with his head thrown back, next to a man with a buzzcut and a black puffer vest. First neon lights glowing at dusk. Shot on 35mm, shallow depth of field, no logos, no text
 ```
 
 ### 5A
@@ -73,25 +73,25 @@ Vertical 9:16 photorealistic cinematic still on a shisha lounge terrace at blue 
 
 ### 5B
 ```
-Vertical 9:16 photorealistic cinematic still, tense three-person scene on a shisha lounge terrace, red neon and cold blue twilight. A 21-year-old man with a skin fade, trimmed beard, black tracksuit and silver chain leans forward over the table with a clenched jaw, reaching toward a phone. In the foreground, a woman with long dark wavy hair and gold hoops pulls the phone away with a bitter laugh. At the edge of the frame, a woman in a beige trench coat stands with arms crossed tightly. Shot on 35mm, natural skin texture, no logos, no text
+Vertical 9:16 photorealistic cinematic still, tense three-person scene on a shisha lounge terrace, red neon and cold blue twilight. A 21-year-old man with a skin fade, trimmed beard, black hoodie and silver chain leans forward over the table with a clenched jaw, reaching toward a phone. In the foreground, a woman with long dark wavy hair and gold hoops pulls the phone away with a bitter laugh. At the edge of the frame, a woman in a beige trench coat stands with arms crossed tightly. Shot on 35mm, natural skin texture, no logos, no text
 ```
 
 ### 6A
 ```
-Vertical 9:16 photorealistic cinematic still on the rooftop of a concrete parking garage at blue hour, the Frankfurt skyline glowing with lit office windows in the background, wind blowing. A 19-year-old woman with long dark wavy hair blowing in the wind, gold hoops and an open black leather jacket walks fast toward the camera with wet eyes and a tight jaw. Behind her, a young man with a skin fade and black tracksuit runs after her, reaching for her arm. Shot on 35mm, natural skin texture, no logos, no text
+Vertical 9:16 photorealistic cinematic still on the rooftop of a concrete parking garage at blue hour, the Frankfurt skyline glowing with lit office windows in the background, wind blowing. A 19-year-old woman with long dark wavy hair blowing in the wind, gold hoops and an open black leather jacket walks fast toward the camera with wet eyes and a tight jaw. Behind her, a young man with a skin fade and black hoodie runs after her, reaching for her arm. Shot on 35mm, natural skin texture, no logos, no text
 ```
 
 ### 6B
 ```
-Vertical 9:16 photorealistic profile two-shot on a parking garage rooftop at blue hour. A young woman with long dark wavy hair, gold hoops and a black leather jacket faces a young man with a skin fade, trimmed beard and black tracksuit. The glowing Frankfurt skyline is visible in the gap between them. He looks down and away, shoulders sunk, guilty. A single tear runs down her cheek as she stares at him. Cold blue light, cinematic and melancholic, shot on 50mm, natural skin texture, no logos, no text
+Vertical 9:16 photorealistic profile two-shot on a parking garage rooftop at blue hour. A young woman with long dark wavy hair, gold hoops and a black leather jacket faces a young man with a skin fade, trimmed beard and black hoodie. The glowing Frankfurt skyline is visible in the gap between them. He looks down and away, shoulders sunk, guilty. A single tear runs down her cheek as she stares at him. Cold blue light, cinematic and melancholic, shot on 50mm, natural skin texture, no logos, no text
 ```
 
 ### 7A
 ```
-Vertical 9:16 photorealistic cinematic still of an empty shisha lounge terrace at night, chairs left askew, abandoned glasses on the tables, a single red neon light throwing hard shadows. At the back table, alone, a 22-year-old man with a buzzcut, black puffer vest over a grey hoodie and a silver pinky ring exhales a thick cloud of hookah smoke while holding a phone to his ear. Dark noir mood, wide shot, shot on 35mm, no logos, no text
+Vertical 9:16 photorealistic cinematic still of an empty shisha lounge terrace at night, chairs left askew, abandoned glasses on the tables, a single red neon light throwing hard shadows. At the back table, alone, a 22-year-old man with a buzzcut, black puffer vest over a grey hoodie and a plain silver ring exhales a thick cloud of hookah smoke while holding a phone to his ear. Dark noir mood, wide shot, shot on 35mm, no logos, no text
 ```
 
 ### 7B
 ```
-Vertical 9:16 photorealistic tight close-up of a 22-year-old man with a buzzcut and light stubble, half of his face lit by red neon light and half in deep shadow, smoke drifting across, phone held to his ear, silver pinky ring visible. Eyes narrowed, glancing sideways as if checking that nobody is listening. Dark noir mood, shot on 85mm, natural skin texture, no logos, no text
+Vertical 9:16 photorealistic tight close-up of a 22-year-old man with a buzzcut and light stubble, half of his face lit by red neon light and half in deep shadow, smoke drifting across, phone held to his ear, plain silver ring visible. Eyes narrowed, glancing sideways as if checking that nobody is listening. Dark noir mood, shot on 85mm, natural skin texture, no logos, no text
 ```

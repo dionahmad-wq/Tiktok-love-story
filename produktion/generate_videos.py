@@ -41,9 +41,9 @@ NEGATIVE = (
 # wenn der Name vorkommt, damit die Figuren in jedem Clip gleich aussehen.
 LOCKS = {
     "Selin": "Selin is a 19-year-old woman with long dark wavy hair, gold hoop earrings, defined lip liner, oversized black leather jacket over a cream hoodie, olive cargo pants",
-    "Karim": "Karim is a 21-year-old man with a skin fade haircut, short trimmed dark beard, plain black tracksuit without logos, thin silver chain, black crossbody belt bag with a small gold evil-eye charm",
+    "Karim": "Karim is a 21-year-old man with a skin fade haircut, short trimmed dark beard, plain black hoodie and black jogging pants without logos, thin silver chain, black crossbody belt bag with a small gold evil-eye charm",
     "Melis": "Melis is a 19-year-old woman with sleek straight brown hair, clean natural makeup, beige trench coat, small mini bag, french-tip nails",
-    "Dragan": "Dragan is a 22-year-old man with a buzzcut, black puffer vest over a grey hoodie, silver pinky ring, calm heavy-lidded eyes",
+    "Dragan": "Dragan is a 22-year-old man with a buzzcut, black puffer vest over a grey hoodie, plain silver ring, calm heavy-lidded eyes",
     "Cengiz": "Cengiz is a 52-year-old man with short salt-and-pepper hair, grey mustache with stubble, tired eyes with dark circles, dark wool jacket over a button-up shirt",
 }
 # Outfit-Abweichungen pro Folge (Teil 2 spielt nachts zu Hause).

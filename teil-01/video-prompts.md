@@ -28,10 +28,10 @@ Insgesamt **13 Clips**.
 ## SZENE 2 – „Der Blick zu lang“
 
 ### Szene 2 (Clip A, ca. 5 Sek.)
-- **Start-Bild-Prompt:** 9:16 vertical, Karim (skin fade, trimmed beard, black tracksuit, silver chain, black crossbody bag with a small gold evil-eye charm) leaning down behind seated Selin on a shisha terrace, warm orange sunset light
+- **Start-Bild-Prompt:** 9:16 vertical, Karim (skin fade, trimmed beard, black hoodie, silver chain, black crossbody bag with a small gold evil-eye charm) leaning down behind seated Selin on a shisha terrace, warm orange sunset light
 - **Video-Prompt (EN):**
   ```
-  9:16 vertical, realistic candid look, warm orange late-sunset light on the shisha terrace. Karim, a 21-year-old man with a skin fade, short trimmed beard, plain black tracksuit, silver chain and a black crossbody bag with a small gold evil-eye charm, walks into frame from the left with a confident stride and leans down to kiss Selin on the forehead. Selin (long dark wavy hair, leather jacket) tilts her head up with a teasing half-smile and answers him. As he straightens up, his eyes drift across the table to Melis (beige trench coat) and stay on her a beat too long before snapping back. Subtle handheld tracking shot following Karim.
+  9:16 vertical, realistic candid look, warm orange late-sunset light on the shisha terrace. Karim, a 21-year-old man with a skin fade, short trimmed beard, plain black hoodie and black jogging pants, silver chain and a black crossbody bag with a small gold evil-eye charm, walks into frame from the left with a confident stride and leans down to kiss Selin on the forehead. Selin (long dark wavy hair, leather jacket) tilts her head up with a teasing half-smile and answers him. As he straightens up, his eyes drift across the table to Melis (beige trench coat) and stay on her a beat too long before snapping back. Subtle handheld tracking shot following Karim.
   ```
 - **Voiceover (DE):** KARIM [tief, selbstsicher]: „Na, Prinzessin? Vermisst?“ · SELIN [neckend, mit Unterton]: „Kommt drauf an, wo du warst.“
 
@@ -39,7 +39,7 @@ Insgesamt **13 Clips**.
 - **Start-Bild-Prompt:** 9:16 vertical, Dragan (buzzcut, black puffer vest, grey hoodie) standing slightly behind Karim on the terrace, expressionless, orange sunset light
 - **Video-Prompt (EN):**
   ```
-  9:16 vertical, realistic cinematic look, orange dusk light with a cooler shadow side. Karim in the soft-focus foreground speaks quickly and casually and gestures with his thumb over his shoulder. Rack focus to Dragan behind him, a 22-year-old man with a buzzcut, black puffer vest over a grey hoodie and a silver pinky ring. Dragan pauses a full second, then says one short word with almost no lip movement and a flat, unreadable face, eyes moving slowly from Karim to Selin. Very slow push-in on Dragan.
+  9:16 vertical, realistic cinematic look, orange dusk light with a cooler shadow side. Karim in the soft-focus foreground speaks quickly and casually and gestures with his thumb over his shoulder. Rack focus to Dragan behind him, a 22-year-old man with a buzzcut, black puffer vest over a grey hoodie and a plain silver ring. Dragan pauses a full second, then says one short word with almost no lip movement and a flat, unreadable face, eyes moving slowly from Karim to Selin. Very slow push-in on Dragan.
   ```
 - **Voiceover (DE):** KARIM [zu schnell, zu locker]: „Bei Dragan. Frag ihn.“ · DRAGAN [Pause … flach]: „…Ja. Bei mir.“
 
@@ -72,7 +72,7 @@ Insgesamt **13 Clips**.
 - **Start-Bild-Prompt:** 9:16 vertical over-the-shoulder shot from behind Selin's dark wavy hair and leather jacket, looking across the terrace at Karim and Dragan laughing, blurred neon lights
 - **Video-Prompt (EN):**
   ```
-  9:16 vertical over-the-shoulder shot from behind Selin's long dark wavy hair and leather jacket shoulder, the phone still at her ear. Across the shisha terrace, in mid-focus, Karim (black tracksuit, silver chain) laughs loudly with Dragan (black puffer vest), throwing his head back and patting Dragan's shoulder, unaware of her. The first neon lights flicker on. Subtle focus pull from Selin's shoulder to Karim's laughing face. No camera movement.
+  9:16 vertical over-the-shoulder shot from behind Selin's long dark wavy hair and leather jacket shoulder, the phone still at her ear. Across the shisha terrace, in mid-focus, Karim (black hoodie, silver chain) laughs loudly with Dragan (black puffer vest), throwing his head back and patting Dragan's shoulder, unaware of her. The first neon lights flicker on. Subtle focus pull from Selin's shoulder to Karim's laughing face. No camera movement.
   ```
 - **Voiceover (DE):** *(Stille – nur Shisha-Blubbern und dumpfes Lachen)*
 
@@ -92,7 +92,7 @@ Insgesamt **13 Clips**.
 - **Start-Bild-Prompt:** 9:16 vertical medium shot, Karim leaning forward over the table with clenched jaw, Selin in the foreground, red neon and blue twilight, Dragan blurred in the background
 - **Video-Prompt (EN):**
   ```
-  9:16 vertical, tense three-person composition, red neon and cold blue twilight. Karim (skin fade, black tracksuit, silver chain) leans forward over the table, jaw clenched and nostrils flaring, and speaks low and slowly, his hand reaching toward the phone. Selin in the foreground pulls the phone back out of his reach and lets out a short, bitter laugh, shaking her head once. Melis stands frozen at the edge of frame, arms crossed tightly. Dragan sits motionless and out of focus in the background. Slow handheld push-in between Karim and Selin.
+  9:16 vertical, tense three-person composition, red neon and cold blue twilight. Karim (skin fade, black hoodie, silver chain) leans forward over the table, jaw clenched and nostrils flaring, and speaks low and slowly, his hand reaching toward the phone. Selin in the foreground pulls the phone back out of his reach and lets out a short, bitter laugh, shaking her head once. Melis stands frozen at the edge of frame, arms crossed tightly. Dragan sits motionless and out of focus in the background. Slow handheld push-in between Karim and Selin.
   ```
 - **Voiceover (DE):** KARIM [leise, warnend]: „Selin. Leg das weg.“ · SELIN [bitteres Lachen]: „Ah. *Jetzt* redest du.“
 
@@ -124,7 +124,7 @@ Insgesamt **13 Clips**.
 - **Start-Bild-Prompt:** 9:16 vertical, empty shisha lounge terrace at night, chairs left askew, one flickering red neon light, Dragan sitting alone in the shadows
 - **Video-Prompt (EN):**
   ```
-  9:16 vertical, dark noir mood at night. An empty shisha lounge terrace with chairs left askew and abandoned glasses on the tables. A single red neon light flickers on and off, throwing hard shadows. Dragan (buzzcut, black puffer vest, grey hoodie) sits alone at the back table and slowly exhales a thick cloud of hookah smoke. He raises his phone to his ear, his pinky ring catching the red light. Slow dolly-in from a wide shot.
+  9:16 vertical, dark noir mood at night. An empty shisha lounge terrace with chairs left askew and abandoned glasses on the tables. A single red neon light flickers on and off, throwing hard shadows. Dragan (buzzcut, black puffer vest, grey hoodie) sits alone at the back table and slowly exhales a thick cloud of hookah smoke. He raises his phone to his ear, his silver ring catching the red light. Slow dolly-in from a wide shot.
   ```
 - **Voiceover (DE):** DRAGAN [sehr leise, ernst]: „Sie hat die Sprachnachricht gehört.“
 
