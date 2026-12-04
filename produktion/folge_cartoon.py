@@ -188,6 +188,14 @@ def beatbox_track(path, dur, work):
     return 0.42 * np.tile(loop, reps)[:int(dur * SR)]
 
 
+def load_sfx(path, work, af=None):
+    """Geräusch-Datei (mp3) → Mono-Array, optional mit ffmpeg-Filter (z. B. Tiefpass für Innenräume)."""
+    wav = work / (Path(path).stem + ("_inn" if af else "") + ".wav")
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(path)] + (["-af", af] if af else []) + ["-ac", "1", "-ar", str(SR), str(wav)]
+    subprocess.run(cmd, check=True)
+    return load_wav(wav)
+
+
 def sfx_car(dur=2.0):
     t = np.arange(int(SR * dur)) / SR
     env = np.sin(np.pi * t / dur) ** 2
@@ -382,6 +390,10 @@ def teil01_16bars():
         tts="elevenlabs", voices=ROOT / "serie-2" / "stimmen.json", cache=ROOT / "serie-2" / "audio" / "teil-01",
         out="16bars-teil-01_cartoon.mp4",
         beatbox=ROOT / "serie-2" / "audio" / "beatbox_90bpm.mp3",  # Beat nur aus Mundgeräuschen, keine Instrumente
+        # Keine Töne/Instrumente: Stadt + Wind statt Drone, Windböe statt Herzschlag, Autotür statt Bass-Hit
+        ambience=ROOT / "serie-2" / "audio" / "stadt_nacht.mp3", indoor=("studio", "backroom", "stairs"),
+        sfx_files={"heart": ROOT / "serie-2" / "audio" / "windboe.mp3", "car": ROOT / "serie-2" / "audio" / "auto_kommt.mp3",
+                   "hit": ROOT / "serie-2" / "audio" / "autotuer.mp3"},
         hook="Ein Fremder bietet mir 50.000 für eine Unterschrift. Meine Crew sagt nein. Mein Boss sagt ja.",
         hook_shots=2,
         ende="Teil 2 folgt…",
@@ -493,6 +505,13 @@ def build(teil):
 
     # 2. Ton mischen
     mix = np.zeros(int(SR * (total + 0.5)), dtype=np.float32)
+    amb = None
+    if ep.get("ambience"):  # Stadt + Wind statt Drone (keine Töne/Instrumente)
+        reps = int((total + 1) * SR) // 1 + 1
+        out_amb = load_sfx(ep["ambience"], work)
+        in_amb = load_sfx(ep["ambience"], work, af="lowpass=f=500,volume=1.4")
+        amb = {False: np.tile(out_amb, reps // len(out_amb) + 1), True: np.tile(in_amb, reps // len(in_amb) + 1)}
+    files = {k: load_sfx(v, work) for k, v in ep.get("sfx_files", {}).items()}
     beat = None
     if any(s.get("beat") for s in shots):
         beat = beatbox_track(ep["beatbox"], total, work) if ep.get("beatbox") else beat_track(total)
@@ -500,19 +519,23 @@ def build(teil):
     for s in shots:
         a = int(t0 * SR)
         n = int(s["dur"] * SR)
-        mix[a:a + n] += drone(s["dur"], s.get("drone", 1.0))[:n]
+        if amb is not None:
+            indoor = s.get("bg") in ep.get("indoor", ())
+            mix[a:a + n] += 0.22 * s.get("drone", 1.0) * amb[indoor][a:a + n]
+        else:
+            mix[a:a + n] += drone(s["dur"], s.get("drone", 1.0))[:n]
         if beat is not None and s.get("beat"):  # Beat läuft durchgehend, Lautstärke pro Einstellung
             mix[a:a + n] += s["beat"] * beat[a:a + n]
         if "audio" in s:
             st = int((t0 + s["start"]) * SR)
             mix[st:st + len(s["audio"])] += s["audio"]
         for at, kind in s.get("sfx", []):
-            snd = {"buzz": sfx_buzz(1.0), "ping": sfx_ping(), "heart": sfx_heartbeat(s["dur"]), "car": sfx_car(s["dur"]),
+            snd = 0.6 * files[kind] if kind in files else {"buzz": sfx_buzz(1.0), "ping": sfx_ping(), "heart": sfx_heartbeat(s["dur"]), "car": sfx_car(s["dur"]),
                    "whoosh": sfx_whoosh()}[kind]
             st = int((t0 + at) * SR)
             mix[st:st + len(snd)] += snd[:len(mix) - st]
         t0 += s["dur"]
-    hit = sfx_hit()
+    hit = 1.15 * files["hit"] if "hit" in files else sfx_hit()
     mix[int(t0 * SR):int(t0 * SR) + len(hit)] += hit[:len(mix) - int(t0 * SR)]
     mix = np.clip(mix / max(1.0, np.max(np.abs(mix)) / 0.95), -1, 1)
     wav = work / "ton.wav"
