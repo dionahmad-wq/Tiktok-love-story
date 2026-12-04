@@ -179,6 +179,15 @@ def beat_track(dur, bpm=90):
     return 0.3 * out
 
 
+def beatbox_track(path, dur, work):
+    """Beatbox-Loop (nur Mundgeräusche, keine Instrumente) auf die ganze Folge verlängert."""
+    wav = work / "beatbox.wav"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(path), "-ac", "1", "-ar", str(SR), str(wav)], check=True)
+    loop = load_wav(wav)
+    reps = int(dur * SR / len(loop)) + 1
+    return 0.42 * np.tile(loop, reps)[:int(dur * SR)]
+
+
 def sfx_car(dur=2.0):
     t = np.arange(int(SR * dur)) / SR
     env = np.sin(np.pi * t / dur) ** 2
@@ -372,6 +381,7 @@ def teil01_16bars():
     return dict(
         tts="elevenlabs", voices=ROOT / "serie-2" / "stimmen.json", cache=ROOT / "serie-2" / "audio" / "teil-01",
         out="16bars-teil-01_cartoon.mp4",
+        beatbox=ROOT / "serie-2" / "audio" / "beatbox_90bpm.mp3",  # Beat nur aus Mundgeräuschen, keine Instrumente
         hook="Ein Fremder bietet mir 50.000 für eine Unterschrift. Meine Crew sagt nein. Mein Boss sagt ja.",
         hook_shots=2,
         ende="Teil 2 folgt…",
@@ -483,7 +493,9 @@ def build(teil):
 
     # 2. Ton mischen
     mix = np.zeros(int(SR * (total + 0.5)), dtype=np.float32)
-    beat = beat_track(total) if any(s.get("beat") for s in shots) else None
+    beat = None
+    if any(s.get("beat") for s in shots):
+        beat = beatbox_track(ep["beatbox"], total, work) if ep.get("beatbox") else beat_track(total)
     t0 = 0.0
     for s in shots:
         a = int(t0 * SR)
