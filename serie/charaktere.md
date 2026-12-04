@@ -22,13 +22,6 @@
 - **ElevenLabs:** Stability ≈ 35 %, Similarity ≈ 75 %, Style ≈ 45 %
 - **Character-Lock (EN):** `Karim, young man, 21, skin fade haircut, short trimmed dark beard, plain black hoodie and black jogging pants without logos, thin silver chain, black crossbody belt bag with a small gold evil-eye charm`
 
-## (alt) MELIS – ersetzt durch Mert
-- **Look:** Glatte braune Haare, Clean-Girl-Makeup, beiger Trenchcoat, Mini-Bag, French-Tip-Nägel
-- **Vibe:** Wirkt süß und harmlos, spielt aber ein doppeltes Spiel. Wenn sie nervös wird, redet sie zu schnell.
-- **Stimme:** Hellere, etwas nasale Frauenstimme, schnelles Tempo, wird schrill unter Druck.
-- **ElevenLabs:** Stability ≈ 30 %, Similarity ≈ 75 %, Style ≈ 50 %
-- **Character-Lock (EN):** `Melis, young woman, 19, sleek straight brown hair, clean natural makeup, beige trench coat, small mini bag, french-tip nails`
-
 ## 🕶️ DRAGAN (22) – Karims bester Kumpel
 - **Look:** Buzzcut, schwarze Puffer-Weste über grauem Hoodie, schlichter Silberring
 - **Vibe:** Ruhig, beobachtet alles, sagt wenig. Weiß mehr als alle anderen.

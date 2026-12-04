@@ -1,3 +1,5 @@
+> ⚠️ **Veraltet:** Alte Fassung mit Selin und Melis aus der Realfilm-Phase. Aktuell ist die Cartoon-Fassung mit Sami und Mert, siehe `drehbuch.md` und `produktion/folge_cartoon.py`.
+
 # 🎙️ „2:14 UHR“ – Teil 1: ElevenLabs Copy-Paste-Liste
 
 **Modell:** Eleven v3 (versteht Audio-Tags in eckigen Klammern auf Englisch).

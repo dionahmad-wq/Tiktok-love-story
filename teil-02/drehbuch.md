@@ -1,83 +1,42 @@
-# 🎬 „2:14 UHR“ – Teil 2: „Der Anhänger“
+# 🎬 „2:14 UHR“ – Teil 2: „Der Anhänger“ (Jungs-Fassung)
 
-## 1. EPISODEN-ÜBERSICHT & CLIFFHANGER
-
+## 1. ÜBERSICHT
 | | |
 |---|---|
-| **Serie** | *2:14 Uhr* |
 | **Folge** | Teil 2 |
-| **Setting** | Selins Elternwohnung in einem Frankfurter Hochhaus, in derselben Nacht, 1:50 bis 2:14 Uhr |
-| **Länge** | ca. 55–60 Sek. |
-| **Stimmung** | Misstrauen kippt in Angst. Familiengeheimnis statt Fremdgehen. |
+| **Setting** | Samis Elternwohnung im Frankfurter Hochhaus, gleiche Nacht, 1:50 bis 2:14 Uhr |
+| **Länge** | ca. 60 Sek. |
+| **Thema** | Familie, Ehre, Schulden. Der Verrat war in Wahrheit Schutz. |
 
-**Kernkonflikt:** Selin kann nach dem Streit nicht schlafen. Im Flur findet sie an der Jacke ihres Vaters Cengiz eine schwarze Bauchtasche mit **dem goldenen Nazar-Anhänger, den sie Karim geschenkt hat**. Darin: ein Bündel Geld und ein Zettel „Letzte Rate. Freitag.“ Dann kommt ihr Vater nach Hause, telefoniert mit Karim und sagt: *„Sie darf nichts wissen. Nie.“*
+**Kernkonflikt:** Sami kann nach dem Bruch mit Karim nicht schlafen. Im Flur hängt die Jacke seines Vaters Cengiz, daran **Karims Bauchtasche mit dem Nazar-Anhänger, den Sami ihm geschenkt hat**. Darin sind ein Bündel Geld und ein Zettel: „Letzte Rate. Freitag.“ Dann kommt sein Vater heim, telefoniert mit Karim und sagt: „Er darf nichts wissen. Nie.“
 
-**End-Cliffhanger:** Um exakt **2:14 Uhr** klingelt es. Durch den Türspion sieht Selin Karim mit aufgeplatzter Lippe, hinter ihm Melis, die weint. Karim sagt: *„Onkel Cengiz… sie wissen, wo ihr wohnt.“*
+**Cliffhanger:** Um exakt 02:14 klingelt es. Durch den Türspion sieht Sami Karim mit aufgeplatzter Lippe, hinter ihm Mert, kreidebleich. Karim: „Onkel Cengiz, mach auf! …Sie wissen, wo ihr wohnt.“
 
-**Hook-Text (Sek. 0–2):** *„Ich dachte, mein Freund betrügt mich. Dann hab ich SEINE Tasche in der Jacke von meinem Vater gefunden…“*
+**Hook:** „Ich dachte, mein Bruder verrät mich. Dann hab ich SEINE Tasche bei meinem Vater gefunden…“
 
-## 2. CHARAKTER- & STIMMEN-PROFIL
-Selin, Karim, Melis: siehe [`../serie/charaktere.md`](../serie/charaktere.md).
-**Neu: CENGIZ (52), Selins Vater.** Grau melierte Haare, Schnurrbart, müde Augen, dunkle Wolljacke. Stolzer, warmer Vater, der etwas Schweres allein trägt. **Stimme:** tief, warm, müde, langsam; bricht weich ein, wenn er mit Selin spricht.
-*(Dragan hat in dieser Folge Pause. Das macht ihn umso verdächtiger.)*
+## 2. FIGUREN
+Sami, Karim, Mert wie in Teil 1. **Neu: CENGIZ (52), Samis Vater.** Grau melierte Haare, Schnurrbart, müde Augen, dunkle Wolljacke. Stolz, warm, trägt etwas Schweres allein. Stimme tief, langsam, müde.
 
-## 3. SZENE-FÜR-SZENE-DREHBUCH
+## 3. DIALOGE
+| Szene | Wer | Zeile | Regie |
+|---|---|---|---|
+| 1 | Sami (denkt) | Jetzt bin ICH der, der das Handy umdreht. | liegt wach, Handy: „Karim – 14 verpasste Anrufe“, „Mert: Bruder, lass mich erklären“ |
+| 2 | Sami (denkt) | Nein… Den hab ich ihm geschenkt. | findet den Nazar-Anhänger an der Tasche |
+| 2 | Sami | Was macht Karims Tasche bei Baba? | flüsternd |
+| 3 | – | *Geldbündel und Zettel „Letzte Rate. Freitag.“* | Schlüssel im Türschloss |
+| 3 | Sami (denkt) | Scheiße. | versteckt sich |
+| 4 | Cengiz | Hat er was gemerkt? | müde, am Telefon |
+| 4 | Cengiz | Karim, hör mir zu. Er darf nichts wissen. Nie. Das ist mein Problem, nicht seins. | Stimme bricht |
+| 5 | Sami | Baba… woher kennst du Karim? | tritt ins Licht, hält die Tasche hoch |
+| 5 | Cengiz | Sami… Oğlum. Geh schlafen. | weich, ausweichend |
+| 5 | Sami | Ich bin kein Kind mehr! Wofür ist das Geld?! | laut, Tränen |
+| 5 | Cengiz | …Für dich. Alles war immer für dich. | sehr leise, beschämt |
+| 6 | – | *Backofen-Uhr springt auf 02:14, Türklingel* | Schock |
+| 6 | Cengiz | Geh in dein Zimmer. Sofort. | hart, flüsternd |
+| 6 | Sami | Wer ist das, Baba? | Angst |
+| 7 | Karim | Onkel Cengiz, mach auf! …Sie wissen, wo ihr wohnt. | Türspion, blutige Lippe, Mert dahinter |
+| 7 | Sami (denkt) | Wer ist… sie? | |
+| – | – | *„Teil 3 folgt…“* | Bass-Schlag |
 
-### SZENE 1 – „Jetzt dreh ich das Handy um“ (ca. 7 Sek.)
-**Ort/Licht:** Selins Zimmer, dunkel, nur Handylicht und orange Straßenlaterne durchs Fenster. Wecker zeigt 01:50.
-**Kamera/Aktion:** Top-Shot aufs Bett. Selin liegt wach mit verschmierter Mascara, das Handy vibriert ununterbrochen: „Karim 🖤 – 14 verpasste Anrufe“, dann „Melis: Bitte lass es mich erklären 😭“. Selin dreht das Handy um, genau wie Melis in Teil 1.
-
-- **SELIN (innere Stimme):** [leise, bitter, müde] „Jetzt bin *ich* die, die das Handy umdreht.“
-
-### SZENE 2 – „Der Anhänger“ (ca. 8 Sek.)
-**Ort/Licht:** Dunkler Flur, nur ein Streifen Licht aus dem Bad. An der Garderobe hängt die Wolljacke des Vaters, darunter eine schwarze Bauchtasche.
-**Kamera/Aktion:** Selin geht barfuß zur Küche, bleibt stehen. Ihr Blick fällt auf die Bauchtasche. Close-up: **der kleine goldene Nazar-Anhänger**. Sie berührt ihn mit zitternden Fingern.
-
-- **SELIN (innere Stimme):** [flüsternd, ungläubig] „Nein… Den hab ich ihm geschenkt. Zum Geburtstag.“
-- **SELIN:** [kaum hörbar, zu sich selbst] „Was macht Karims Tasche bei Baba?“
-
-### SZENE 3 – „Letzte Rate“ (ca. 7 Sek.)
-**Ort/Licht:** Flur, Selin leuchtet mit der Handy-Taschenlampe
-**Kamera/Aktion:** Sie öffnet den Reißverschluss. Darin ein dickes Bündel Geldscheine mit Gummiband und ein gefalteter Zettel: **„Letzte Rate. Freitag.“** Plötzlich dreht sich ein Schlüssel im Türschloss. Selin schaltet die Lampe aus und drückt sich in den dunklen Küchendurchgang.
-
-- *(Sound: Schlüssel im Schloss, Selins angehaltener Atem)*
-- **SELIN (innere Stimme):** [panisch flüsternd] „Scheiße.“
-
-### SZENE 4 – „Sie darf nichts wissen“ (ca. 10 Sek.)
-**Ort/Licht:** Flur, die Wohnungstür geht auf, kaltes Treppenhauslicht fällt herein
-**Kamera/Aktion:** Cengiz kommt rein, das Handy am Ohr, und lehnt sich erschöpft gegen die Tür. Er sieht Selin im Dunkeln nicht. Over-Shoulder aus ihrem Versteck.
-
-- **CENGIZ:** [müde, leise, angespannt] „Hat sie was gemerkt?“
-- *(Pause, er hört zu)*
-- **CENGIZ:** [eindringlich, mit gebrochener Stimme] „Karim, hör mir zu. Sie darf nichts wissen. Nie. Das ist mein Problem, nicht ihres.“
-
-### SZENE 5 – „Woher kennst du Karim?“ (ca. 10 Sek.)
-**Ort/Licht:** Selin tritt in den Lichtstreifen des Treppenhauses. Hartes Seitenlicht, Vater und Tochter halb im Schatten.
-**Kamera/Aktion:** Cengiz erstarrt, das Handy noch am Ohr. Langsames Schuss-Gegenschuss. Selin hält die Bauchtasche hoch.
-
-- **SELIN:** [zitternd, aber laut] „Baba… woher kennst du Karim?“
-- **CENGIZ:** [legt langsam auf, weich, ausweichend] „Selin… Kızım. Geh schlafen.“
-- **SELIN:** [Tränen in der Stimme, wütend] „Ich bin nicht mehr zwölf! Wofür ist das Geld?!“
-- **CENGIZ:** [sehr leise, beschämt] „…Für dich. Alles war immer für dich.“
-
-### SZENE 6 – „2:14“ (ca. 6 Sek.)
-**Ort/Licht:** Küche/Flur. Grüne Digitalanzeige am Backofen springt auf **02:14**.
-**Kamera/Aktion:** Close-up auf die Uhr. Die Türklingel schrillt durch die Stille. Cengiz wird blass und stellt sich schützend vor Selin.
-
-- **CENGIZ:** [plötzlich hart, flüsternd] „Geh in dein Zimmer. Sofort.“
-- **SELIN:** [ängstlich, flüsternd] „Wer ist das, Baba?“
-
-### SZENE 7 – CLIFFHANGER „Sie wissen, wo ihr wohnt“ (ca. 8 Sek.)
-**Ort/Licht:** POV durch den Türspion, Fischaugen-Verzerrung, flackerndes Treppenhauslicht
-**Kamera/Aktion:** Selin schaut durch den Spion. Draußen steht Karim mit aufgeplatzter Lippe, keuchend. Hinter ihm steht Melis, die Arme um sich geschlungen, und weint. Karim schaut direkt in den Spion. Hard Cut auf Schwarz: **„Teil 3 folgt…“**
-
-- **KARIM:** [außer Atem, gedämpft durch die Tür] „Onkel Cengiz, mach auf! …Sie wissen, wo ihr wohnt.“
-- **SELIN (innere Stimme):** [flüsternd, eiskalt vor Angst] „Wer ist… *sie*?“
-
-## 4. BILD- & VIDEO-PROMPTS
-Siehe [`video-prompts.md`](video-prompts.md).
-
----
-
-### 🔥 Teaser für Teil 3
-Melis gesteht: Ihr großer Bruder hat Cengiz das Geld geliehen. Jetzt will er es mit Zinsen zurück, und Karim zahlt seit Monaten heimlich ab, um Selin zu schützen.
+## 🔥 Teaser Teil 3 – „Die Rate“
+Mert packt aus: Sein großer Bruder **Burak** hat Cengiz Geld geliehen, und jetzt will er es mit Zinsen zurück. **Karim zahlt seit Monaten heimlich die Raten ab**, damit Sami und sein Vater sicher sind. Mert stand die ganze Zeit zwischen seinem Bruder und seinen Freunden.

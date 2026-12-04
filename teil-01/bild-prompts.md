@@ -1,3 +1,5 @@
+> ⚠️ **Veraltet:** Alte Fassung mit Selin und Melis aus der Realfilm-Phase. Aktuell ist die Cartoon-Fassung mit Sami und Mert, siehe `drehbuch.md` und `produktion/folge_cartoon.py`.
+
 # 🖼️ „2:14 UHR“ – Teil 1: Bild-Prompts (9:16)
 
 Jeder Prompt ist komplett und kann direkt in Kling, Midjourney, Flux usw. kopiert werden. Format immer **9:16**.

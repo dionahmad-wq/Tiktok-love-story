@@ -1,3 +1,5 @@
+> ⚠️ **Veraltet:** Alte Fassung mit Selin und Melis aus der Realfilm-Phase. Aktuell ist die Cartoon-Fassung mit Sami und Mert, siehe `drehbuch.md` und `produktion/folge_cartoon.py`.
+
 # 🎥 „2:14 UHR“ – Teil 2: Video-Prompts (9:16)
 
 Für Kling, Runway, Sora und Veo. Character-Lock und Negative Prompt stehen in [`../serie/charaktere.md`](../serie/charaktere.md).

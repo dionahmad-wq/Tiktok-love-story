@@ -1,16 +1,22 @@
-# 2:14 UHR – Vertikale Drama-Serie (9:16)
+# 2:14 UHR – Cartoon-Drama-Serie (9:16)
 
-Street-Drama aus Frankfurt für TikTok/Reels. Selin findet eine Sprachnachricht ihres Freundes Karim auf dem Handy ihrer besten Freundin, und das Geheimnis dahinter führt zu ihrem eigenen Vater.
+Street-Drama unter Jungs aus Frankfurt, als 2D-Cartoon mit Stimmen. Themen: Loyalität, Brüder, Ehre, Familie, Schulden.
 
-## Struktur
-| Ordner/Datei | Inhalt |
-|---|---|
-| [`serie/charaktere.md`](serie/charaktere.md) | Figuren, Stimmprofile, ElevenLabs-Einstellungen, Character-Lock, Negative Prompt |
-| [`produktion/workflow.md`](produktion/workflow.md) | Checkliste von der Stimme bis zum Posten |
-| **Teil 1 – Pilot** | [`drehbuch`](teil-01/drehbuch.md) · [`video-prompts`](teil-01/video-prompts.md) · [`voiceover`](teil-01/voiceover-elevenlabs.md) |
-| **Teil 2 – Der Anhänger** | [`drehbuch`](teil-02/drehbuch.md) · [`video-prompts`](teil-02/video-prompts.md) · [`voiceover`](teil-02/voiceover-elevenlabs.md) |
+## Figuren
+**Sami** (Hauptfigur) · **Karim** (sein „Bruder“) · **Mert** (sein bester Freund) · **Dragan** (Karims Schatten) · **Cengiz** (Samis Vater, ab Teil 2)
+Details: [`serie/charaktere.md`](serie/charaktere.md)
 
-## Story bisher
-- **Teil 1:** Sprachnachricht „Sag ihr nix. Noch nicht.“ (02:14 Uhr). Selin trennt sich von Karim. Dragan am Telefon: „…dass es um ihren Vater geht.“
-- **Teil 2:** Karims Bauchtasche hängt an Babas Jacke, darin Geld und „Letzte Rate. Freitag.“ Um 02:14 klingelt es: Karim, blutend, mit Melis: „Sie wissen, wo ihr wohnt.“
-- **Teil 3 (geplant):** Melis' Bruder ist der Geldverleiher. Karim zahlt heimlich die Schulden ab, um Selin zu schützen.
+## Folgen
+| Teil | Titel | Video | Drehbuch |
+|---|---|---|---|
+| 1 | Die Sprachnachricht | `folgen/teil-01_cartoon.mp4` | [`teil-01/drehbuch.md`](teil-01/drehbuch.md) |
+| 2 | Der Anhänger | in Arbeit | [`teil-02/drehbuch.md`](teil-02/drehbuch.md) |
+
+## Story-Bogen
+- **Teil 1:** Karim schickt Mert um 2:14: „Sag ihm nix.“ Sami fühlt sich von seinen zwei engsten Jungs verraten und bricht mit Karim. Dragan: „…dass es um seinen Vater geht.“
+- **Teil 2:** Sami findet Karims Tasche bei seinem Vater: Geld und „Letzte Rate. Freitag.“ Um 02:14 klingelt es: Karim blutet. „Sie wissen, wo ihr wohnt.“
+- **Teil 3 (geplant):** Merts großer Bruder Burak ist der Geldverleiher. Karim zahlt heimlich Babas Schulden ab, um Sami zu schützen.
+
+## Produktion
+- `python3 produktion/folge_cartoon.py teil-01`: zeichnet und animiert die Folge, erzeugt die Stimmen (Piper), Lippensync, Sound und den Export
+- `produktion/cartoon.py`: Figuren, Hintergründe, Mimik
