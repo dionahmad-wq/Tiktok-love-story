@@ -228,7 +228,7 @@ def phone_closeup(frame, lt, notify):
     lit = lt > 0.3
     d.rounded_rectangle([x0 + 30, y0 + 40, x0 + 530, y0 + 1040], 50, fill=(150, 200, 240) if lit else (24, 24, 30))
     if lit:
-        d.text((x0 + 150, y0 + 120), "02:14", font=ImageFont.truetype(C.FONT_B, 110), fill=(255, 255, 255))
+        d.text((x0 + 150, y0 + 120), notify[2] if len(notify) > 2 else "02:14", font=ImageFont.truetype(C.FONT_B, 110), fill=(255, 255, 255))
         d.rounded_rectangle([x0 + 50, y0 + 330, x0 + 510, y0 + 520], 30, fill=(245, 245, 248))
         d.text((x0 + 80, y0 + 350), notify[0], font=ImageFont.truetype(C.FONT_B, 48), fill=(20, 20, 24))
         d.text((x0 + 80, y0 + 420), notify[1], font=ImageFont.truetype(C.FONT_B, 34), fill=(90, 90, 100))
@@ -629,13 +629,82 @@ def teil03_16bars():
     )
 
 
+def staffel2_basis(folge, **kw):
+    """Gemeinsame Einstellungen für 16 BARS Staffel 2: 1:00–1:15, sofort spannender Einstieg (Flash-Forward),
+    Call to Action am Ende, keine Instrumente / Spannungsgeräusche (Kamera wackelt), Mo mit Stimme „Lucius“."""
+    voices = json.loads((ROOT / "serie-2" / "stimmen.json").read_text())
+    ep = dict(tts="elevenlabs", voices=ROOT / "serie-2" / "stimmen.json",
+              cache=ROOT / "serie-2" / "audio" / f"s2-folge-{folge:02d}", voice_override={"Mo": voices["Mo_ab_teil3"]},
+              out=f"16bars-s2-folge-{folge:02d}_cartoon.mp4", beatbox=ROOT / "serie-2" / "audio" / "beatbox_90bpm.mp3",
+              sfx=False, tension_wobble=True, pre=0.15, post=0.3, tempo={"Vito": 1.12}, hook_shots=3,
+              ende=f"Folge {folge + 1} folgt…")
+    ep.update(kw)
+    return ep
+
+
+def s2_folge01():
+    """Staffel 2, Folge 1 – Der Neue."""
+    B, P = "block", "rooftop"
+    return staffel2_basis(
+        1,
+        hook="Mein bester Freund drückt meinen Anruf weg. Für 30.000.",
+        cta=dict(text="Folge, damit du Folge 2 nicht verpasst", line=("Mo", "Folg uns. Sonst verpasst du, wer mich verrät.", "low, serious")),
+        shots=[
+            # COLD OPEN (Flash-Forward): der Verrat zuerst
+            dict(bg=P, car=(540, 1330, 1.0), tag="whispers, nervous", line=("Jonas", "…Deal.", "whisper"), pre=0.3, post=0.3, drone=1.7,
+                 actors=[CLOSE("Jonas", mood="nervous", gaze=(1, 0))]),
+            dict(bg=None, dur=1.5, phone_closeup=("Mo", "ruft an …", "23:52")),
+            dict(bg=P, dur=1.1, push=0.16, drone=1.6, actors=[CLOSE("Jonas", mood="sad", phone=True, gaze=(0, 1))]),
+            dict(bg=B, dur=1.4, time=("6 STUNDEN\nVORHER", "Hof, Block 16")),
+            # SZENE 1 – Der Neue kommt in den Block
+            dict(bg=B, tag="suspicious", line=("Tarek", "Wer ist das denn?", None), pre=0.6,
+                 actors=[A("Tarek", 230, 960, 135, mood="cold", gaze=(1, 0)), A("Mo", 470, 990, 135, gaze=(1, 0)),
+                         A("Ilyas", 1300, 900, 150, x_to=820, mood="cold", duffel=True, gaze=(-1, 0))]),
+            dict(bg=B, shake=True, tag="aggressive, loud", line=("Tarek", "Ey! Du! Suchst du was?", "shout"),
+                 actors=[CLOSE("Tarek", mood="angry", point=True, gaze=(1, 0))]),
+            dict(bg=B, tag="calm, low", line=("Ilyas", "Nein. Hab's schon gefunden.", "quiet"), pre=0.7, post=0.5, push=0.1, drone=1.4,
+                 actors=[CLOSE("Ilyas", mood="cold", gaze=(-1, 0))]),
+            dict(bg=B, tag="quiet, knowing", line=("Ilyas", "Du bist Mo, oder? Der mit dem Song.", "quiet"), pre=0.4,
+                 actors=[A("Mo", 330, 900, 150, mood="cold", gaze=(1, 0)), A("Ilyas", 760, 880, 155, mood="cold", duffel=True, gaze=(-1, 0))]),
+            dict(bg=B, tag="cautious", line=("Mo", "Wer will das wissen?", None), actors=[CLOSE("Mo", mood="cold", gaze=(1, 0))]),
+            dict(bg=B, tag="calm, mysterious", line=("Ilyas", "Jemand, der zuhört.", "quiet"), pre=0.4, post=0.5, push=0.12, drone=1.4,
+                 actors=[CLOSE("Ilyas", mood="smirk", gaze=(-1, 0))]),
+            dict(bg=B, tag="nervous, hurried", line=("Jonas", "Ich muss los. Mein Vater… der Laden.", None),
+                 actors=[A("Mo", 330, 900, 150, gaze=(1, 0)), A("Jonas", 750, 930, 145, mood="nervous", gaze=(-1, 1))]),
+            dict(bg=B, tag="warm", line=("Mo", "Sag Bescheid, wenn du was brauchst, Bruder.", None),
+                 actors=[CLOSE("Mo", mood="smirk", gaze=(1, 0))]),
+            dict(bg=B, dur=1.1, push=0.12, drone=1.4, actors=[CLOSE("Jonas", mood="sad", gaze=(-1, 1))]),
+            # SZENE 2 – Parkdeck, Vito wartet
+            dict(bg=P, dur=1.4, time=("23:40 UHR", "Parkdeck")),
+            dict(bg=P, car=(540, 1330, 1.0), tag="smooth", line=("Vito", "Dreißigtausend. Für die Projektdateien von Letzte Strophe.", None),
+                 pre=0.4, actors=[A("Vito", 330, 880, 150, mood="smirk", gaze=(1, 0)), A("Jonas", 760, 900, 145, mood="nervous", gaze=(-1, 0))]),
+            dict(bg=P, tag="nervous", line=("Jonas", "Das ist Mos Song.", "quiet"), actors=[CLOSE("Jonas", mood="nervous", gaze=(-1, 0))]),
+            dict(bg=P, tag="cold, smiling", line=("Vito", "Und dein Beat. Wie läuft eigentlich der Laden von deinem Vater?", None),
+                 push=0.1, drone=1.4, actors=[CLOSE("Vito", mood="smirk", gaze=(1, 0))]),
+            dict(bg=P, tag="quiet, defeated", line=("Jonas", "…Wie lange hab ich Zeit?", "quiet"), pre=0.6,
+                 actors=[CLOSE("Jonas", mood="sad", gaze=(0, 1))]),
+            dict(bg=P, tag="smirking", line=("Vito", "Bis ich den Motor anmache.", None), actors=[CLOSE("Vito", mood="cold", gaze=(1, 0))]),
+            dict(bg=P, tag="scared", line=("Jonas", "Und wenn Mo das rausfindet?", "quiet"), actors=[CLOSE("Jonas", mood="nervous", gaze=(-1, 0))]),
+            dict(bg=P, tag="cold, threatening", line=("Vito", "Dann bist du der Nächste, der was verliert.", "quiet"), push=0.12, drone=1.5,
+                 actors=[CLOSE("Vito", mood="cold", gaze=(1, 0))]),
+            dict(bg=P, dur=1.5, push=0.12, drone=1.6, actors=[A("Ilyas", 900, 860, 110, mood="cold", gaze=(-1, 0))]),
+            dict(bg=P, tag="whispers, nervous", line=("Jonas", "…Deal.", "whisper"), pre=0.5, post=0.3, drone=1.7,
+                 actors=[CLOSE("Jonas", mood="nervous", gaze=(1, 0))]),
+            dict(bg=None, dur=1.4, phone_closeup=("Mo", "ruft an …", "23:52")),
+            dict(bg=P, dur=1.0, drone=1.6, actors=[CLOSE("Jonas", mood="sad", phone=True, gaze=(0, 1))]),
+            dict(bg=P, tag="quiet, cold", line=("Ilyas", "Hab ich's mir gedacht.", "quiet"), pre=0.6, post=0.7, push=0.16, drone=1.8,
+                 actors=[CLOSE("Ilyas", mood="cold", gaze=(-1, 0))]),
+        ],
+    )
+
+
 def lerp(a, b, k):
     return a + (b - a) * k
 
 
 def build(teil):
     ep = {"teil-01": teil01, "16bars-teil-01": teil01_16bars, "16bars-teil-02": teil02_16bars,
-          "16bars-teil-03": teil03_16bars}[teil]()
+          "16bars-teil-03": teil03_16bars, "16bars-s2-folge-01": s2_folge01}[teil]()
     voices = json.loads(Path(ep["voices"]).read_text()) if ep.get("tts") == "elevenlabs" else None
     if voices and ep.get("voice_override"):  # z. B. Mo ab Teil 3 mit neuer Stimme
         voices.update(ep["voice_override"])
@@ -775,7 +844,8 @@ def build(teil):
                     C.draw_char(frame, a["name"], X, Y, r * zoom, t, talk=talk, mood=a.get("mood", "neutral"),
                                 gaze=a.get("gaze", (0, 0)), blink=C.blinking(t, a["name"]), phone=a.get("phone", False),
                                 point=a.get("point", False), phone_ear=a.get("phone_ear", False), tear=a.get("tear", False),
-                                card=a.get("card", False), rap=a.get("rap", False), hand=a.get("hand", 0), gift=a.get("gift", False))
+                                card=a.get("card", False), rap=a.get("rap", False), hand=a.get("hand", 0), gift=a.get("gift", False),
+                                duffel=a.get("duffel", False))
                     if s.get("smoke"):
                         smoke(frame, t, X, Y - r * zoom * 0.2, r * zoom)
                 if s.get("desk"):  # Mischpult vor den Figuren

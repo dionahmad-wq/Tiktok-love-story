@@ -1,11 +1,11 @@
 # 16 BARS – Staffel 2 (8 Folgen) · Storyline zum Abnicken
 
-**Regeln:** jede Folge max. 1:10 inkl. Endkarte mit „+ FOLGEN“ · nur männliche Figuren · keine Instrumente, nur Beatbox · keine Spannungsgeräusche, Spannung = Kamera wackelt · Mo mit Stimme „Lucius“ · Zeitsprünge als Einblendung.
+**Regeln:** jede Folge **1:00–1:15** inkl. Endkarte mit „+ FOLGEN“ · **sofort spannender Einstieg** (Flash-Forward mit dem stärksten Moment, dann „X STUNDEN VORHER“), damit niemand wegscrollt · nur männliche Figuren · keine Instrumente, nur Beatbox · keine Spannungsgeräusche, Spannung = Kamera wackelt · Mo mit Stimme „Lucius“ · Zeitsprünge als Einblendung.
 
 ## Neue Figuren
 | Figur | Wer | Cartoon-Look | Stimme (Casting nach deinem OK) |
 |---|---|---|---|
-| **Ilyas** (22) | **Der Neue im Block.** Zieht mit einer Sporttasche in Block 16, redet wenig, sieht alles. Keiner weiß, woher er kommt. | Kurze schwarze Locken, Narbe an der Augenbraue, dunkelblaue Steppjacke, schwarzer Hoodie · Name türkis | ruhig, tief, wenige Worte, leichter Akzent einer anderen Stadt |
+| **Ilyas** (22) · Stimme „Lucas“ | **Der Neue im Block.** Zieht mit einer Sporttasche in Block 16, redet wenig, sieht alles. Keiner weiß, woher er kommt. | Kurze schwarze Locken, Narbe an der Augenbraue, dunkelblaue Steppjacke, schwarzer Hoodie · Name türkis | ruhig, tief, wenige Worte, leichter Akzent einer anderen Stadt |
 | **Rashid** (48) | Der eigentliche Geldgeber hinter Vito und Nachtwerk Records. Der Mann, bei dem Tarek Schulden hatte. | Grau melierter kurzer Bart, Seitenscheitel, dunkelgrüner Mantel, Siegelring · Name dunkelrot | sehr ruhig, alt, kalt, nie laut |
 | **Emre** (19) | Tareks kleiner Bruder, will so groß werden wie Mo. Vitos neuer Rapper. | Kurze Haare mit Mittelscheitel, gelbe Jacke, Bauchtasche · Name gelb | jung, aber klar erwachsen-männlich, schnell, hungrig |
 
@@ -49,3 +49,11 @@ Jonas gibt Rashid den Stick, aber der ist leer. Die echten Dateien haben Mo und 
 
 ---
 *Nach deinem OK:* Stimmen für Ilyas, Rashid und Emre mit Hörproben, dann Folge für Folge Drehbuch und Video.
+
+---
+## Gebaut
+| Folge | Titel | Video | Länge |
+|---|---|---|---|
+| 1 | Der Neue | `folgen/16bars-s2-folge-01_cartoon.mp4` | 62 Sek. |
+
+**Folge 1 – Ablauf:** Cold Open: Jonas flüstert „…Deal.“, das Handy zeigt „Mo ruft an … 23:52“, Jonas drückt weg → „6 STUNDEN VORHER“ → Ilyas kommt mit Sporttasche in den Block („Nein. Hab's schon gefunden.“ / „Du bist Mo, oder? Der mit dem Song.“ – „Jemand, der zuhört.“) → Jonas muss angeblich zum Laden seines Vaters, Mo: „Sag Bescheid, wenn du was brauchst, Bruder.“ → „23:40 UHR · Parkdeck“: Vito bietet 30.000 für die Projektdateien, droht („Dann bist du der Nächste, der was verliert.“) → Ilyas beobachtet aus dem Dunkeln → Jonas: „…Deal.“, drückt Mo weg → Ilyas: „Hab ich's mir gedacht.“

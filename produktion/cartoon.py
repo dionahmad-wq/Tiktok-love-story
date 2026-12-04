@@ -45,6 +45,16 @@ CHARS = {
     "Jonas": dict(skin=(234, 196, 164), hair=(196, 160, 96), hair_style="messy", beard=None,
                   top=(120, 124, 132), inner=(230, 230, 230), inner_style="hoodie", chain=False, headphones=True,
                   name_color=(120, 210, 255)),
+    # Staffel 2
+    "Ilyas": dict(skin=(184, 128, 90), hair=(16, 14, 14), hair_style="curly_short", beard="stubble", scar=True,
+                  top=(28, 40, 78), inner=(20, 20, 24), inner_style="hoodie", chain=False, puffer=True,
+                  name_color=(60, 230, 210)),
+    "Rashid": dict(skin=(196, 150, 112), hair=(120, 116, 112), hair_style="sidepart", beard="full", beard_color=(130, 126, 122),
+                   top=(30, 56, 42), inner=(24, 24, 26), inner_style="turtleneck", chain=False, lapels=True,
+                   name_color=(200, 50, 60)),
+    "Emre": dict(skin=(206, 152, 110), hair=(24, 18, 16), hair_style="middle", beard=None,
+                 top=(240, 196, 40), inner=(30, 30, 34), inner_style="tee", chain=False, bag=True,
+                 name_color=(255, 235, 80)),
     "Vito": dict(skin=(214, 168, 130), hair=(28, 24, 22), hair_style="slick", beard="goatee",
                  top=(196, 172, 130), inner=(248, 248, 246), inner_style="shirt", chain=False, lapels=True,
                  name_color=(200, 140, 255)),
@@ -313,7 +323,8 @@ def shisha_table(d, cx, cy, s=1.0):
 
 # ---------------------------------------------------------------- Figur
 def draw_char(img, name, cx, cy, r, t, talk=0.0, mood="neutral", gaze=(0, 0), blink=False, phone=False, point=False,
-              phone_ear=False, tear=False, card=False, rap=False, hand=0, gift=False):
+              phone_ear=False, tear=False, card=False, rap=False, hand=0, gift=False,
+              duffel=False):
     """cx, cy = Kopfmitte, r = Kopfradius."""
     c = CHARS[name]
     d = ImageDraw.Draw(img)
@@ -348,6 +359,16 @@ def draw_char(img, name, cx, cy, r, t, talk=0.0, mood="neutral", gaze=(0, 0), bl
         for sx in (-1, 1):
             d.polygon([(cx + sx * r * 0.45, cy + r * 1.0), (cx + sx * r * 0.95, cy + r * 1.3), (cx + sx * r * 0.4, cy + r * 2.2)],
                       fill=lap, outline=OUTLINE)
+    if c.get("puffer"):  # Steppjacke
+        for k in range(1, 5):
+            yy = cy + r * (1.25 + k * 0.38)
+            d.line([(cx - sh * 0.98, yy), (cx - r * 0.45, yy)], fill=shade(c["top"], 0.7), width=max(2, lw // 2))
+            d.line([(cx + r * 0.45, yy), (cx + sh * 0.98, yy)], fill=shade(c["top"], 0.7), width=max(2, lw // 2))
+    if c.get("bag"):  # Bauchtasche quer über der Brust
+        d.line([(cx - sh * 0.75, cy + r * 1.25), (cx + sh * 0.6, cy + r * 2.5)], fill=(30, 30, 34), width=int(r * 0.12))
+        d.rounded_rectangle([cx + r * 0.25, cy + r * 1.95, cx + r * 1.15, cy + r * 2.45], int(r * 0.15), fill=(36, 36, 40),
+                            outline=OUTLINE, width=lw)
+        d.line([(cx + r * 0.35, cy + r * 2.08), (cx + r * 1.05, cy + r * 2.08)], fill=(200, 200, 200), width=max(2, lw // 2))
     if c["chain"]:
         d.arc([cx - r * 0.55, cy + r * 0.7, cx + r * 0.55, cy + r * 1.75], 20, 160, fill=c.get("chain_color", (215, 220, 230)),
               width=int(lw * 1.6))
@@ -435,6 +456,19 @@ def draw_char(img, name, cx, cy, r, t, talk=0.0, mood="neutral", gaze=(0, 0), bl
             tx, ty = cx + math.cos(a - 0.15) * r * 1.12, cy - r * 0.38 + math.sin(a - 0.15) * r * 1.0
             d.polygon([(bx - r * 0.16, by), (tx, ty), (bx + r * 0.16, by + r * 0.05)], fill=hc)
         d.polygon([(cx - r * 0.7, cy - r * 0.55), (cx - r * 0.1, cy - r * 0.75), (cx - r * 0.35, cy - r * 0.35)], fill=hc)
+    elif st == "curly_short":
+        rnd = random.Random(5)
+        d.chord([cx - r * 0.84, cy - r * 1.06, cx + r * 0.84, cy + r * 0.05], 180, 360, fill=hc)
+        for i in range(22):
+            a = math.pi * (1.02 + i / 21 * 0.96)
+            px, py = cx + math.cos(a) * r * 0.8, cy - r * 0.3 + math.sin(a) * r * 0.78
+            cr = r * (0.13 + 0.05 * rnd.random())
+            d.ellipse([px - cr, py - cr, px + cr, py + cr], fill=hc)
+    elif st == "middle":
+        d.chord([cx - r * 0.86, cy - r * 1.1, cx + r * 0.86, cy + r * 0.1], 180, 360, fill=hc)
+        for sx in (-1, 1):
+            d.polygon([(cx + sx * r * 0.04, cy - r * 0.95), (cx + sx * r * 0.85, cy - r * 0.55), (cx + sx * r * 0.62, cy - r * 0.35),
+                       (cx + sx * r * 0.08, cy - r * 0.62)], fill=hc)
     elif st == "buzz":
         d.chord([cx - r * 0.82, cy - r * 1.02, cx + r * 0.82, cy - r * 0.05], 180, 360, fill=shade(c["skin"], 0.55))
     # Augenbrauen
@@ -449,6 +483,8 @@ def draw_char(img, name, cx, cy, r, t, talk=0.0, mood="neutral", gaze=(0, 0), bl
             y1 -= r * 0.08
             y2 -= r * 0.08
         d.line([(x1, y1), (x2, y2)], fill=hc, width=int(r * 0.1))
+    if c.get("scar"):  # Narbe durch die linke Augenbraue
+        d.line([(cx - r * 0.42, ey - r * 0.48), (cx - r * 0.32, ey - r * 0.18)], fill=shade(c["skin"], 1.25), width=max(3, int(r * 0.05)))
     # Augen
     eye_h = {"shock": 0.2, "cold": 0.1, "angry": 0.12}.get(mood, 0.15)
     for sx in (-1, 1):
@@ -513,6 +549,12 @@ def draw_char(img, name, cx, cy, r, t, talk=0.0, mood="neutral", gaze=(0, 0), bl
         d.rounded_rectangle([hx - r * 0.1, hy - r * 0.55, hx + r * 0.6, hy - r * 0.1], 6, fill=(20, 20, 24), outline=(200, 170, 90), width=max(3, lw // 2))
         d.line([(hx, hy - r * 0.38), (hx + r * 0.45, hy - r * 0.38)], fill=(200, 170, 90), width=max(3, lw // 2))
         d.ellipse([hx - r * 0.2, hy - r * 0.2, hx + r * 0.2, hy + r * 0.2], fill=c["skin"], outline=OUTLINE, width=lw)
+    if duffel:  # Sporttasche in der Hand (links)
+        hx, hy = cx - sh * 1.0, cy + r * 2.7
+        d.line([(cx - sh * 0.85, cy + r * 1.5), (hx, hy - r * 0.2)], fill=c["top"], width=int(r * 0.4))
+        d.rounded_rectangle([hx - r * 0.9, hy, hx + r * 0.5, hy + r * 0.75], int(r * 0.25), fill=(40, 40, 44), outline=OUTLINE, width=lw)
+        d.line([(hx - r * 0.8, hy + r * 0.3), (hx + r * 0.4, hy + r * 0.3)], fill=(200, 60, 60), width=max(3, lw))
+        d.ellipse([hx - r * 0.2, hy - r * 0.35, hx + r * 0.2, hy + r * 0.05], fill=c["skin"], outline=OUTLINE, width=lw)
     if gift:  # hält eine Goldkette hin
         hx, hy = cx + r * 1.2, cy + r * 1.35
         d.line([(cx + sh * 0.8, cy + r * 2.5), (hx, hy)], fill=c["top"], width=int(r * 0.42))
