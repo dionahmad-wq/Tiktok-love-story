@@ -9,7 +9,12 @@ WICHTIG – TECHNIK & LOOK (genau wie bisher):
 - Arbeite im Repo dionahmad-wq/tiktok-love-story auf dem Branch claude/serene-cori-eowl3k (zuerst auschecken: git fetch origin claude/serene-cori-eowl3k && git checkout claude/serene-cori-eowl3k).
 - Dort gibt es schon eine fertige Cartoon-Pipeline aus meiner Serie „2:14 Uhr“. Lies zuerst README.md, produktion/cartoon.py und produktion/folge_cartoon.py und schau dir folgen/teil-01_cartoon.mp4 an (ein paar Standbilder mit ffmpeg reichen).
 - Die neue Serie soll GENAU SO aussehen: derselbe flache 2D-Cartoon-Stil mit Outline, dieselbe Figuren-Bauart (Kopf, Haare, Bart, Mimik, Blinzeln, Lippensync nach Lautstärke), Kamerafahrten, Untertitel mit farbigen Namen, Hook-Text oben, Sounddesign (Drone, Herzschlag, Bass-Hit) und Endkarte „Teil X folgt…“.
-- Stimmen mit Piper (freie deutsche Stimmen, offline: thorsten, karlsson, pavoque; Varianten über Tonhöhe/Tempo). Die Modelle lädt folge_cartoon.py selbst von den GitHub-Releases von rhasspy/piper (v0.0.2).
+- STIMMEN AUS ELEVENLABS (Pflicht, kein Piper): Die Figuren sollen wie echte Männer klingen – tief, rau, erwachsen, mit Straßen-Vibe, glaubwürdig deutsch. Keine Roboter-Stimmen, keine Jungen-/Kinderstimmen.
+  - Ich habe einen ElevenLabs-API-Key. Frag mich gleich am Anfang über das sichere Eingabefeld danach (Host api.elevenlabs.io, Header xi-api-key) – NICHT im Chat. Klappt das Feld nicht, erklär mir kurz, wie ich ihn in den Umgebungs-Einstellungen unter „Network secrets“ eintrage.
+  - Such passende Stimmen über die API: eigene Stimmen (GET /v1/voices) und die Voice Library (GET /v1/shared-voices mit language=de, gender=male, age=middle_aged/young). Wähl für jede Figur eine klar unterscheidbare Stimme (z. B. tief & ruhig für den Boss, rau & schnell für den Hitzkopf, jung aber männlich für den Rapper).
+  - Schick mir vorher pro Figur eine kurze Hörprobe (ein Satz aus dem Drehbuch) als Datei und lass mich die Stimmen abnicken.
+  - Modell eleven_v3 mit Emotions-Tags in eckigen Klammern auf Englisch ([angry], [whispers], [laughs], [cold], [threatening] …); wenn v3 nicht geht, eleven_multilingual_v2 ohne Tags.
+  - Nutze/erweitere produktion/stimmen.py. Jede Zeile nur einmal erzeugen und speichern (Credits sparen); Lippensync wie bisher aus der Lautstärke der Audiodatei.
 - Baue die neue Serie in einen eigenen Ordner (z. B. serie-2/) und erweitere die Pipeline, statt sie zu kopieren: neue Figuren in CHARS, neue Hintergründe in background(), neue Folgen als eigene Funktion (wie teil01()).
 - Export: 9:16, 1080x1920, unter 50 MB, Ergebnis nach folgen/. Danach committen und auf denselben Branch pushen. Videos immer als Datei an mich schicken.
 
@@ -22,6 +27,6 @@ DIE NEUE SERIE:
 DEIN ABLAUF:
 1. Schlag mir zuerst 3 Serien-Ideen vor (Titel, Logline, Hauptfiguren, großer Twist). Ich wähle eine aus.
 2. Dann: Figurenliste (Look für den Cartoon, Stimme), Story-Bogen über 3 Teile und Drehbuch Teil 1 mit 5–7 Szenen, pro Zeile Sprecher + Emotion.
-3. Dann baust du Teil 1 komplett als Cartoon mit Stimmen, schneidest ihn und schickst mir das Video.
+3. Dann holst du den ElevenLabs-Key, suchst die Stimmen aus und schickst mir die Hörproben. Nach meinem OK baust du Teil 1 komplett als Cartoon mit Stimmen, schneidest ihn und schickst mir das Video.
 4. Frag mich nur, wenn du wirklich eine Entscheidung von mir brauchst. Sonst: einfach machen.
 ```
