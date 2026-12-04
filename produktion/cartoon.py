@@ -313,7 +313,7 @@ def shisha_table(d, cx, cy, s=1.0):
 
 # ---------------------------------------------------------------- Figur
 def draw_char(img, name, cx, cy, r, t, talk=0.0, mood="neutral", gaze=(0, 0), blink=False, phone=False, point=False,
-              phone_ear=False, tear=False, card=False, rap=False, hand=0):
+              phone_ear=False, tear=False, card=False, rap=False, hand=0, gift=False):
     """cx, cy = Kopfmitte, r = Kopfradius."""
     c = CHARS[name]
     d = ImageDraw.Draw(img)
@@ -512,6 +512,13 @@ def draw_char(img, name, cx, cy, r, t, talk=0.0, mood="neutral", gaze=(0, 0), bl
         d.line([(cx + sh * 0.8, cy + r * 2.6), (hx, hy)], fill=c["top"], width=int(r * 0.42))
         d.rounded_rectangle([hx - r * 0.1, hy - r * 0.55, hx + r * 0.6, hy - r * 0.1], 6, fill=(20, 20, 24), outline=(200, 170, 90), width=max(3, lw // 2))
         d.line([(hx, hy - r * 0.38), (hx + r * 0.45, hy - r * 0.38)], fill=(200, 170, 90), width=max(3, lw // 2))
+        d.ellipse([hx - r * 0.2, hy - r * 0.2, hx + r * 0.2, hy + r * 0.2], fill=c["skin"], outline=OUTLINE, width=lw)
+    if gift:  # hält eine Goldkette hin
+        hx, hy = cx + r * 1.2, cy + r * 1.35
+        d.line([(cx + sh * 0.8, cy + r * 2.5), (hx, hy)], fill=c["top"], width=int(r * 0.42))
+        d.arc([hx - r * 0.3, hy - r * 0.05, hx + r * 0.3, hy + r * 0.9], 0, 180, fill=(235, 190, 70), width=max(4, int(lw * 1.6)))
+        d.line([(hx - r * 0.3, hy + r * 0.4), (hx - r * 0.05, hy)], fill=(235, 190, 70), width=max(4, int(lw * 1.6)))
+        d.line([(hx + r * 0.3, hy + r * 0.4), (hx + r * 0.05, hy)], fill=(235, 190, 70), width=max(4, int(lw * 1.6)))
         d.ellipse([hx - r * 0.2, hy - r * 0.2, hx + r * 0.2, hy + r * 0.2], fill=c["skin"], outline=OUTLINE, width=lw)
     if rap:  # Hand geht im Takt (90 BPM)
         k = abs(math.sin(t * math.pi * 1.5))

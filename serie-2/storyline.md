@@ -110,3 +110,37 @@ Die Wahrheit: Tarek hat das Geld verzockt. Hakan hat die Schulden auf sich genom
 - *Mo geschockt (Windböe) → Tarek senkt den Blick.*
 
 **Endkarte:** „Teil 3 folgt…“ · „Folge, damit du's nicht verpasst“ · pulsierender „+ FOLGEN“-Button · **MO** [whispers]: „Folg uns, wenn du wissen willst, wie's ausgeht.“
+
+---
+
+## Drehbuch Teil 3 – „Letzte Strophe“ (Finale, 64 Sek. inkl. Call to Action)
+Mo ab hier mit Stimme „Lucius“. Keine Spannungsgeräusche, Spannung = Kamera wackelt. Beatbox nur unter dem Rap.
+**Hook-Text oben:** „Mein Cousin wusste es die ganze Zeit.“
+
+### Szene 1 – Hof, Nacht
+- **MO** [cold]: „Wessen Schulden, Tarek?“
+- **TAREK** [ashamed, voice breaking]: „Meine. Ich hab's verzockt. Alles.“
+- **TAREK** [desperate]: „Hakan hat's auf sich genommen. Für mich.“
+- **MO** [hurt, quiet]: „Und bezahlen sollte ich.“
+
+### Szene 2 – Hakans Hinterzimmer
+- **HAKAN** [tired, deep]: „Ich wollte ihn schützen. Dich hätte ich danach rausgeholt.“
+- **MO** [cold, angry]: „Loyalität, Hakan? Ihr habt mich verkauft. Alle beide.“
+
+### Szene 3 – „2 UHR NACHTS“ · Studio
+- **JONAS** [serious]: „Was machst du?“
+- **MO** [determined]: „Ich unterschreib nicht. Ich erzähl's.“
+- **MO ♪** [rapping, intense]: „Sie nannten es Ehre, doch es war nur 'ne Rechnung – Bruder gegen Bruder, und ich war die Zahlung.“
+- **MO ♪** [rapping, powerful]: „Kein Vertrag, kein Label, kein Preis für mein' Namen – ich hab' alles verloren, doch mich selbst nicht verraten.“
+
+### Szene 4 – „DREI TAGE SPÄTER“ · Hof
+- **JONAS** [amazed]: „Eine Million Views. In drei Tagen.“
+- **HAKAN** [quiet, respectful] (hält Mo seine Goldkette hin): „Die gehört jetzt dir.“
+- **MO** [cold, firm]: „Ich will keine Kette. Ich will meine Jungs zurück.“
+
+### Szene 5 – Cliffhanger
+- **VITO (Telefon)** [smooth, quiet]: „Jonas. Neues Angebot. Nur für dich.“
+- *Mo lächelt im Hintergrund, ahnungslos.*
+- **JONAS** [whispers]: „…Ich hör zu.“
+
+**Endkarte:** „Staffel 2 folgt…“ · „Folge, damit du Staffel 2 nicht verpasst“ · „+ FOLGEN“ · **MO** [low, serious]: „Folg uns. Das war erst der Anfang.“

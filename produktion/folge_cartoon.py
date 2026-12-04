@@ -567,12 +567,75 @@ def teil02_16bars():
     )
 
 
+def teil03_16bars():
+    """„16 BARS“ Teil 3 – Letzte Strophe (Finale). Max. 1:10, Call to Action.
+    Ab hier: Mo mit Stimme „Lucius“, keine Spannungsgeräusche – Spannung = Kamera wackelt."""
+    B, ST, BR = "block", "studio", "backroom"
+    voices = json.loads((ROOT / "serie-2" / "stimmen.json").read_text())
+    return dict(
+        tts="elevenlabs", voices=ROOT / "serie-2" / "stimmen.json", cache=ROOT / "serie-2" / "audio" / "teil-03",
+        voice_override={"Mo": voices["Mo_ab_teil3"]},
+        out="16bars-teil-03_cartoon.mp4",
+        beatbox=ROOT / "serie-2" / "audio" / "beatbox_90bpm.mp3",
+        sfx=False, tension_wobble=True,
+        pre=0.15, post=0.25, tempo={"Vito": 1.12},
+        hook="Mein Cousin wusste es die ganze Zeit.",
+        hook_shots=2,
+        ende="Staffel 2 folgt…",
+        cta=dict(text="Folge, damit du Staffel 2 nicht verpasst", line=("Mo", "Folg uns. Das war erst der Anfang.", "low, serious")),
+        shots=[
+            # SZENE 1 – Hof, Nacht: Tarek gesteht
+            dict(bg=B, tag="cold", line=("Mo", "Wessen Schulden, Tarek?", None), pre=0.4,
+                 actors=[A("Mo", 330, 880, 155, mood="cold", gaze=(1, 0)), A("Tarek", 750, 950, 150, mood="sad", gaze=(-1, 1))]),
+            dict(bg=B, tag="ashamed, voice breaking", line=("Tarek", "Meine. Ich hab's verzockt. Alles.", "quiet"), pre=0.7, drone=1.5,
+                 actors=[CLOSE("Tarek", mood="sad", tear=True, gaze=(0, 1))]),
+            dict(bg=B, tag="desperate", line=("Tarek", "Hakan hat's auf sich genommen. Für mich.", None),
+                 actors=[CLOSE("Tarek", mood="nervous", gaze=(-1, 0))]),
+            dict(bg=B, tag="hurt, quiet", line=("Mo", "Und bezahlen sollte ich.", "quiet"), pre=0.5, post=0.6, drone=1.6, push=0.14,
+                 actors=[CLOSE("Mo", mood="sad", gaze=(-1, 0))]),
+            # SZENE 2 – Hinterzimmer: Hakan
+            dict(bg=BR, tea=True, tag="tired, deep", line=("Hakan", "Ich wollte ihn schützen. Dich hätte ich danach rausgeholt.", "quiet"),
+                 pre=0.5, actors=[A("Hakan", 300, 900, 160, mood="sad", gaze=(1, 0.5)), A("Mo", 760, 920, 155, mood="cold", gaze=(-1, 0))]),
+            dict(bg=BR, tag="cold, angry", line=("Mo", "Loyalität, Hakan? Ihr habt mich verkauft. Alle beide.", None), drone=1.5,
+                 actors=[CLOSE("Mo", mood="angry", gaze=(-1, 0))]),
+            dict(bg=BR, dur=1.2, push=0.1, actors=[CLOSE("Hakan", mood="sad", gaze=(1, 1))]),
+            # SZENE 3 – Studio, 2 Uhr nachts: Mo rappt die Wahrheit
+            dict(bg=ST, dur=1.3, time=("2 UHR\nNACHTS", "Studio")),
+            dict(bg=ST, desk=True, tag="serious", line=("Jonas", "Was machst du?", "quiet"),
+                 actors=[A("Jonas", 300, 880, 150, mood="nervous", gaze=(1, 0)), A("Mo", 740, 900, 155, mood="cold", gaze=(-1, 0))]),
+            dict(bg=ST, tag="determined", line=("Mo", "Ich unterschreib nicht. Ich erzähl's.", None),
+                 actors=[CLOSE("Mo", mood="cold", gaze=(0, 0))]),
+            dict(bg=ST, beat=1.0, pre=0.9, label="MO ♪", tag="rapping, intense",
+                 line=("Mo", "Sie nannten es Ehre, doch es war nur 'ne Rechnung – Bruder gegen Bruder, und ich war die Zahlung.", None),
+                 actors=[CLOSE("Mo", rap=True, mood="angry", gaze=(0, 0))]),
+            dict(bg=ST, beat=1.0, push=0.12, label="MO ♪", tag="rapping, powerful",
+                 line=("Mo", "Kein Vertrag, kein Label, kein Preis für mein' Namen – ich hab' alles verloren, doch mich selbst nicht verraten.", None),
+                 actors=[A("Jonas", 250, 960, 120, mood="smirk", gaze=(1, 0)), A("Mo", 620, 880, 165, rap=True, mood="cold")]),
+            # SZENE 4 – drei Tage später: der Song explodiert, Hakan kommt mit der Kette
+            dict(bg=B, dur=1.3, time=("DREI TAGE\nSPÄTER", "Hof, Block 16")),
+            dict(bg=B, tag="amazed", line=("Jonas", "Eine Million Views. In drei Tagen.", None),
+                 actors=[CLOSE("Jonas", mood="smirk", phone=True, gaze=(1, 0))]),
+            dict(bg=B, tag="quiet, respectful", line=("Hakan", "Die gehört jetzt dir.", "quiet"), pre=0.6,
+                 actors=[A("Hakan", 330, 870, 160, mood="sad", gift=True, gaze=(1, 0)), A("Mo", 790, 920, 155, mood="cold", gaze=(-1, 0))]),
+            dict(bg=B, tag="cold, firm", line=("Mo", "Ich will keine Kette. Ich will meine Jungs zurück.", None), pre=0.4, post=0.5,
+                 actors=[CLOSE("Mo", mood="cold", gaze=(-1, 0))]),
+            # SZENE 5 – Cliffhanger: Vito ruft Jonas an
+            dict(bg=B, label="VITO (Telefon)", tag="smooth, quiet", line=("Vito", "Jonas. Neues Angebot. Nur für dich.", "phone"), pre=0.5,
+                 drone=1.5, actors=[CLOSE("Jonas", mood="shock", phone_ear=True, gaze=(1, 0))]),
+            dict(bg=B, dur=1.0, push=0.1, actors=[A("Mo", 540, 950, 150, mood="smirk", gaze=(0, 0))]),
+            dict(bg=B, tag="whispers", line=("Jonas", "…Ich hör zu.", "whisper"), pre=0.6, post=0.8, push=0.16, drone=1.7,
+                 actors=[CLOSE("Jonas", mood="cold", phone_ear=True, gaze=(-1, 0))]),
+        ],
+    )
+
+
 def lerp(a, b, k):
     return a + (b - a) * k
 
 
 def build(teil):
-    ep = {"teil-01": teil01, "16bars-teil-01": teil01_16bars, "16bars-teil-02": teil02_16bars}[teil]()
+    ep = {"teil-01": teil01, "16bars-teil-01": teil01_16bars, "16bars-teil-02": teil02_16bars,
+          "16bars-teil-03": teil03_16bars}[teil]()
     voices = json.loads(Path(ep["voices"]).read_text()) if ep.get("tts") == "elevenlabs" else None
     if voices and ep.get("voice_override"):  # z. B. Mo ab Teil 3 mit neuer Stimme
         voices.update(ep["voice_override"])
@@ -712,7 +775,7 @@ def build(teil):
                     C.draw_char(frame, a["name"], X, Y, r * zoom, t, talk=talk, mood=a.get("mood", "neutral"),
                                 gaze=a.get("gaze", (0, 0)), blink=C.blinking(t, a["name"]), phone=a.get("phone", False),
                                 point=a.get("point", False), phone_ear=a.get("phone_ear", False), tear=a.get("tear", False),
-                                card=a.get("card", False), rap=a.get("rap", False), hand=a.get("hand", 0))
+                                card=a.get("card", False), rap=a.get("rap", False), hand=a.get("hand", 0), gift=a.get("gift", False))
                     if s.get("smoke"):
                         smoke(frame, t, X, Y - r * zoom * 0.2, r * zoom)
                 if s.get("desk"):  # Mischpult vor den Figuren
