@@ -234,6 +234,27 @@ def card_closeup(frame, lt, bg):
     d.ellipse([x0 + 560, y0 + 380, x0 + 760, y0 + 560], fill=(214, 168, 130), outline=C.OUTLINE, width=8)
 
 
+def time_card(frame, lt, dur, bg, title, sub=None):
+    """Zeitsprung-Einblendung: dunkler, unscharfer Hintergrund der nächsten Szene + großer Text, ein- und ausgeblendet."""
+    from PIL import ImageFilter
+    frame.paste(Image.blend(bg.filter(ImageFilter.GaussianBlur(22)), Image.new("RGB", (W, H)), 0.62))
+    a = min(1.0, lt / 0.3, max(0.0, (dur - lt) / 0.3))
+    d = ImageDraw.Draw(frame)
+    f1 = ImageFont.truetype(C.FONT_B, 92)
+    col = tuple(int(255 * a) for _ in range(3))
+    y = 840
+    for line in title.split("\n"):
+        w = d.textlength(line, font=f1)
+        d.text(((W - w) / 2, y), line, font=f1, fill=col, stroke_width=6, stroke_fill=(0, 0, 0))
+        y += 112
+    lw = int(360 * min(1.0, lt / 0.6))
+    d.line([(W / 2 - lw, y + 14), (W / 2 + lw, y + 14)], fill=(int(255 * a), int(60 * a), int(80 * a)), width=6)
+    if sub:
+        f2 = ImageFont.truetype(C.FONT_B, 50)
+        w = d.textlength(sub, font=f2)
+        d.text(((W - w) / 2, y + 50), sub, font=f2, fill=tuple(int(190 * a) for _ in range(3)), stroke_width=4, stroke_fill=(0, 0, 0))
+
+
 def light_sweep(frame, k):
     """Autoscheinwerfer streichen über die Szene."""
     layer = Image.new("RGBA", frame.size, (0, 0, 0, 0))
@@ -368,6 +389,7 @@ def teil01_16bars():
             dict(bg=B, beat=0.4, tag="grinning", line=("Jonas", "Schon drin. Zwölftausend Views. In einer Stunde.", None),
                  actors=[CLOSE("Jonas", mood="smirk", phone=True, gaze=(-1, 0))]),
             # SZENE 2 – Vito taucht auf
+            dict(bg=B, dur=1.7, time=("AM NÄCHSTEN\nABEND", 'Hof, Block 16'), sfx=[(0.0, "whoosh")]),
             dict(bg=B, dur=1.8, sweep=True, sfx=[(0.0, "car")], push=0.03, drone=1.3,
                  actors=[A("Tarek", 230, 1020, 130, mood="cold", gaze=(-1, 0)), A("Mo", 540, 950, 150, mood="shock", gaze=(-1, 0)),
                          A("Jonas", 860, 1030, 125, mood="nervous", gaze=(-1, 0))]),
@@ -385,6 +407,7 @@ def teil01_16bars():
             dict(bg=B, tag="whispers, shocked", line=("Jonas", "…Fünfzig?", "whisper"), post=0.6, push=0.1,
                  actors=[CLOSE("Jonas", mood="shock", gaze=(-1, 0))]),
             # SZENE 3 – Hakans Hinterzimmer
+            dict(bg=BR, dur=1.7, time=("EINE STUNDE\nSPÄTER", 'Hakans Hinterzimmer'), sfx=[(0.0, "whoosh")]),
             dict(bg=BR, tea=True, tag="angry", line=("Tarek", "Hakan, sag ihm, dass der Typ ein Fake ist.", None), pre=0.5,
                  actors=[A("Tarek", 280, 880, 150, mood="angry", point=True, gaze=(1, 0.3)),
                          A("Hakan", 760, 960, 160, mood="cold", gaze=(-1, 0))]),
@@ -397,6 +420,7 @@ def teil01_16bars():
             dict(bg=BR, dur=1.3, push=0.1, actors=[CLOSE("Mo", mood="sad", gaze=(1, 0))]),
             dict(bg=BR, dur=1.4, push=0.1, drone=1.3, actors=[CLOSE("Hakan", mood="sad", gaze=(1, 1))]),
             # SZENE 4 – Studio Elf
+            dict(bg=ST, dur=1.7, time=("AM NÄCHSTEN\nTAG", 'Studio Elf'), sfx=[(0.0, "whoosh")]),
             dict(bg=ST, desk=True, tag="smooth", line=("Vito", "Fünfzigtausend. Studio, Video, alles.", None), pre=0.5,
                  actors=[A("Vito", 280, 860, 150, mood="smirk", gaze=(1, 0)), A("Mo", 690, 930, 145, gaze=(-1, 0)),
                          A("Jonas", 940, 980, 115, gaze=(-1, 0))]),
@@ -409,6 +433,7 @@ def teil01_16bars():
             dict(bg=ST, tag="cold, threatening", line=("Vito", "Freitag. Unterschreib … oder jemand anders bezahlt dafür.", "quiet"),
                  pre=0.8, post=0.8, push=0.14, drone=1.5, actors=[CLOSE("Vito", mood="cold", gaze=(1, 0))]),
             # SZENE 5 – Treppenhaus
+            dict(bg=SW, dur=1.7, time=("AM SELBEN\nABEND", 'Treppenhaus'), sfx=[(0.0, "whoosh")]),
             dict(bg=SW, flicker=True, tag="whispers", line=("Tarek", "Hör zu. Hakan hat Schulden. Bei Leuten, die man nicht warten lässt.", "whisper"),
                  pre=0.5, drone=1.3,
                  actors=[A("Tarek", 360, 870, 155, mood="nervous", gaze=(1, 0)), A("Mo", 730, 950, 145, gaze=(-1, 0))]),
@@ -417,6 +442,7 @@ def teil01_16bars():
             dict(bg=SW, flicker=True, tag="serious, low", line=("Tarek", "Frag dich mal, warum er so schnell ja gesagt hat.", "quiet"),
                  post=0.7, push=0.14, drone=1.4, actors=[CLOSE("Tarek", mood="cold", gaze=(1, 0))]),
             # SZENE 6 – Parkdeck: Handschlag
+            dict(bg=P, dur=1.7, time=("ZWEI TAGE\nSPÄTER", 'Donnerstag, 23:40 Uhr'), sfx=[(0.0, "whoosh")]),
             dict(bg=P, dur=2.2, car=(700, 1060, 0.5), drone=1.4, sfx=[(0.0, "heart")],
                  actors=[A("Vito", 590, 905, 60, mood="smirk", gaze=(1, 0)), A("Hakan", 810, 905, 62, gaze=(-1, 0)),
                          A("Mo", -120, 1060, 200, x_to=230, mood="shock", gaze=(1, -0.3))]),
@@ -505,6 +531,9 @@ def build(teil):
             if s.get("phone_closeup"):
                 frame = Image.new("RGB", (W, H))
                 phone_closeup(frame, lt, s["phone_closeup"])
+            elif s.get("time"):
+                frame = Image.new("RGB", (W, H))
+                time_card(frame, lt, s["dur"], bg, *s["time"])
             elif s.get("card_closeup"):
                 frame = Image.new("RGB", (W, H))
                 card_closeup(frame, lt, bg)
