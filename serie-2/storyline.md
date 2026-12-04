@@ -1,5 +1,11 @@
 # 16 BARS – Storyline (Entwurf zum Abnicken)
 
+## Regeln für jede neue Folge
+- **Länge: maximal 1:10 Minuten**, inklusive Endkarte.
+- **Call to Action am Ende:** z. B. „Folge für Teil 2 ✅“, als Text auf der Endkarte und am besten auch gesprochen.
+- Keine Instrumente: Beat nur als Beatbox, Atmo aus Stadt und Wind, Geräusche statt Drone oder Bass.
+- Zeitsprünge zwischen Szenen einblenden („AM NÄCHSTEN TAG“ …).
+
 ## Figuren
 | Figur | Wer | Cartoon-Look | Stimme |
 |---|---|---|---|
