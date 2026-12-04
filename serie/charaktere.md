@@ -1,22 +1,28 @@
 # „2:14 UHR“ – Charaktere, Stimmen & Character-Lock
 
-## 👑 SELIN (19) – Hauptfigur
-- **Look:** Lange dunkle Wellen, Gold-Creolen, Lipliner, Oversize-Lederjacke (schwarz), cremefarbener Hoodie, olivfarbene Cargo-Pants
-- **Vibe:** Stolz, schlagfertig, lässt sich nichts gefallen. Wenn sie verletzt ist, wird sie still und gefährlich ruhig.
-- **Stimme:** Klare, mittelhohe Frauenstimme. Normal warm und neckisch, im Konflikt unterkühlt, langsam, betonte Pausen.
-- **ElevenLabs:** Stability ≈ 45 %, Similarity ≈ 75 %, Style ≈ 40 %
-- **Character-Lock (EN):** `Selin, young woman, 19, long dark wavy hair, gold hoop earrings, defined lip liner, oversized black leather jacket over a cream hoodie, olive cargo pants`
+> **Stand:** Die Serie hat nur männliche Figuren und läuft als **2D-Cartoon** (`produktion/folge_cartoon.py`).
+> Stimmen: Piper (freie deutsche Stimmen, offline). Später optional ElevenLabs.
 
-**Referenz-Porträts:** `serie/referenzen/` (Selin, Karim, Melis, Dragan). In jedem Bildgenerator als Gesichts-Referenz anhängen.
+## 👑 SAMI (20) – Hauptfigur
+- **Look (Cartoon):** Dunkle Locken, Dreitagebart, schwarze Lederjacke, cremefarbener Hoodie
+- **Vibe:** Stolz, schlagfertig, loyal. Wenn er verletzt ist, wird er still und gefährlich ruhig.
+- **Stimme:** Piper „thorsten“, normale Tonhöhe
 
-## 🖤 KARIM (21) – Selins Freund
+## 🎀 MERT (20) – Samis bester Freund
+- **Look (Cartoon):** Seitenscheitel, glatt rasiert, beiger Trenchcoat, weißes Shirt
+- **Vibe:** Wirkt freundlich und harmlos, weiß aber etwas. Wenn er nervös wird, redet er zu schnell.
+- **Stimme:** Piper „pavoque“, etwas höher und schneller
+
+**Referenzbilder:** `serie/referenzen/ref_*.jpg` (aus den Szenenbildern). Die alten Porträts liegen in `serie/referenzen/alt/`.
+
+## 🖤 KARIM (21) – Samis „Bruder“ (bester Kumpel seit Kindheit)
 - **Look:** Fade-Cut, kurzer gepflegter Bart, schwarzer Hoodie und schwarze Jogginghose ohne Logo, dünne Silberkette, schwarze Bauchtasche quer – mit einem kleinen goldenen Nazar-Anhänger (Geschenk von Selin)
 - **Vibe:** Talahon-Aura, außen hart und selbstsicher. Innen loyal, aber er trägt ein Geheimnis mit sich.
 - **Stimme:** Tiefe, leicht raue Männerstimme, sonst schnell und selbstbewusst. Unter Druck leise und abgehackt.
 - **ElevenLabs:** Stability ≈ 35 %, Similarity ≈ 75 %, Style ≈ 45 %
 - **Character-Lock (EN):** `Karim, young man, 21, skin fade haircut, short trimmed dark beard, plain black hoodie and black jogging pants without logos, thin silver chain, black crossbody belt bag with a small gold evil-eye charm`
 
-## 🎀 MELIS (19) – Selins beste Freundin
+## (alt) MELIS – ersetzt durch Mert
 - **Look:** Glatte braune Haare, Clean-Girl-Makeup, beiger Trenchcoat, Mini-Bag, French-Tip-Nägel
 - **Vibe:** Wirkt süß und harmlos, spielt aber ein doppeltes Spiel. Wenn sie nervös wird, redet sie zu schnell.
 - **Stimme:** Hellere, etwas nasale Frauenstimme, schnelles Tempo, wird schrill unter Druck.

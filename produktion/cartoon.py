@@ -41,38 +41,60 @@ def shade(c, f):
 
 # ---------------------------------------------------------------- Hintergrund
 def background(kind, seed=1):
+    """dusk = goldene Stunde, night = Neon-Nacht, rooftop = Parkhausdach, empty = leere Terrasse, dark = Handy-Dunkel."""
     rnd = random.Random(seed)
     img = Image.new("RGB", (W, H))
     d = ImageDraw.Draw(img)
-    top, bot = {"night": ((30, 26, 70), (120, 50, 90)), "dusk": ((60, 70, 130), (230, 120, 90))}[kind]
+    top, bot = {"night": ((30, 26, 70), (120, 50, 90)), "dusk": ((250, 170, 90), (255, 215, 140)),
+                "rooftop": ((22, 34, 70), (70, 90, 140)), "empty": ((8, 6, 12), (40, 10, 18)),
+                "dark": ((4, 4, 8), (14, 14, 26))}[kind]
     for y in range(H):
         t = y / H
         d.line([(0, y), (W, y)], fill=tuple(int(top[i] * (1 - t) + bot[i] * t) for i in range(3)))
-    # Skyline
+    if kind == "dark":
+        for _ in range(26):  # Bokeh
+            x, y, r = rnd.randint(0, W), rnd.randint(0, 1300), rnd.randint(20, 60)
+            d.ellipse([x - r, y - r, x + r, y + r], fill=(70, 60, 40))
+        return img.filter(ImageFilter.GaussianBlur(14))
+    sky_y = 1250 if kind != "rooftop" else 1150
+    bcol = {"dusk": (150, 90, 80), "night": (28, 24, 48), "rooftop": (18, 22, 44), "empty": (14, 10, 16)}[kind]
+    lit = {"dusk": 0.15, "night": 0.45, "rooftop": 0.55, "empty": 0.12}[kind]
     x = -40
     while x < W:
-        bw, bh = rnd.randint(90, 190), rnd.randint(500, 1150)
-        d.rectangle([x, 1250 - bh, x + bw, 1400], fill=(28, 24, 48))
-        for wy in range(1250 - bh + 30, 1350, 46):
+        bw, bh = rnd.randint(90, 190), rnd.randint(500, 1150) + (250 if kind == "rooftop" else 0)
+        d.rectangle([x, sky_y - bh, x + bw, 1400], fill=bcol)
+        for wy in range(sky_y - bh + 30, sky_y + 100, 46):
             for wx in range(x + 14, x + bw - 20, 34):
-                if rnd.random() < 0.45:
+                if rnd.random() < lit:
                     d.rectangle([wx, wy, wx + 16, wy + 24], fill=(255, 214, 120))
         x += bw + rnd.randint(6, 30)
-    # Neon-Schild
-    d.rounded_rectangle([90, 560, 520, 700], 26, outline=(255, 60, 140), width=10)
-    f = ImageFont.truetype(FONT_B, 92)
-    d.text((128, 576), "SHISHA", font=f, fill=(255, 120, 190))
-    # Lichterkette
-    for i in range(14):
-        lx = 40 + i * 76
-        ly = 330 + int(40 * math.sin(i / 13 * math.pi))
-        d.ellipse([lx - 12, ly - 12, lx + 12, ly + 12], fill=rnd.choice([(255, 220, 120), (255, 120, 150), (140, 220, 255)]))
+    if kind in ("night", "dusk", "empty"):
+        neon = (255, 60, 140) if kind != "empty" else (255, 40, 40)
+        d.rounded_rectangle([90, 560, 520, 700], 26, outline=neon, width=10)
+        d.text((128, 576), "SHISHA", font=ImageFont.truetype(FONT_B, 92), fill=shade(neon, 1.0))
+    if kind in ("night", "dusk"):
+        for i in range(14):
+            lx = 40 + i * 76
+            ly = 330 + int(40 * math.sin(i / 13 * math.pi))
+            d.ellipse([lx - 12, ly - 12, lx + 12, ly + 12], fill=rnd.choice([(255, 220, 120), (255, 120, 150), (140, 220, 255)]))
     img = img.filter(ImageFilter.GaussianBlur(5))
     d = ImageDraw.Draw(img)
-    # Boden/Terrasse
-    d.rectangle([0, 1400, W, H], fill=(60, 34, 40))
-    for y in range(1420, H, 70):
-        d.line([(0, y), (W, y)], fill=(48, 26, 32), width=4)
+    if kind == "rooftop":
+        d.rectangle([0, 1300, W, H], fill=(70, 72, 80))
+        for x0 in range(-200, W, 260):
+            d.line([(x0 + 300, 1300), (x0, H)], fill=(235, 235, 235), width=10)
+        d.rectangle([0, 1180, W, 1300], fill=(110, 115, 125))
+        d.line([(0, 1180), (W, 1180)], fill=(150, 155, 165), width=8)
+    else:
+        floor = {"dusk": (110, 70, 50), "night": (60, 34, 40), "empty": (24, 18, 20)}[kind]
+        d.rectangle([0, 1400, W, H], fill=floor)
+        for y in range(1420, H, 70):
+            d.line([(0, y), (W, y)], fill=shade(floor, 0.8), width=4)
+    if kind == "empty":  # schiefe leere Stühle
+        for cx0 in (180, 870):
+            d.line([(cx0 - 60, 1500), (cx0 - 80, 1700)], fill=(70, 60, 60), width=10)
+            d.line([(cx0 + 60, 1480), (cx0 + 90, 1690)], fill=(70, 60, 60), width=10)
+            d.rectangle([cx0 - 70, 1470, cx0 + 70, 1500], fill=(80, 68, 68))
     return img
 
 
@@ -87,7 +109,8 @@ def shisha_table(d, cx, cy, s=1.0):
 
 
 # ---------------------------------------------------------------- Figur
-def draw_char(img, name, cx, cy, r, t, talk=0.0, mood="neutral", gaze=(0, 0), blink=False, phone=False, point=False):
+def draw_char(img, name, cx, cy, r, t, talk=0.0, mood="neutral", gaze=(0, 0), blink=False, phone=False, point=False,
+              phone_ear=False, tear=False):
     """cx, cy = Kopfmitte, r = Kopfradius."""
     c = CHARS[name]
     d = ImageDraw.Draw(img)
@@ -160,7 +183,8 @@ def draw_char(img, name, cx, cy, r, t, talk=0.0, mood="neutral", gaze=(0, 0), bl
         d.chord([cx - r * 0.82, cy - r * 1.02, cx + r * 0.82, cy - r * 0.05], 180, 360, fill=shade(c["skin"], 0.55))
     # Augenbrauen
     ey = cy - r * 0.08
-    tilt = {"neutral": 0, "angry": 0.16, "shock": -0.14, "sad": -0.1, "smirk": 0.06, "cold": 0.1}[mood]
+    tilt = {"neutral": 0, "angry": 0.16, "shock": -0.14, "sad": -0.12, "smirk": 0.06, "cold": 0.1,
+            "laugh": -0.05, "nervous": -0.08}[mood]
     for sx in (-1, 1):
         x1, x2 = cx + sx * r * 0.55, cx + sx * r * 0.15
         y1 = ey - r * 0.3 - tilt * r * 0.2
@@ -173,7 +197,9 @@ def draw_char(img, name, cx, cy, r, t, talk=0.0, mood="neutral", gaze=(0, 0), bl
     eye_h = {"shock": 0.2, "cold": 0.1, "angry": 0.12}.get(mood, 0.15)
     for sx in (-1, 1):
         ex = cx + sx * r * 0.33
-        if blink:
+        if mood == "laugh":
+            d.arc([ex - r * 0.16, ey - r * 0.08, ex + r * 0.16, ey + r * 0.14], 200, 340, fill=OUTLINE, width=lw)
+        elif blink:
             d.line([(ex - r * 0.16, ey), (ex + r * 0.16, ey)], fill=OUTLINE, width=lw)
         else:
             d.ellipse([ex - r * 0.17, ey - r * eye_h, ex + r * 0.17, ey + r * eye_h], fill=(250, 250, 250), outline=OUTLINE, width=max(2, lw // 2))
@@ -193,8 +219,12 @@ def draw_char(img, name, cx, cy, r, t, talk=0.0, mood="neutral", gaze=(0, 0), bl
         mw, mh = r * (0.2 + 0.08 * talk), r * 0.26 * talk
         d.ellipse([cx - mw, my - mh * 0.4, cx + mw, my + mh], fill=(90, 20, 30), outline=OUTLINE, width=max(2, lw // 2))
         d.rectangle([cx - mw * 0.7, my - mh * 0.3, cx + mw * 0.7, my - mh * 0.05], fill=(245, 245, 245))
+    elif mood == "laugh":
+        o = 0.6 + 0.4 * abs(math.sin(t * 11))
+        d.chord([cx - r * 0.3, my - r * 0.18, cx + r * 0.3, my + r * 0.3 * o], 0, 180, fill=(90, 20, 30), outline=OUTLINE, width=max(2, lw // 2))
+        d.rectangle([cx - r * 0.24, my + r * 0.02, cx + r * 0.24, my + r * 0.08], fill=(245, 245, 245))
     else:
-        if mood == "smirk":
+        if mood in ("smirk", "nervous"):
             d.arc([cx - r * 0.25, my - r * 0.2, cx + r * 0.25, my + r * 0.1], 20, 120, fill=OUTLINE, width=lw)
         elif mood in ("angry", "sad", "cold"):
             d.arc([cx - r * 0.2, my, cx + r * 0.2, my + r * 0.2], 200, 340, fill=OUTLINE, width=lw)
@@ -202,6 +232,18 @@ def draw_char(img, name, cx, cy, r, t, talk=0.0, mood="neutral", gaze=(0, 0), bl
             d.ellipse([cx - r * 0.08, my - r * 0.02, cx + r * 0.08, my + r * 0.14], fill=(90, 20, 30), outline=OUTLINE, width=max(2, lw // 2))
         else:
             d.line([(cx - r * 0.18, my + r * 0.04), (cx + r * 0.18, my + r * 0.04)], fill=OUTLINE, width=lw)
+    if tear:
+        k = (t * 0.35) % 1
+        tx, ty = cx - r * 0.38, ey + r * 0.15 + k * r * 0.5
+        d.ellipse([tx - r * 0.05, ty - r * 0.05, tx + r * 0.05, ty + r * 0.09], fill=(150, 210, 255), outline=(60, 110, 160))
+    if phone_ear:
+        hx, hy = cx + r * 0.92, cy + r * 0.12
+        ex_, ey_ = cx + r * 1.45, cy + r * 1.15
+        d.line([(cx + sh * 0.8, cy + r * 2.2), (ex_, ey_)], fill=c["top"], width=int(r * 0.36))
+        d.line([(ex_, ey_), (hx + r * 0.12, hy + r * 0.3)], fill=c["top"], width=int(r * 0.32))
+        d.rounded_rectangle([hx - r * 0.06, hy - r * 0.5, hx + r * 0.2, hy + r * 0.28], 10, fill=(30, 30, 36), outline=(200, 205, 215), width=max(3, lw // 2))
+        d.line([(hx - r * 0.04, hy - r * 0.4), (hx - r * 0.04, hy + r * 0.15)], fill=(150, 200, 240), width=max(3, lw // 2))
+        d.ellipse([hx + r * 0.02, hy, hx + r * 0.38, hy + r * 0.36], fill=c["skin"], outline=OUTLINE, width=lw)
     # Arm mit Handy / Zeigefinger
     if phone:
         hx, hy = cx + r * 1.15, cy + r * 1.6
