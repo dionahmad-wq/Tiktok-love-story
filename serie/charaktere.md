@@ -16,7 +16,7 @@
 **Referenzbilder:** `serie/referenzen/ref_*.jpg` (aus den Szenenbildern). Die alten Porträts liegen in `serie/referenzen/alt/`.
 
 ## 🖤 KARIM (21) – Samis „Bruder“ (bester Kumpel seit Kindheit)
-- **Look:** Fade-Cut, kurzer gepflegter Bart, schwarzer Hoodie und schwarze Jogginghose ohne Logo, dünne Silberkette, schwarze Bauchtasche quer – mit einem kleinen goldenen Nazar-Anhänger (Geschenk von Selin)
+- **Look:** Fade-Cut, kurzer gepflegter Bart, schwarzer Hoodie und schwarze Jogginghose ohne Logo, dünne Silberkette, schwarze Bauchtasche quer – mit einem kleinen goldenen Nazar-Anhänger (Geschenk von Sami)
 - **Vibe:** Talahon-Aura, außen hart und selbstsicher. Innen loyal, aber er trägt ein Geheimnis mit sich.
 - **Stimme:** Tiefe, leicht raue Männerstimme, sonst schnell und selbstbewusst. Unter Druck leise und abgehackt.
 - **ElevenLabs:** Stability ≈ 35 %, Similarity ≈ 75 %, Style ≈ 45 %
@@ -29,10 +29,10 @@
 - **ElevenLabs:** Stability ≈ 65 %, Similarity ≈ 80 %, Style ≈ 15 %
 - **Character-Lock (EN):** `Dragan, young man, 22, buzzcut, black puffer vest over a grey hoodie, plain silver ring, calm heavy-lidded eyes`
 
-## 🧔 CENGIZ (52) – Selins Vater (ab Teil 2)
+## 🧔 CENGIZ (52) – Samis Vater (ab Teil 2)
 - **Look:** Grau melierte kurze Haare, Schnurrbart mit Dreitagebart, müde Augen mit Ringen, dunkle Wolljacke über Hemd, alte Armbanduhr
 - **Vibe:** Stolzer, warmer Vater, der etwas Schweres allein trägt. Lieber schweigt er, als seine Tochter in Gefahr zu bringen.
-- **Stimme:** Tiefe, warme, müde Männerstimme mit Gewicht. Langsam, leise, bricht bei Selin weich ein.
+- **Stimme:** Tiefe, warme, müde Männerstimme mit Gewicht. Langsam, leise, bricht bei Sami weich ein.
 - **ElevenLabs:** Stability ≈ 60 %, Similarity ≈ 75 %, Style ≈ 25 %
 - **Character-Lock (EN):** `Cengiz, man, 52, short salt-and-pepper hair, grey mustache with stubble, tired eyes with dark circles, dark wool jacket over a button-up shirt, old steel wristwatch`
 
