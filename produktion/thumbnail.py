@@ -14,8 +14,12 @@ ROOT = Path(__file__).resolve().parent.parent
 W, H = C.W, C.H
 
 
-def text_c(d, y, text, size, fill, stroke=10, stroke_fill=(0, 0, 0)):
+def text_c(d, y, text, size, fill, stroke=10, stroke_fill=(0, 0, 0), max_w=1000):
     f = ImageFont.truetype(C.FONT_B, size)
+    while d.textlength(text, font=f) > max_w and size > 40:  # Schrift an die Breite anpassen
+        size -= 6
+        y += 3
+        f = ImageFont.truetype(C.FONT_B, size)
     w = d.textlength(text, font=f)
     d.text(((W - w) / 2, y), text, font=f, fill=fill, stroke_width=stroke, stroke_fill=stroke_fill)
 
@@ -38,8 +42,31 @@ def s2_folge01():
     return img
 
 
+def s2_thumb(folge, big, small, title, sub, tint=(40, 0, 8), bg="block"):
+    """Einheitliches Staffel-2-Thumbnail: große Figur links, geschockte Figur rechts, roter Titelbalken."""
+    img = C.background(bg).filter(ImageFilter.GaussianBlur(6))
+    img = Image.blend(img, Image.new("RGB", (W, H), tint), 0.45)
+    name, kw = big
+    C.draw_char(img, name, 380, 720, 250, 0.3, **kw)
+    name, kw = small
+    C.draw_char(img, name, 800, 1060, 190, 0.3, **kw)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 1300, W, 1490], fill=(200, 20, 40))
+    text_c(d, 1288, title, 190, (255, 255, 255), stroke=12)
+    text_c(d, 1510, sub, 62, (255, 220, 80), stroke=8)
+    d.rounded_rectangle([330, 250, 750, 360], 55, fill=(14, 12, 20), outline=(255, 60, 110), width=6)
+    text_c(d, 262, f"FOLGE {folge}", 72, (255, 255, 255), stroke=0)
+    text_c(d, 390, "16 BARS · 7 TAGE", 56, (255, 214, 70), stroke=8)
+    return img
+
+
+def s2_folge02():
+    return s2_thumb(2, ("Jonas", dict(mood="sad", card=True, gaze=(1, 1))),
+                    ("Mo", dict(mood="shock", tear=True, gaze=(-1, -0.4))), "NOCH 6 TAGE", "Mein bester Freund?!")
+
+
 def main(key):
-    img = {"s2-folge-01": s2_folge01}[key]()
+    img = {"s2-folge-01": s2_folge01, "s2-folge-02": s2_folge02}[key]()
     out = ROOT / "branding" / f"thumbnail_{key}.png"
     img.save(out)
     # Vorschau: Ausschnitt wie im Profil-Raster (3:4, mittig)

@@ -34,6 +34,7 @@ Storyline, Figuren und Drehbuch: [`serie-2/storyline.md`](serie-2/storyline.md)
 | 2 | Freitag | `folgen/16bars-teil-02_cartoon.mp4` |
 | 3 | Letzte Strophe | `folgen/16bars-teil-03_cartoon.mp4` |
 | S2 · 1 | Noch 7 Tage | `folgen/16bars-s2-folge-01_cartoon.mp4` |
+| S2 · 2 | Noch 6 Tage | `folgen/16bars-s2-folge-02_cartoon.mp4` |
 
 - `python3 produktion/folge_cartoon.py 16bars-teil-01`: baut die Folge mit ElevenLabs-Stimmen (eleven_v3 + Emotions-Tags)
 - Stimmen pro Figur: `serie-2/stimmen.json`, Hörproben in `serie-2/hoerproben/`

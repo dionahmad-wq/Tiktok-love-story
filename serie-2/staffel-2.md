@@ -33,6 +33,9 @@ Tareks Schulden sind noch offen, weil Mo nicht unterschrieben hat. **Rashid stel
 ## Gebaut
 | Folge | Titel | Video | Länge |
 |---|---|---|---|
-| 1 | Noch 7 Tage | `folgen/16bars-s2-folge-01_cartoon.mp4` | 62 Sek. |
+| 1 | Noch 7 Tage | `folgen/16bars-s2-folge-01_cartoon.mp4` | 61 Sek. |
+| 2 | Noch 6 Tage | `folgen/16bars-s2-folge-02_cartoon.mp4` | 63 Sek. |
 
 **Folge 1 – Ablauf (neu, „Noch 7 Tage“):** Cold Open: Rashid: „Sieben Tage. Fünfzigtausend. Oder dein Cousin ist weg.“ → NOCH 7 TAGE → Treppenhaus: „Tarek?!“, nur sein Handy liegt da → Hof: Ilyas: „Suchst du deinen Cousin? Er ist bei Hakan. Er lebt. Beeil dich.“ → **Mitte: Mo in die Kamera: „Warte mal, warte mal… folg uns. Jetzt.“ + FOLGEN** → Hinterzimmer: Tarek: „Die wussten alles.“ Hakan: „Einer von euch hat geredet.“ → Ilyas' Handy: Foto von Mo, von „Rashid“ → „Gib mir das Handy, Mo.“ – „Komm und hol's dir.“ → Endkarte „NOCH 6 TAGE…“ + Kommentar-Frage.
+
+**Folge 2 – Ablauf („Noch 6 Tage“):** Cold Open: Parkdeck, Jonas läuft zu Vitos Auto, Mo versteckt: „Nein… nicht du, Jonas.“ → NOCH 6 TAGE · 12 Stunden vorher → Hof: Mo stellt Ilyas („Woher hast du ein Foto von mir?!“ – „Weil er mir dasselbe geschickt hat. Eine Warnung.“ – „Ich bin nicht dein Feind, Mo.“), Tarek: „Der lügt doch!“ → **Mitte: Tarek in die Kamera: „Warte mal, warte mal… Du willst wissen, wer der Verräter ist? Dann folg uns. Jetzt.“** → Studio: Jonas gibt Mo 10.000 („Frag nicht, woher.“ – „Gestern hattest du nicht mal Geld für 'nen Döner.“ – „Willst du Tarek retten oder Fragen stellen?!“) → 23:10 Parkdeck: Vito: „Pünktlich. Steig ein. Hast du die Dateien?“ – Jonas: „Morgen. Versprochen.“ → Mo: „Nein… nicht du, Jonas.“ → Ilyas hinter Mo: „Jetzt glaubst du mir.“ → Endkarte „NOCH 5 TAGE…“, Frage: „Jonas oder Ilyas – wem traust du?“

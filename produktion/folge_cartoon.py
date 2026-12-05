@@ -709,13 +709,75 @@ def s2_folge01():
     )
 
 
+def s2_folge02():
+    """Staffel 2 „7 TAGE“, Folge 2 – Noch 6 Tage."""
+    B, ST, P = "block", "studio", "rooftop"
+    return staffel2_basis(
+        2,
+        hook="Mein bester Freund gibt mir 10.000. Und steigt dann zu meinem Feind ins Auto.",
+        hook_shots=2,
+        ende="NOCH 5 TAGE…",
+        cta=dict(text="Folge 3 kommt – folge, damit du sie nicht verpasst",
+                 line=("Mo", "Jonas oder Ilyas – wem traust du? Schreib's in die Kommentare.", "low, serious")),
+        shots=[
+            # COLD OPEN – Jonas steigt zu Vito ins Auto
+            dict(bg=P, dur=1.6, push=0.06, drone=1.6,
+                 actors=[A("Vito", 860, 1010, 85, mood="smirk", gaze=(-1, 0)), A("Jonas", 330, 1020, 85, x_to=600, mood="nervous", gaze=(1, 0)),
+                         A("_car", 680, 1290, 0.95), A("Mo", 120, 1180, 210, mood="shock", gaze=(1, -0.3))]),
+            dict(bg=P, tag="whispers, heartbroken", line=("Mo", "Nein… nicht du, Jonas.", "whisper"), pre=0.2, post=0.4, push=0.16, drone=1.8,
+                 actors=[CLOSE("Mo", mood="shock", tear=True, gaze=(1, 0))]),
+            dict(bg=B, dur=1.6, time=("NOCH 6 TAGE", "12 Stunden vorher")),
+            # SZENE 1 – Hof: Mo gegen Ilyas
+            dict(bg=B, shake=True, tag="angry, shouting", line=("Mo", "Woher hast du ein Foto von mir?! Von Rashid?!", "shout"), pre=0.3,
+                 actors=[A("Mo", 330, 880, 155, mood="angry", point=True, gaze=(1, 0)), A("Ilyas", 760, 890, 155, mood="cold", gaze=(-1, 0))]),
+            dict(bg=B, tag="calm, low", line=("Ilyas", "Weil er mir dasselbe geschickt hat. Eine Warnung.", "quiet"), pre=0.4, drone=1.4,
+                 actors=[CLOSE("Ilyas", mood="cold", gaze=(-1, 0))]),
+            dict(bg=B, shake=True, tag="aggressive", line=("Mo", "Wer bist du?!", "shout"), actors=[CLOSE("Mo", mood="angry", gaze=(1, 0))]),
+            dict(bg=B, tag="quiet, serious", line=("Ilyas", "Ich bin nicht dein Feind, Mo.", "quiet"), pre=0.6, post=0.4, push=0.12, drone=1.5,
+                 actors=[CLOSE("Ilyas", mood="sad", gaze=(-1, 0))]),
+            dict(bg=B, tag="suspicious, loud", line=("Tarek", "Lass ihn nicht gehen! Der lügt doch!", "shout"),
+                 actors=[A("Ilyas", 760, 890, 150, x_to=1350, mood="cold", duffel=True, gaze=(1, 0)),
+                         A("Tarek", -150, 900, 150, x_to=280, mood="angry", point=True, gaze=(1, 0))]),
+            dict(bg=B, dur=1.0, push=0.12, drone=1.5, actors=[CLOSE("Mo", mood="nervous", gaze=(1, 0))]),
+            # MITTEN IM VIDEO: Tarek spricht in die Kamera
+            dict(bg=B, mid_cta=True, tag="urgent, breaking the fourth wall",
+                 line=("Tarek", "Warte mal, warte mal… Du willst wissen, wer der Verräter ist? Dann folg uns. Jetzt.", None), pre=0.3, post=0.4,
+                 actors=[CLOSE("Tarek", mood="smirk", gaze=(0, 0))]),
+            # SZENE 2 – Studio: Jonas und das Geld
+            dict(bg=ST, dur=1.3, time=("NÄCHSTER\nMORGEN", "Studio")),
+            dict(bg=ST, desk=True, tag="nervous, quick", line=("Jonas", "Hier. Zehntausend. Für Rashid.", "quiet"), pre=0.3,
+                 actors=[A("Jonas", 320, 880, 150, mood="nervous", card=True, gaze=(1, 0)), A("Mo", 760, 900, 155, mood="shock", gaze=(-1, 0))]),
+            dict(bg=ST, tag="shocked", line=("Mo", "Woher hast du zehntausend, Jonas?", None), actors=[CLOSE("Mo", mood="shock", gaze=(-1, 0))]),
+            dict(bg=ST, tag="avoiding, nervous", line=("Jonas", "Frag nicht, woher. Nimm einfach.", "quiet"),
+                 actors=[CLOSE("Jonas", mood="nervous", card=True, gaze=(1, 1))]),
+            dict(bg=ST, tag="cold", line=("Mo", "Gestern hattest du nicht mal Geld für 'nen Döner.", None), actors=[CLOSE("Mo", mood="cold", gaze=(-1, 0))]),
+            dict(bg=ST, shake=True, tag="defensive, angry", line=("Jonas", "Willst du Tarek retten oder Fragen stellen?!", "shout"),
+                 actors=[CLOSE("Jonas", mood="angry", gaze=(1, 0))]),
+            dict(bg=ST, dur=1.1, push=0.14, drone=1.6, actors=[CLOSE("Mo", mood="sad", gaze=(-1, 1))]),
+            # SZENE 3 – Parkdeck: Mo folgt Jonas
+            dict(bg=P, dur=1.3, time=("23:10 UHR", "Parkdeck")),
+            dict(bg=P, tag="smooth", line=("Vito", "Pünktlich. Steig ein.", None), pre=0.4, drone=1.5,
+                 actors=[A("Vito", 860, 1010, 85, mood="smirk", gaze=(-1, 0)), A("Jonas", 330, 1020, 85, x_to=600, mood="nervous", gaze=(1, 0)),
+                         A("_car", 680, 1290, 0.95), A("Mo", 120, 1180, 210, mood="shock", gaze=(1, -0.3))]),
+            dict(bg=P, tag="cold, smooth", line=("Vito", "Hast du die Dateien?", "quiet"), actors=[CLOSE("Vito", mood="cold", gaze=(1, 0))]),
+            dict(bg=P, tag="nervous, quiet", line=("Jonas", "Morgen. Versprochen.", "quiet"), drone=1.6,
+                 actors=[CLOSE("Jonas", mood="nervous", gaze=(-1, 1))]),
+            dict(bg=P, tag="whispers, heartbroken", line=("Mo", "Nein… nicht du, Jonas.", "whisper"), pre=0.2, post=0.4, push=0.16, drone=1.8,
+                 actors=[CLOSE("Mo", mood="shock", tear=True, gaze=(1, 0))]),
+            dict(bg=P, tag="whispers, calm", line=("Ilyas", "Jetzt glaubst du mir.", "whisper"), pre=0.7, post=0.8, push=0.16, drone=1.9,
+                 actors=[CLOSE("Ilyas", mood="cold", gaze=(1, 0))]),
+        ],
+    )
+
+
 def lerp(a, b, k):
     return a + (b - a) * k
 
 
 def build(teil):
     ep = {"teil-01": teil01, "16bars-teil-01": teil01_16bars, "16bars-teil-02": teil02_16bars,
-          "16bars-teil-03": teil03_16bars, "16bars-s2-folge-01": s2_folge01}[teil]()
+          "16bars-teil-03": teil03_16bars, "16bars-s2-folge-01": s2_folge01,
+          "16bars-s2-folge-02": s2_folge02}[teil]()
     voices = json.loads(Path(ep["voices"]).read_text()) if ep.get("tts") == "elevenlabs" else None
     if voices and ep.get("voice_override"):  # z. B. Mo ab Teil 3 mit neuer Stimme
         voices.update(ep["voice_override"])
@@ -848,6 +910,9 @@ def build(teil):
                     cx_, cy_, cs_ = s["car"]
                     C.car(d, W / 2 + (cx_ - W / 2) * zoom, H / 2 + (cy_ - H / 2) * zoom, cs_ * zoom)
                 for a in s["actors"]:
+                    if a["name"] == "_car":  # Auto als Ebene zwischen den Figuren (Figuren dahinter, andere davor)
+                        C.car(d, W / 2 + (a["x"] - W / 2) * zoom, H / 2 + (a["y"] - H / 2) * zoom, a["r"] * zoom)
+                        continue
                     x, y, r = lerp(a["x"], a.get("x_to", a["x"]), k), lerp(a["y"], a.get("y_to", a["y"]), k), lerp(a["r"], a.get("r_to", a["r"]), k)
                     talk = 0.0
                     if a["name"] == speaker and fx not in ("phone", "thought"):
