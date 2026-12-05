@@ -273,6 +273,46 @@ def time_card(frame, lt, dur, bg, title, sub=None):
         d.text(((W - w) / 2, y + 50), sub, font=f2, fill=tuple(int(190 * a) for _ in range(3)), stroke_width=4, stroke_fill=(0, 0, 0))
 
 
+def hook_box(frame, text, y=250, size=84, col=(255, 255, 255), box=(200, 20, 40)):
+    """Großer, kurzer Hook-Text in einer Box (in einer Sekunde lesbar)."""
+    import textwrap
+    d = ImageDraw.Draw(frame)
+    f = ImageFont.truetype(C.FONT_B, size)
+    lines = textwrap.wrap(text, 16)
+    lh = int(size * 1.15)
+    wmax = max(d.textlength(ln, font=f) for ln in lines)
+    d.rounded_rectangle([W / 2 - wmax / 2 - 34, y - 18, W / 2 + wmax / 2 + 34, y + lh * len(lines) + 14], 26, fill=box)
+    for i, ln in enumerate(lines):
+        w = d.textlength(ln, font=f)
+        d.text(((W - w) / 2, y + i * lh), ln, font=f, fill=col, stroke_width=4, stroke_fill=(0, 0, 0))
+
+
+def badge(frame, text):
+    """Countdown-Schild oben rechts, die ganze Folge über sichtbar."""
+    d = ImageDraw.Draw(frame)
+    f = ImageFont.truetype(C.FONT_B, 44)
+    w = d.textlength(text, font=f)
+    d.rounded_rectangle([W - w - 90, 70, W - 40, 150], 22, fill=(200, 20, 40), outline=(255, 255, 255), width=4)
+    d.text((W - w - 65, 86), text, font=f, fill=(255, 255, 255))
+
+
+def time_banner(frame, lt, title, sub):
+    """Zeitsprung als Banner über der laufenden Szene (statt schwarzer Tafel)."""
+    if lt > 1.8:
+        return
+    k = min(1.0, lt / 0.18)
+    x = int(-700 + k * 740)
+    d = ImageDraw.Draw(frame)
+    t = title.replace("\n", " ")
+    f1, f2 = ImageFont.truetype(C.FONT_B, 64), ImageFont.truetype(C.FONT_B, 40)
+    w = max(d.textlength(t, font=f1), d.textlength(sub or "", font=f2)) + 60
+    d.rectangle([x, 1200, x + w, 1200 + (150 if sub else 100)], fill=(12, 12, 18))
+    d.rectangle([x, 1200, x + 12, 1200 + (150 if sub else 100)], fill=(255, 50, 80))
+    d.text((x + 34, 1212), t, font=f1, fill=(255, 255, 255))
+    if sub:
+        d.text((x + 34, 1290), sub, font=f2, fill=(200, 200, 210))
+
+
 def follow_button(frame, lt, y=820, scale=1.0):
     d = ImageDraw.Draw(frame)
     pulse = (1 + 0.07 * math.sin(lt * 7)) * scale
@@ -647,8 +687,11 @@ def staffel2_basis(folge, **kw):
     ep = dict(tts="elevenlabs", voices=ROOT / "serie-2" / "stimmen.json",
               cache=ROOT / "serie-2" / "audio" / f"s2-folge-{folge:02d}", voice_override={"Mo": voices["Mo_ab_teil3"]},
               out=f"16bars-s2-folge-{folge:02d}_cartoon.mp4", beatbox=ROOT / "serie-2" / "audio" / "beatbox_90bpm.mp3",
-              sfx=False, tension_wobble=True, pre=0.15, post=0.3, tempo={"Vito": 1.12}, hook_shots=3,
-              ende=f"Folge {folge + 1} folgt…")
+              sfx=False, tension_wobble=True, pre=0.15, post=0.3, tempo={"Vito": 1.18}, hook_shots=3,
+              ende=f"Folge {folge + 1} folgt…",
+              # Retention (Absprung bei Sek. 10): kein Leerlauf am Anfang, Zeittafeln als Banner, großer kurzer Hook,
+              # zweiter Haken um Sek. 5–11, Countdown-Schild, Zoom-Ruck bei jedem Schnitt, etwas schneller sprechen
+              fast_open=12, time_as_overlay=True, hook_big=True, punch=True, tempo_all=1.08)
     ep.update(kw)
     return ep
 
@@ -658,8 +701,8 @@ def s2_folge01():
     B, SW, BR = "block", "stairs", "backroom"
     return staffel2_basis(
         1,
-        hook="Sieben Tage. Fünfzigtausend. Oder mein Cousin ist weg.",
-        hook_shots=2,
+        hook="SEIN COUSIN IST WEG.",
+        hook_shots=2, badge="NOCH 7 TAGE", loop_text=(4.5, 11.5, "Einer im Block ist der Verräter…"),
         ende="NOCH 6 TAGE…",
         cta=dict(text="Folge 2 kommt – folge, damit du sie nicht verpasst", line=("Mo", "Wer ist der Verräter? Schreib's in die Kommentare. Und folg uns.", "low, serious")),
         shots=[
@@ -693,12 +736,18 @@ def s2_folge01():
                  actors=[CLOSE("Hakan", mood="cold", gaze=(-1, 0))]),
             dict(bg=BR, tag="cold, quiet", line=("Hakan", "Einer von euch hat geredet.", "quiet"), pre=0.6, post=0.5, push=0.14, drone=1.7,
                  actors=[CLOSE("Hakan", mood="cold", gaze=(0, 0))]),
+            dict(bg=BR, shake=True, tag="hurt, angry", line=("Tarek", "Ich war's nicht! Ich schwör's dir, Mo!", "shout"),
+                 actors=[CLOSE("Tarek", mood="sad", tear=True, gaze=(1, 0))]),
+            dict(bg=BR, tag="serious, deep", line=("Hakan", "Sieben Tage, Junge. Danach kann ich euch nicht mehr schützen.", "quiet"), drone=1.6,
+                 actors=[CLOSE("Hakan", mood="cold", gaze=(-1, 0))]),
             dict(bg=BR, tag="cold, low", line=("Mo", "Und genau heute zieht ein Fremder in den Block…", "quiet"), drone=1.5,
                  actors=[CLOSE("Mo", mood="angry", gaze=(1, 0))]),
             # SZENE 4 – Hof: das Foto
             dict(bg=B, dur=1.4, push=0.05, actors=[A("Ilyas", 760, 880, 150, mood="cold", phone_ear=True, gaze=(1, 0)),
                                                    A("Mo", -100, 960, 160, x_to=260, mood="cold", gaze=(1, 0))]),
             dict(bg=None, dur=1.8, phone_closeup=("Rashid", "Foto empfangen", "23:07")),
+            dict(bg=B, tag="cold, threatening, quiet", line=("Rashid", "Ich seh dich, Mo. Tick tack.", "quiet"), drone=1.7,
+                 actors=[CLOSE("Rashid", mood="cold", gaze=(0, 0))]),
             dict(bg=B, tag="shocked, whisper", line=("Mo", "Das… bin ich.", "whisper"), pre=0.3, drone=1.8, push=0.16,
                  actors=[CLOSE("Mo", mood="shock", phone=True, gaze=(0, 0))]),
             dict(bg=B, tag="cold, quiet, dangerous", line=("Ilyas", "Gib mir das Handy, Mo.", "quiet"), pre=0.6, post=0.3, push=0.16, drone=1.9,
@@ -714,8 +763,8 @@ def s2_folge02():
     B, ST, P = "block", "studio", "rooftop"
     return staffel2_basis(
         2,
-        hook="Mein bester Freund gibt mir 10.000. Und steigt dann zu meinem Feind ins Auto.",
-        hook_shots=2,
+        hook="MEIN BESTER FREUND?!",
+        hook_shots=2, badge="NOCH 6 TAGE", loop_text=(4.5, 11.5, "Am Ende siehst du, wer lügt."),
         ende="NOCH 5 TAGE…",
         cta=dict(text="Folge 3 kommt – folge, damit du sie nicht verpasst",
                  line=("Mo", "Jonas oder Ilyas – wem traust du? Schreib's in die Kommentare.", "low, serious")),
@@ -739,6 +788,8 @@ def s2_folge02():
                  actors=[A("Ilyas", 760, 890, 150, x_to=1350, mood="cold", duffel=True, gaze=(1, 0)),
                          A("Tarek", -150, 900, 150, x_to=280, mood="angry", point=True, gaze=(1, 0))]),
             dict(bg=B, dur=1.0, push=0.12, drone=1.5, actors=[CLOSE("Mo", mood="nervous", gaze=(1, 0))]),
+            dict(bg=B, tag="angry, low", line=("Tarek", "Mo! Seit der hier ist, geht alles kaputt.", None),
+                 actors=[CLOSE("Tarek", mood="angry", gaze=(-1, 0))]),
             # MITTEN IM VIDEO: Tarek spricht in die Kamera
             dict(bg=B, mid_cta=True, tag="urgent, breaking the fourth wall",
                  line=("Tarek", "Warte mal, warte mal… Du willst wissen, wer der Verräter ist? Dann folg uns. Jetzt.", None), pre=0.3, post=0.4,
@@ -754,6 +805,8 @@ def s2_folge02():
             dict(bg=ST, shake=True, tag="defensive, angry", line=("Jonas", "Willst du Tarek retten oder Fragen stellen?!", "shout"),
                  actors=[CLOSE("Jonas", mood="angry", gaze=(1, 0))]),
             dict(bg=ST, dur=1.1, push=0.14, drone=1.6, actors=[CLOSE("Mo", mood="sad", gaze=(-1, 1))]),
+            dict(bg=ST, tag="low, thoughtful", line=("Mo", "Jonas lügt nie. Warum jetzt?", "quiet"), drone=1.5,
+                 actors=[CLOSE("Mo", mood="cold", gaze=(-1, 0))]),
             # SZENE 3 – Parkdeck: Mo folgt Jonas
             dict(bg=P, dur=1.3, time=("23:10 UHR", "Parkdeck")),
             dict(bg=P, tag="smooth", line=("Vito", "Pünktlich. Steig ein.", None), pre=0.4, drone=1.5,
@@ -762,6 +815,8 @@ def s2_folge02():
             dict(bg=P, tag="cold, smooth", line=("Vito", "Hast du die Dateien?", "quiet"), actors=[CLOSE("Vito", mood="cold", gaze=(1, 0))]),
             dict(bg=P, tag="nervous, quiet", line=("Jonas", "Morgen. Versprochen.", "quiet"), drone=1.6,
                  actors=[CLOSE("Jonas", mood="nervous", gaze=(-1, 1))]),
+            dict(bg=P, tag="cold, smooth, threatening", line=("Vito", "Morgen, Jonas. Sonst weiß Mo alles.", "quiet"), drone=1.7, push=0.14,
+                 actors=[CLOSE("Vito", mood="smirk", gaze=(1, 0))]),
             dict(bg=P, tag="whispers, heartbroken", line=("Mo", "Nein… nicht du, Jonas.", "whisper"), pre=0.2, post=0.4, push=0.16, drone=1.8,
                  actors=[CLOSE("Mo", mood="shock", tear=True, gaze=(1, 0))]),
             dict(bg=P, tag="whispers, calm", line=("Ilyas", "Jetzt glaubst du mir.", "whisper"), pre=0.7, post=0.8, push=0.16, drone=1.9,
@@ -786,24 +841,43 @@ def build(teil):
 
     # 1. Stimmen + Zeitplan
     shots = ep["shots"]
+    if ep.get("time_as_overlay"):  # keine schwarzen Zeittafeln: als Banner über die nächste Einstellung legen
+        merged = []
+        for i, s in enumerate(shots):
+            if s.get("time") and i + 1 < len(shots):
+                shots[i + 1]["time_overlay"] = s["time"]
+                if s["time"][0].startswith("NOCH"):
+                    shots[i + 1]["badge_start"] = True
+                continue
+            merged.append(s)
+        shots = ep["shots"] = merged
+    t_acc = 0.0
+    fast = ep.get("fast_open", 0)  # in den ersten X Sekunden keine Pausen
     for i, s in enumerate(shots):
+        if "line" not in s and fast and t_acc < fast:
+            s["dur"] = min(s.get("dur", 1.0), 0.7)
         if "line" in s:
             spk, text, fx = s["line"]
             print(f"Stimme {i + 1:02d}: {spk}: {text}", flush=True)
             if voices:
                 s["audio"] = make_line_elevenlabs(work, ep["cache"], i, spk, text, fx, s.get("tag"), voices,
-                                                  ep.get("tempo", {}).get(spk, 1.0))
+                                                  ep.get("tempo", {}).get(spk, ep.get("tempo_all", 1.0)))
             else:
                 s["audio"] = make_line(work, i, spk, text, fx)
             s["env"] = envelope(s["audio"])
             s["start"] = s.get("pre", ep.get("pre", 0.25))
-            s["dur"] = s["start"] + len(s["audio"]) / SR + s.get("post", ep.get("post", 0.4))
+            post = s.get("post", ep.get("post", 0.4))
+            if fast and t_acc < fast:
+                s["start"], post = min(s["start"], 0.08), min(post, 0.12)
+            s["dur"] = s["start"] + len(s["audio"]) / SR + post
+        t_acc += s.get("dur", 0)
     # Endkarte, optional mit Call to Action (gesprochen + Text + Folgen-Button)
     cta = ep.get("cta")
     end_dur = 2.4
     if cta and cta.get("line"):
         spk, text, tag = cta["line"]
-        cta["audio"] = make_line_elevenlabs(work, ep["cache"], 99, spk, text, None, tag, voices)
+        cta["audio"] = make_line_elevenlabs(work, ep["cache"], 99, spk, text, None, tag, voices,
+                                            ep.get("tempo", {}).get(spk, ep.get("tempo_all", 1.0)))
         cta["env"] = envelope(cta["audio"])
         end_dur = max(end_dur, 0.6 + len(cta["audio"]) / SR + 0.7)
     total = sum(s["dur"] for s in shots) + end_dur
@@ -901,6 +975,8 @@ def build(teil):
             else:
                 frame = bg.copy()
                 zoom = 1 + s.get("push", 0.06) * k
+                if ep.get("punch"):  # kurzer Zoom-Ruck bei jedem Schnitt
+                    zoom += 0.06 * max(0.0, 1 - lt / 0.18)
                 d = ImageDraw.Draw(frame)
                 if s.get("table"):
                     C.shisha_table(d, W / 2 + 120, 1330)
@@ -944,8 +1020,20 @@ def build(teil):
                 follow_button(frame, lt, y=430)
             if text and lt >= s.get("start", 0) - 0.05:
                 C.caption(frame, s.get("label", speaker), text)
+            if s.get("time_overlay"):
+                time_banner(frame, lt, *s["time_overlay"])
+            if s.get("badge_start"):
+                ep["_badge_on"] = True
+            if ep.get("badge") and ep.get("_badge_on"):
+                badge(frame, ep["badge"])
             if si < ep.get("hook_shots", 0):
-                top_text(frame, ep["hook"])
+                if ep.get("hook_big"):
+                    hook_box(frame, ep["hook"])
+                else:
+                    top_text(frame, ep["hook"])
+            lt2 = ep.get("loop_text")
+            if lt2 and lt2[0] <= t < lt2[1] and si >= ep.get("hook_shots", 0):
+                hook_box(frame, lt2[2], size=60, col=(255, 230, 80), box=(14, 12, 20))
             proc.stdin.write(frame.tobytes())
         t0 += s["dur"]
         print(f"Szene-Bild {si + 1:02d}/{len(shots)} · {s['dur']:.1f}s", flush=True)
