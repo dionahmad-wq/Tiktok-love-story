@@ -65,8 +65,13 @@ def s2_folge02():
                     ("Mo", dict(mood="shock", tear=True, gaze=(-1, -0.4))), "NOCH 6 TAGE", "Mein bester Freund?!")
 
 
+def s2_folge03():
+    return s2_thumb(3, ("Mo", dict(mood="angry", tear=True, gaze=(1, 0.3))),
+                    ("Jonas", dict(mood="sad", gaze=(-1, 0.5))), "NOCH 5 TAGE", "Mein Song ist weg?!", bg="stairs")
+
+
 def main(key):
-    img = {"s2-folge-01": s2_folge01, "s2-folge-02": s2_folge02}[key]()
+    img = {"s2-folge-01": s2_folge01, "s2-folge-02": s2_folge02, "s2-folge-03": s2_folge03}[key]()
     out = ROOT / "branding" / f"thumbnail_{key}.png"
     img.save(out)
     # Vorschau: Ausschnitt wie im Profil-Raster (3:4, mittig)
