@@ -890,6 +890,71 @@ def s2_folge03():
     )
 
 
+def s2_folge04():
+    """Staffel 2 „7 TAGE“, Folge 4 – Noch 4 Tage."""
+    B, ST, SW = "block", "studio", "stairs"
+    return staffel2_basis(
+        4,
+        hook="ER RAPPT MEINEN SONG.",
+        hook_shots=2, badge="NOCH 4 TAGE", loop_text=(5.0, 11.5, "Warte, bis du siehst, wer ihn verkauft hat…"),
+        ende="NOCH 3 TAGE…",
+        cta=dict(text="Folge 5 kommt – folge, damit du sie nicht verpasst",
+                 line=("Mo", "Tarek, Jonas oder Ilyas – wer war's? Schreib's in die Kommentare.", "low, serious")),
+        shots=[
+            # COLD OPEN – Emre rappt Mos Song auf Vitos Bühne
+            dict(bg=ST, sweep=True, beat=1.0, pre=0.1, push=0.08, label="EMRE ♪", tag="rapping, confident, rhythmic",
+                 line=("Emre", "Grauer Beton, doch mein Kopf ist in Farbe – kein Cent auf dem Konto, nur Hunger und Narben.", None),
+                 actors=[A("Vito", 840, 1000, 120, mood="smirk", gaze=(-1, 0)), A("Emre", 420, 900, 165, rap=True, mood="smirk")]),
+            dict(bg=ST, beat=0.5, shake=True, tag="shocked, whisper, furious", line=("Mo", "Das… ist MEIN Text.", "whisper"), pre=0.05, push=0.2, drone=1.9,
+                 actors=[CLOSE("Mo", mood="shock", gaze=(-1, 0))]),
+            dict(bg=ST, beat=0.4, shake=True, tag="screaming, betrayed", line=("Tarek", "EMRE?! Mein eigener Bruder?!", "shout"), pre=0.05, drone=1.9,
+                 actors=[CLOSE("Tarek", mood="angry", gaze=(-1, 0))]),
+            dict(bg=ST, dur=1.6, time=("NOCH 4 TAGE", "Nachtwerk Showcase")),
+            # SZENE 1 – Showcase: Vito stellt seinen neuen Star vor
+            dict(bg=ST, sweep=True, tag="smooth, amused, arrogant", line=("Vito", "Darf ich vorstellen? Nachtwerks neuer Star.", None), pre=0.1,
+                 actors=[A("Emre", 330, 900, 150, mood="smirk", gaze=(1, 0)), A("Vito", 760, 900, 155, mood="smirk", gaze=(-1, 0))]),
+            dict(bg=ST, shake=True, tag="furious, shouting", line=("Tarek", "Du verkaufst Mo für 'nen Vertrag?!", "shout"),
+                 actors=[A("Tarek", -150, 900, 155, x_to=320, mood="angry", point=True, gaze=(1, 0)), A("Emre", 780, 900, 150, mood="cold", gaze=(-1, 0))]),
+            dict(bg=ST, tag="cold, calm, arrogant", line=("Emre", "Irgendwer muss das Geld ja ranschaffen, Bruder.", "quiet"), push=0.12, drone=1.6,
+                 actors=[CLOSE("Emre", mood="cold", gaze=(-1, 0))]),
+            dict(bg=ST, tag="cold, cutting", line=("Emre", "Mo bringt nie im Leben Fünfzigtausend. Ich schon.", "quiet"), drone=1.6,
+                 actors=[CLOSE("Emre", mood="smirk", gaze=(0, 0))]),
+            dict(bg=ST, tag="low, dangerous", line=("Mo", "Mit meinem Song.", "quiet"), pre=0.2, push=0.16, drone=1.8,
+                 actors=[CLOSE("Mo", mood="angry", gaze=(1, 0))]),
+            dict(bg=ST, tag="smug, smooth", line=("Vito", "Dein Song? Lies den Vertrag, Mo. Der gehört jetzt uns.", None), push=0.12,
+                 actors=[CLOSE("Vito", mood="smirk", gaze=(-1, 0))]),
+            dict(bg=ST, shake=True, tag="shouting, desperate", line=("Mo", "Wer hat dir die Dateien gegeben?!", "shout"), drone=1.8,
+                 actors=[CLOSE("Mo", mood="angry", point=True, gaze=(1, 0))]),
+            dict(bg=ST, tag="whisper, cruel, amused", line=("Vito", "Frag deinen besten Freund.", "whisper"), pre=0.3, post=0.4, push=0.18, drone=2.0,
+                 actors=[CLOSE("Vito", mood="smirk", gaze=(0, 0))]),
+            # MITTEN IM VIDEO: Emre (der Böse) spricht in die Kamera
+            dict(bg=ST, mid_cta=True, tag="smug, breaking the fourth wall, low",
+                 line=("Emre", "Warte mal, warte mal… Du hasst mich jetzt, oder? Folg uns. Es wird noch schlimmer.", None), pre=0.2, post=0.4,
+                 actors=[CLOSE("Emre", mood="smirk", gaze=(0, 0))]),
+            # SZENE 2 – Treppenhaus: Jonas schwört
+            dict(bg=SW, dur=1.3, time=("2 STUNDEN\nSPÄTER", "Treppenhaus")),
+            dict(bg=SW, flicker=True, shake=True, tag="desperate, shouting", line=("Jonas", "Mo! Ich hab Vito nichts gegeben! Nichts!", "shout"),
+                 actors=[A("Jonas", 330, 900, 150, mood="sad", tear=True, gaze=(1, 0)), A("Mo", 770, 900, 155, mood="angry", gaze=(-1, 0))]),
+            dict(bg=SW, tag="crying, desperate", line=("Jonas", "Ich war in seinem Auto, ja! Aber nicht wegen dem Song!", None),
+                 actors=[CLOSE("Jonas", mood="sad", tear=True, gaze=(1, 0))]),
+            dict(bg=SW, tag="low, thinking, cold", line=("Mo", "Dann pass auf. Morgen, sechs Uhr, Garage. Nur wir vier.", "quiet"), drone=1.5,
+                 actors=[A("Tarek", 180, 1000, 120, mood="cold", gaze=(1, 0)), A("Mo", 540, 900, 160, mood="cold", gaze=(0, 0)),
+                         A("Ilyas", 880, 1000, 120, mood="cold", gaze=(-1, 0))]),
+            # SZENE 3 – Nachts: Rashid weiß es
+            dict(bg=None, dur=1.8, phone_closeup=("Rashid", "Garage. 6 Uhr. Ich bin da.", "02:14")),
+            dict(bg=B, tag="cold, quiet, threatening", line=("Rashid", "Vier Tage, Mo. Ich hör alles.", "quiet"), drone=1.8,
+                 actors=[CLOSE("Rashid", mood="cold", gaze=(0, 0))]),
+            dict(bg=SW, tag="shocked, whisper", line=("Mo", "Nur vier Leute wussten das…", "whisper"), pre=0.2, push=0.16, drone=1.8,
+                 actors=[CLOSE("Mo", mood="shock", phone=True, gaze=(0, 0))]),
+            dict(bg=SW, dur=0.6, shake=True, push=0.2, drone=2.0, actors=[CLOSE("Tarek", mood="cold", gaze=(0, 0))]),
+            dict(bg=SW, dur=0.6, shake=True, push=0.2, drone=2.0, actors=[CLOSE("Jonas", mood="nervous", gaze=(0, 0))]),
+            dict(bg=SW, dur=0.6, shake=True, push=0.2, drone=2.0, actors=[CLOSE("Ilyas", mood="cold", gaze=(0, 0))]),
+            dict(bg=SW, shake=True, tag="whisper, cold, betrayed", line=("Mo", "Einer von euch… lügt mir ins Gesicht.", "whisper"), pre=0.2, post=0.9, push=0.2, drone=2.0,
+                 actors=[CLOSE("Mo", mood="angry", gaze=(0, 0))]),
+        ],
+    )
+
+
 def lerp(a, b, k):
     return a + (b - a) * k
 
@@ -897,7 +962,8 @@ def lerp(a, b, k):
 def build(teil):
     ep = {"teil-01": teil01, "16bars-teil-01": teil01_16bars, "16bars-teil-02": teil02_16bars,
           "16bars-teil-03": teil03_16bars, "16bars-s2-folge-01": s2_folge01,
-          "16bars-s2-folge-02": s2_folge02, "16bars-s2-folge-03": s2_folge03}[teil]()
+          "16bars-s2-folge-02": s2_folge02, "16bars-s2-folge-03": s2_folge03,
+          "16bars-s2-folge-04": s2_folge04}[teil]()
     voices = json.loads(Path(ep["voices"]).read_text()) if ep.get("tts") == "elevenlabs" else None
     if voices and ep.get("voice_override"):  # z. B. Mo ab Teil 3 mit neuer Stimme
         voices.update(ep["voice_override"])
